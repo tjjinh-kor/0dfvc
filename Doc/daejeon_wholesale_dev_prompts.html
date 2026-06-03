@@ -1,0 +1,449 @@
+
+<style>
+  .container { padding: 1.5rem 0; max-width: 100%; }
+  .phase { margin-bottom: 2rem; }
+  .phase-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.75rem; }
+  .phase-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .phase-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+  .step-card { background: var(--color-background-secondary); border: 1px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 0.6rem; overflow: hidden; }
+  .step-header { display: flex; align-items: center; gap: 10px; padding: 0.75rem 1rem; cursor: pointer; }
+  .step-num { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); min-width: 22px; }
+  .step-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); flex: 1; }
+  .step-tag { font-size: 11px; padding: 2px 8px; border-radius: 12px; white-space: nowrap; }
+  .chevron { font-size: 12px; color: var(--color-text-tertiary); transition: transform 0.2s; }
+  .chevron.open { transform: rotate(90deg); }
+  .step-body { display: none; padding: 0 1rem 1rem; border-top: 1px solid var(--color-border-tertiary); margin-top: 0; }
+  .step-body.open { display: block; }
+  .prompt-box { background: var(--color-background-primary); border: 1px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 0.9rem 1rem; margin-top: 0.75rem; font-size: 13px; line-height: 1.7; color: var(--color-text-primary); white-space: pre-wrap; font-family: var(--font-mono); }
+  .copy-btn { margin-top: 0.5rem; font-size: 12px; padding: 4px 12px; border: 1px solid var(--color-border-secondary); border-radius: 6px; background: none; color: var(--color-text-secondary); cursor: pointer; }
+  .copy-btn:hover { background: var(--color-background-secondary); }
+  .note { font-size: 12px; color: var(--color-text-tertiary); margin-top: 0.5rem; line-height: 1.6; }
+  .tag-blue { background: #E6F1FB; color: #0C447C; }
+  .tag-teal { background: #E1F5EE; color: #085041; }
+  .tag-amber { background: #FAEEDA; color: #633806; }
+  .tag-purple { background: #EEEDFE; color: #3C3489; }
+  .tag-coral { background: #FAECE7; color: #712B13; }
+  .tag-gray { background: #F1EFE8; color: #444441; }
+  @media (prefers-color-scheme: dark) {
+    .tag-blue { background: #0C447C; color: #B5D4F4; }
+    .tag-teal { background: #085041; color: #9FE1CB; }
+    .tag-amber { background: #633806; color: #FAC775; }
+    .tag-purple { background: #3C3489; color: #CECBF6; }
+    .tag-coral { background: #712B13; color: #F5C4B3; }
+    .tag-gray { background: #444441; color: #D3D1C7; }
+  }
+  .divider { border: none; border-top: 1px solid var(--color-border-tertiary); margin: 0.5rem 0 1.5rem; }
+</style>
+<div class="container">
+  <h2 class="sr-only" style="display:none">대전청과 홈페이지 재개발 CC 프롬프트 단계별 가이드</h2>
+
+  <!-- Phase 1 -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge tag-blue">Phase 1</span>
+      <span class="phase-title">프로젝트 구조 설계</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">01</span>
+        <span class="step-name">프로젝트 초기화 및 폴더 구조 생성</span>
+        <span class="step-tag tag-blue">구조</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">나는 대전청과(대전 농수산물 도매시장) 홈페이지를 새로 개발하려고 해.
+
+[환경 정보]
+- 프론트엔드 로컬 폴더: C:\WEB\0dfvc
+- API 서버 폴더: C:\WEB\0dfvc_api
+- 호스팅: 가비아 웹호스팅 (PHP 지원, MySQL DB)
+- 기존 사이트: http://www.djcg.co.kr/index.php (참고용, 새로 개발)
+- 참고 디자인: https://www.ejoongang.co.kr/ (레이아웃/스타일 참고)
+
+[요구사항]
+- 메뉴별로 소스 파일을 분리해서 유지보수 편하게
+- 가비아 PHP 웹호스팅에서 동작하도록
+- API는 별도 폴더(0dfvc_api)로 분리
+
+아래 폴더/파일 구조로 프로젝트를 초기화해줘:
+
+[메뉴 구조]
+- 회사소개 (인사말/연혁/조직도/경영공시/매장구성/찾아오시는길)
+- 유통정보 (시세현황/품목별동향/실시간경매현황/반입물량/전자송품장/온라인도매시장)
+- 시장정보 (도매시장안내/경매사소개/중도매인소개/중도매인점포/경매시간)
+- 사회공헌 (곰두리봉사단/나눔에날후원/사랑에열매/김장나눔행사)
+- 고객지원 (공지사항/문의하기/미수령상품대공시/부적합농산물공시/사이트맵)
+
+C:\WEB\0dfvc 와 C:\WEB\0dfvc_api 두 폴더의 디렉토리 구조를 만들어줘.</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        <p class="note">💡 CC가 폴더 구조를 만들면 확인 후 다음 단계로</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">02</span>
+        <span class="step-name">공통 레이아웃 (Header / Footer / Nav) 제작</span>
+        <span class="step-tag tag-blue">레이아웃</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">공통 레이아웃을 만들어줘.
+
+[참고 사이트] https://www.ejoongang.co.kr/ — 이 사이트의 헤더/네비/푸터 구조를 참고해서 비슷한 스타일로 만들어줘.
+
+[요구사항]
+- header.php : 로고, 메인 네비게이션(5개 메뉴 + 드롭다운 서브메뉴)
+- footer.php : 회사정보, 저작권, 빠른링크
+- nav.php : 좌측 서브 네비게이션 (페이지 내에서 include)
+- common.css : 공통 스타일 (반응형, 모바일 대응)
+- 탭 페이지 기능이 필요한 서브메뉴는 tab.js 로 분리
+
+네비게이션 메뉴 구조:
+회사소개 > 인사말 / 연혁 / 조직도 / 경영공시 / 매장구성 / 찾아오시는길
+유통정보 > 시세현황 / 품목별동향 / 실시간경매현황 / 반입물량 / 전자송품장 / 온라인도매시장
+시장정보 > 도매시장안내 / 경매사소개(과일·채소 탭) / 중도매인소개(과일·채소 탭) / 중도매인점포 / 경매시간
+사회공헌 > 곰두리봉사단 / 나눔에날후원 / 사랑에열매 / 김장나눔행사
+고객지원 > 공지사항 / 문의하기 / 미수령상품대공시 / 부적합농산물공시 / 사이트맵
+
+파일 위치: C:\WEB\0dfvc\includes\</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Phase 2 -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge tag-teal">Phase 2</span>
+      <span class="phase-title">메인 페이지 + 회사소개</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">03</span>
+        <span class="step-name">메인(index) 페이지 제작</span>
+        <span class="step-tag tag-teal">프론트</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">C:\WEB\0dfvc\index.php — 메인 홈페이지를 만들어줘.
+
+[참고] https://www.ejoongang.co.kr/ 와 유사한 구성
+
+[포함 요소]
+1. 메인 비주얼 슬라이더 (배너 이미지 3장, 자동슬라이드)
+2. 시세현황 요약 위젯 (API에서 데이터 받아서 표시, 임시 더미 데이터로)
+3. 공지사항 최신 5건
+4. 사회공헌 활동 소개 카드
+5. 빠른링크 버튼 (실시간경매현황, 전자송품장, 온라인도매시장)
+
+- header.php, footer.php include 구조로
+- 반응형 (모바일/태블릿/PC)</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">04</span>
+        <span class="step-name">회사소개 섹션 (6개 서브페이지)</span>
+        <span class="step-tag tag-teal">프론트</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">C:\WEB\0dfvc\company\ 폴더에 회사소개 관련 페이지를 만들어줘.
+
+[파일 목록]
+- greeting.php  : 인사말 (대표이사 인사말, 사진 영역)
+- history.php   : 연혁 (타임라인 스타일)
+- organization.php : 조직도 (이미지 or 박스 트리)
+- disclosure.php : 경영공시 (표 형태, 파일 다운로드 링크)
+- store.php     : 매장구성 (층별 안내, 이미지)
+- location.php  : 찾아오시는길 (카카오맵 API 연동)
+
+[공통 요구사항]
+- 각 페이지는 header.php, footer.php, nav.php include
+- 좌측 서브메뉴 nav 포함
+- 페이지 상단에 breadcrumb 표시
+- 카카오맵 키는 YOUR_KAKAO_KEY 플레이스홀더로</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Phase 3 -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge tag-amber">Phase 3</span>
+      <span class="phase-title">유통정보 + API 연동</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">05</span>
+        <span class="step-name">API 서버 기본 구조 및 DB 설계</span>
+        <span class="step-tag tag-amber">백엔드</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">C:\WEB\0dfvc_api\ 폴더에 PHP REST API 서버를 구성해줘.
+
+[환경]
+- 가비아 PHP 호스팅 (PHP 7.4+, MySQL)
+- 프론트(0dfvc)에서 fetch/Ajax로 호출
+
+[API 목록 — 우선 구현]
+1. GET /api/prices          : 시세현황 목록
+2. GET /api/prices/trend    : 품목별동향
+3. GET /api/auction/live    : 실시간경매현황
+4. GET /api/receipt         : 반입물량
+5. GET /api/notice          : 공지사항 목록
+6. GET /api/notice/{id}     : 공지사항 상세
+7. POST /api/contact        : 문의하기
+
+[구성 파일]
+- config/db.php       : DB 접속 설정 (플레이스홀더)
+- config/cors.php     : CORS 헤더 설정
+- api/prices.php, auction.php, notice.php, contact.php
+- index.php           : 라우터
+
+[DB 테이블 CREATE SQL도 같이 만들어줘]
+테이블: prices, price_trend, auction_status, receipt_volume, notice, contact_inquiry, unclaimed_products, unfit_products</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        <p class="note">💡 DB 설계가 핵심 — 가비아 MySQL에 맞게 CREATE TABLE SQL 포함 요청</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">06</span>
+        <span class="step-name">유통정보 페이지 (6개) + API 연동</span>
+        <span class="step-tag tag-amber">프론트+API</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">C:\WEB\0dfvc\distribution\ 폴더에 유통정보 페이지들을 만들어줘.
+
+[파일 목록]
+- prices.php        : 시세현황 (날짜선택, 품목 필터, 표 출력)
+- trend.php         : 품목별동향 (차트 포함, Chart.js 사용)
+- auction_live.php  : 실시간경매현황 (30초 자동 갱신)
+- receipt.php       : 반입물량 (날짜별 표)
+- invoice.php       : 전자송품장 (외부 시스템 링크 or iframe)
+- online_market.php : 온라인도매시장 (외부 링크)
+
+[API 연동]
+- 각 페이지는 C:\WEB\0dfvc_api의 API를 fetch로 호출
+- API 베이스 URL은 config.js 에서 관리 (로컬/운영 분리)
+- 로딩 스피너, 에러 처리 포함
+
+[auction_live.php 특이사항]
+- 30초마다 자동 갱신 (setInterval)
+- 마지막 갱신 시간 표시</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Phase 4 -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge tag-purple">Phase 4</span>
+      <span class="phase-title">시장정보 + 사회공헌 (탭 페이지)</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">07</span>
+        <span class="step-name">시장정보 페이지 (탭 UI 포함)</span>
+        <span class="step-tag tag-purple">프론트</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">C:\WEB\0dfvc\market\ 폴더에 시장정보 페이지를 만들어줘.
+
+[파일 목록]
+- guide.php        : 도매시장안내
+  탭 4개: 도매시장의 기능 / 가격결정방식 / 거래체계도 / 출하방법
+- auctioneer.php   : 경매사소개
+  탭 2개: 과일 / 채소 (각 탭에 경매사 카드 목록)
+- wholesaler.php   : 중도매인소개
+  탭 2개: 과일 / 채소
+- store_map.php    : 중도매인점포 (점포 배치도, 이미지맵 or SVG)
+- auction_time.php : 경매시간 (품목별 경매시간 표)
+
+[탭 UI 요구사항]
+- tab.js (C:\WEB\0dfvc\assets\js\tab.js) 를 공통으로 사용
+- URL 해시(#tab-name)로 탭 상태 유지
+- 모바일에서도 탭 정상 동작
+
+[경매사/중도매인 데이터]
+- API에서 받아오는 구조로 (더미 JSON으로 우선 구현)</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">08</span>
+        <span class="step-name">사회공헌 페이지 (탭: 개요/활동내역)</span>
+        <span class="step-tag tag-purple">프론트</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">C:\WEB\0dfvc\social\ 폴더에 사회공헌 페이지를 만들어줘.
+
+[파일 목록]
+- volunteer.php   : 곰두리봉사단
+  탭 2개: 개요 / 활동내역 (활동 사진+설명 갤러리)
+- sharing.php     : 나눔에날 후원
+  탭 2개: 개요 / 활동내역
+- love_fruit.php  : 사랑에열매
+  내용: 대전시 5000만원, 대덕구청 1000만원 지원 내역 표시
+- kimchi.php      : 김장나눔행사
+  탭 2개: 개요 / 활동내역
+
+[공통 요구사항]
+- 탭은 tab.js 공통 모듈 사용
+- 활동내역 탭은 연도별 필터 포함
+- 이미지 갤러리는 라이트박스 기능 (vanilla JS, 외부 라이브러리 없이)</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Phase 5 -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge tag-coral">Phase 5</span>
+      <span class="phase-title">고객지원 + 관리자 기능</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">09</span>
+        <span class="step-name">고객지원 페이지 (공지/문의/공시)</span>
+        <span class="step-tag tag-coral">프론트+API</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">C:\WEB\0dfvc\support\ 폴더에 고객지원 페이지를 만들어줘.
+
+[파일 목록]
+- notice.php        : 공지사항 (목록/상세, 페이지네이션, 검색)
+- notice_view.php   : 공지사항 상세보기
+- contact.php       : 문의하기 (폼: 이름/연락처/이메일/문의내용, API POST)
+- unclaimed.php     : 미수령상품대공시 (표, 날짜 필터)
+- unfit.php         : 부적합농산물공시 (표, 날짜/품목 필터)
+- sitemap.php       : 사이트맵 (전체 메뉴 링크 트리)
+
+[공지사항 요구사항]
+- 목록: 번호/제목/날짜/조회수
+- 상세: 이전글/다음글 링크
+- 검색: 제목+내용 검색
+- 페이지당 10건
+
+[문의하기]
+- 입력 유효성 검사 (JS)
+- 제출 후 완료 메시지
+- 스팸방지: 허니팟 필드</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">10</span>
+        <span class="step-name">간단한 관리자 페이지 (Admin)</span>
+        <span class="step-tag tag-coral">백엔드</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">C:\WEB\0dfvc\admin\ 폴더에 간단한 관리자 페이지를 만들어줘.
+
+[기능 목록]
+- login.php         : 관리자 로그인 (세션 기반)
+- index.php         : 대시보드 (공지 건수, 문의 건수 요약)
+- notice_list.php   : 공지사항 관리 (목록/등록/수정/삭제)
+- notice_form.php   : 공지사항 등록/수정 폼 (에디터: summernote 또는 textarea)
+- contact_list.php  : 문의 목록 (읽음/미읽음 구분)
+- unclaimed_form.php: 미수령상품 등록/관리
+- unfit_form.php    : 부적합농산물 등록/관리
+- prices_form.php   : 시세 데이터 입력/수정
+
+[보안 요구사항]
+- 모든 admin 페이지 세션 체크 (로그인 안 하면 login.php로 리다이렉트)
+- CSRF 토큰 적용
+- SQL Injection 방지 (PDO prepared statement)</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Phase 6 -->
+  <div class="phase">
+    <div class="phase-header">
+      <span class="phase-badge tag-gray">Phase 6</span>
+      <span class="phase-title">가비아 배포 준비</span>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header" onclick="toggle(this)">
+        <span class="step-num">11</span>
+        <span class="step-name">가비아 호스팅 배포 설정 및 .htaccess</span>
+        <span class="step-tag tag-gray">배포</span>
+        <span class="chevron">▶</span>
+      </div>
+      <div class="step-body">
+        <div class="prompt-box">가비아 웹호스팅에 배포하기 위한 설정 파일을 만들어줘.
+
+[필요 파일]
+1. .htaccess (루트) : URL 리라이트, 에러페이지, 캐시 설정
+2. .htaccess (api/) : API CORS 헤더, JSON 응답 처리
+3. config/env.php   : 로컬/운영 환경 자동 감지 및 DB 설정 분리
+4. assets/js/config.js : 프론트엔드 API URL 환경 분리
+
+[가비아 특이사항 반영]
+- 가비아는 .user.ini 로 PHP 설정 변경
+- .user.ini : upload_max_filesize, post_max_size, session 설정
+- 기존 사이트(http://www.djcg.co.kr)가 루트에 있으므로
+  배포 시 기존 파일 덮어쓰기 주의사항 체크리스트도 만들어줘
+
+[배포 체크리스트]
+- 기존 파일 백업 방법
+- DB 마이그레이션 순서
+- 도메인 연결 확인 방법</div>
+        <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        <p class="note">💡 기존 사이트가 루트에 있으므로 배포 전 반드시 백업 확인</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.chevron');
+  body.classList.toggle('open');
+  chevron.classList.toggle('open');
+}
+function copyPrompt(btn) {
+  const text = btn.previousElementSibling.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '복사됨 ✓';
+    setTimeout(() => btn.textContent = '복사', 2000);
+  });
+}
+</script>

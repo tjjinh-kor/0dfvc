@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path C:\\\\WEB\\\\0dfvc -Force)",
+      "Bash(Select-Object Name, Mode)",
+      "PowerShell(head *)",
+      "PowerShell(Get-ChildItem \"C:\\\\WEB\\\\0dfvc_api\" -Recurse | Where-Object { !$_.PSIsContainer } | Select-Object FullName, Length | Sort-Object FullName)",
+      "PowerShell(Get-ChildItem \"C:\\\\WEB\\\\0dfvc\\\\distribution\\\\\", \"C:\\\\WEB\\\\0dfvc\\\\assets\\\\js\\\\\", \"C:\\\\WEB\\\\0dfvc\\\\assets\\\\css\\\\\" | Where-Object { !$_.PSIsContainer } | Select-Object Name, Length | Sort-Object Name)",
+      "Bash(php -l \"C:/WEB/0dfvc/market/guide.php\")",
+      "Bash(php -l \"C:/WEB/0dfvc/market/auctioneer.php\")",
+      "Bash(php -l \"C:/WEB/0dfvc/market/wholesaler.php\")",
+      "Bash(php -l \"C:/WEB/0dfvc/market/wholesaler-store.php\")",
+      "Bash(php -l \"C:/WEB/0dfvc/market/auction-time.php\")"
+    ]
+  }
+}
