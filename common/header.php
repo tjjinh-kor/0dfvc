@@ -9,7 +9,6 @@ $menu = $menu ?? getCurrentMenu('', '');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($menu['pageLabel'] ?: SITE_NAME) ?> - <?= SITE_NAME ?></title>
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/reset.css">
-    <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/style.css">
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/common.css">
     <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/responsive.css">
 </head>

@@ -1,83 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('company', 'greeting');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-
-<style>
-.greeting-wrap {
-  display: flex;
-  gap: 48px;
-  align-items: flex-start;
-}
-.greeting-photo {
-  width: 220px;
-  flex-shrink: 0;
-  text-align: center;
-}
-.greeting-photo-box {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  background: #eef4ee;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #aaa;
-  font-size: 13px;
-  gap: 12px;
-}
-.greeting-photo-box svg { opacity: .4; }
-.greeting-photo-caption {
-  margin-top: 14px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--clr-text);
-}
-.greeting-photo-caption span {
-  display: block;
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--clr-text-sub);
-  margin-top: 2px;
-}
-.greeting-text { flex: 1; }
-.greeting-text .lead {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--clr-primary);
-  line-height: 1.5;
-  margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--clr-border);
-}
-.greeting-text p {
-  font-size: 15px;
-  line-height: 2;
-  color: #444;
-  margin-bottom: 18px;
-}
-.greeting-sig {
-  margin-top: 36px;
-  text-align: right;
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--clr-text-sub);
-}
-.greeting-sig strong {
-  display: block;
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--clr-primary);
-  margin-top: 4px;
-}
-@media (max-width: 768px) {
-  .greeting-wrap { flex-direction: column; gap: 28px; }
-  .greeting-photo { width: 160px; }
-}
-</style>
+<link rel="stylesheet" href="/assets/css/company.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

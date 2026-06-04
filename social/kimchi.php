@@ -1,31 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('social', 'kimchi');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
 <link rel="stylesheet" href="/assets/css/social.css">
-<style>
-/* 김장행사 하이라이트 박스 */
-.kimchi-highlight {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 28px;
-}
-.kimchi-hl-card {
-  text-align: center;
-  padding: 22px 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--clr-border);
-  background: var(--clr-bg);
-}
-.kimchi-hl-card .kh-icon { font-size: 30px; line-height: 1; margin-bottom: 10px; }
-.kimchi-hl-card .kh-num  { display: block; font-size: 24px; font-weight: 800; color: var(--clr-primary); margin-bottom: 4px; }
-.kimchi-hl-card .kh-label { font-size: 12.5px; color: var(--clr-text-sub); }
-@media (max-width: 600px) { .kimchi-highlight { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 400px) { .kimchi-highlight { grid-template-columns: 1fr; } }
-</style>
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

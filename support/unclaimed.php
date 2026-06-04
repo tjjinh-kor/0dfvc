@@ -1,33 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('support', 'unclaimed');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.tbl-unclaimed { width: 100%; border-collapse: collapse; }
-.tbl-unclaimed th {
-  background: var(--clr-primary);
-  color: #fff;
-  padding: 11px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid var(--clr-primary-dk);
-  text-align: center;
-  white-space: nowrap;
-}
-.tbl-unclaimed td {
-  border: 1px solid var(--clr-border);
-  padding: 10px 12px;
-  font-size: 13.5px;
-  vertical-align: middle;
-  text-align: center;
-}
-.tbl-unclaimed td.left { text-align: left; }
-.tbl-unclaimed tbody tr:hover td { background: #f9fcf9; }
-.tbl-wrap { overflow-x: auto; }
-.deadline-near { color: #e53935; font-weight: 700; }
-</style>
+<link rel="stylesheet" href="/assets/css/support.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

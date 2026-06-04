@@ -1,72 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('support', 'inquiry');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.inquiry-form { max-width: 640px; }
-.form-row {
-  margin-bottom: 18px;
-}
-.form-row label {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--clr-text);
-}
-.form-row label .req {
-  color: #e53935;
-  margin-left: 3px;
-}
-.form-row input,
-.form-row select,
-.form-row textarea {
-  width: 100%;
-  padding: 10px 14px;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-family: inherit;
-  color: var(--clr-text);
-  transition: border-color var(--ease);
-  box-sizing: border-box;
-}
-.form-row input:focus,
-.form-row select:focus,
-.form-row textarea:focus { outline: none; border-color: var(--clr-primary); }
-.form-row input.is-error,
-.form-row textarea.is-error { border-color: #e53935; }
-.form-row textarea { resize: vertical; min-height: 140px; }
-.form-row .field-hint { font-size: 12px; color: var(--clr-text-sub); margin-top: 5px; }
-.form-row .field-err  { font-size: 12px; color: #e53935; margin-top: 5px; display: none; }
-.form-row .field-err.show { display: block; }
-.form-agree {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 14px 16px;
-  background: var(--clr-bg);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  margin-bottom: 24px;
-  font-size: 13px;
-  color: var(--clr-text-sub);
-  line-height: 1.6;
-}
-.form-agree input[type="checkbox"] { margin-top: 2px; flex-shrink: 0; cursor: pointer; }
-.form-submit { display: flex; gap: 12px; }
-/* 완료 메시지 */
-.inquiry-done {
-  display: none;
-  text-align: center;
-  padding: 60px 20px;
-}
-.inquiry-done .done-icon { margin-bottom: 20px; }
-.inquiry-done h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; color: var(--clr-primary); }
-.inquiry-done p  { font-size: 14.5px; color: var(--clr-text-sub); line-height: 1.7; margin-bottom: 28px; }
-</style>
+<link rel="stylesheet" href="/assets/css/support.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

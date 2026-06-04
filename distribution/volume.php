@@ -1,57 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('distribution', 'volume');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.volume-summary {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.vol-card {
-  background: var(--clr-primary-lt);
-  border: 1px solid #c8e6c9;
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  text-align: center;
-}
-.vol-card .vc-num   { font-size: 20px; font-weight: 800; color: var(--clr-primary); }
-.vol-card .vc-label { font-size: 12px; color: var(--clr-text-sub); margin-top: 3px; }
-.tbl-volume { width: 100%; border-collapse: collapse; }
-.tbl-volume th {
-  background: var(--clr-primary);
-  color: #fff;
-  border: 1px solid var(--clr-primary-dk);
-  padding: 10px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-}
-.tbl-volume td {
-  border: 1px solid var(--clr-border);
-  padding: 9px 12px;
-  font-size: 13.5px;
-  vertical-align: middle;
-}
-.tbl-volume tbody tr:hover td { background: #f9fcf9; }
-.tbl-volume td.cent  { text-align: center; }
-.tbl-volume td.right { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-.tbl-volume tfoot td {
-  border: 1px solid var(--clr-border);
-  padding: 9px 12px;
-  font-size: 13.5px;
-  background: var(--clr-bg);
-  font-weight: 700;
-  text-align: right;
-}
-.tbl-volume tfoot td:first-child { text-align: center; }
-.tbl-wrap { overflow-x: auto; }
-@media (max-width: 480px) { .volume-summary { grid-template-columns: 1fr; } }
-</style>
+<link rel="stylesheet" href="/assets/css/distribution.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

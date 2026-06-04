@@ -24,6 +24,7 @@ $notices = [
 $isHome = true;
 require_once __DIR__ . '/common/header.php';
 ?>
+<link rel="stylesheet" href="/assets/css/main.css">
 
 <!-- ===================== 1. 메인 비주얼 슬라이더 ===================== -->
 <section class="home-hero" aria-label="메인 비주얼">

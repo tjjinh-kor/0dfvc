@@ -1,9 +1,8 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('social', 'naanum');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
 <link rel="stylesheet" href="/assets/css/social.css">
 
 <div class="sub-wrap">

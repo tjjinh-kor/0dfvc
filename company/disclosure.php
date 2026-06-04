@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('company', 'disclosure');
 require_once dirname(__DIR__) . '/common/header.php';
@@ -49,96 +49,7 @@ $disclosures = [
     ],
 ];
 ?>
-
-<style>
-.disclosure-filter {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
-}
-.filter-btn {
-  padding: 6px 16px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid var(--clr-border);
-  border-radius: 20px;
-  background: #fff;
-  color: var(--clr-text-sub);
-  cursor: pointer;
-  transition: all var(--ease);
-  font-family: inherit;
-}
-.filter-btn:hover,
-.filter-btn.is-active {
-  background: var(--clr-primary);
-  color: #fff;
-  border-color: var(--clr-primary);
-}
-.tbl-disclosure { width: 100%; border-collapse: collapse; }
-.tbl-disclosure th {
-  background: var(--clr-primary);
-  color: #fff;
-  border: 1px solid var(--clr-primary-dk);
-  padding: 11px 14px;
-  font-size: 13.5px;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-}
-.tbl-disclosure td {
-  border: 1px solid var(--clr-border);
-  padding: 11px 14px;
-  font-size: 13.5px;
-  vertical-align: middle;
-}
-.tbl-disclosure tbody tr:hover td { background: #f9fcf9; }
-.tbl-disclosure td:first-child { text-align: center; }
-.tbl-disclosure td:nth-child(3) { text-align: center; color: var(--clr-text-sub); font-size: 13px; }
-.tbl-disclosure td:last-child { text-align: center; }
-.category-badge {
-  display: inline-block;
-  padding: 3px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 12px;
-  background: var(--clr-primary-lt);
-  color: var(--clr-primary);
-  white-space: nowrap;
-}
-.btn-download {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 14px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--clr-primary);
-  border: 1px solid var(--clr-primary);
-  border-radius: var(--radius);
-  background: #fff;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all var(--ease);
-  font-family: inherit;
-  white-space: nowrap;
-}
-.btn-download:hover {
-  background: var(--clr-primary);
-  color: #fff;
-}
-.tbl-notice {
-  margin-top: 16px;
-  font-size: 13px;
-  color: var(--clr-text-sub);
-  line-height: 1.8;
-}
-@media (max-width: 600px) {
-  .tbl-disclosure { font-size: 12px; }
-  .tbl-disclosure th,
-  .tbl-disclosure td { padding: 8px 8px; }
-}
-</style>
+<link rel="stylesheet" href="/assets/css/company.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

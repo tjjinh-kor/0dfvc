@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('company', 'store');
 require_once dirname(__DIR__) . '/common/header.php';
@@ -56,88 +56,7 @@ $floors = [
     ],
 ];
 ?>
-
-<style>
-.floor-nav {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 28px;
-  flex-wrap: wrap;
-}
-.floor-nav-btn {
-  padding: 8px 22px;
-  font-size: 14px;
-  font-weight: 700;
-  border: 2px solid var(--clr-border);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--clr-text-sub);
-  cursor: pointer;
-  transition: all var(--ease);
-  font-family: inherit;
-}
-.floor-nav-btn:hover { border-color: var(--clr-primary); color: var(--clr-primary); }
-.floor-nav-btn.is-active {
-  background: var(--clr-primary);
-  border-color: var(--clr-primary);
-  color: #fff;
-}
-
-.floor-panel { display: none; }
-.floor-panel.is-active { display: block; }
-
-.floor-header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 20px 24px;
-  border-radius: var(--radius);
-  margin-bottom: 20px;
-  color: #fff;
-}
-.floor-badge {
-  font-size: 28px;
-  font-weight: 900;
-  min-width: 60px;
-  text-align: center;
-  opacity: .95;
-}
-.floor-header-text {}
-.floor-name {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-.floor-summary { font-size: 14px; opacity: .85; }
-
-.floor-areas { display: flex; flex-direction: column; gap: 10px; }
-.floor-area {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 14px 18px;
-  background: #f8fdf8;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-}
-.floor-area-zone {
-  flex-shrink: 0;
-  min-width: 130px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--clr-primary);
-}
-.floor-area-desc {
-  font-size: 14px;
-  color: #555;
-  line-height: 1.6;
-}
-@media (max-width: 600px) {
-  .floor-area { flex-direction: column; gap: 6px; }
-  .floor-area-zone { min-width: auto; }
-  .floor-badge { font-size: 22px; min-width: 48px; }
-}
-</style>
+<link rel="stylesheet" href="/assets/css/company.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

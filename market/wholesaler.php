@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('market', 'wholesaler');
 require_once dirname(__DIR__) . '/common/header.php';
@@ -24,42 +24,7 @@ $wholesalers = [
   ],
 ];
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.tbl-wholesaler { width: 100%; border-collapse: collapse; }
-.tbl-wholesaler th {
-  background: var(--clr-primary);
-  color: #fff;
-  border: 1px solid var(--clr-primary-dk);
-  padding: 10px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-}
-.tbl-wholesaler td {
-  border: 1px solid var(--clr-border);
-  padding: 10px 12px;
-  font-size: 13.5px;
-  vertical-align: middle;
-}
-.tbl-wholesaler tbody tr:hover td { background: #f9fcf9; }
-.tbl-wholesaler td.cent { text-align: center; }
-.store-no {
-  display: inline-block;
-  padding: 3px 9px;
-  background: var(--clr-primary);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 4px;
-}
-.tbl-wrap { overflow-x: auto; }
-.panel-count { font-size: 13px; color: var(--clr-text-sub); margin-bottom: 14px; }
-.panel-count strong { color: var(--clr-primary); }
-.tel-link { color: var(--clr-primary); text-decoration: none; font-size: 13px; }
-.tel-link:hover { text-decoration: underline; }
-</style>
+<link rel="stylesheet" href="/assets/css/market.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

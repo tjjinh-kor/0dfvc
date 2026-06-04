@@ -1,92 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('company', 'history');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-
-<style>
-.timeline {
-  position: relative;
-  padding-left: 120px;
-}
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 88px;
-  top: 8px;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--clr-primary), #c8e6c9);
-}
-.tl-group {
-  position: relative;
-  margin-bottom: 36px;
-}
-.tl-year {
-  position: absolute;
-  left: -120px;
-  width: 80px;
-  text-align: right;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--clr-primary);
-  padding-top: 3px;
-}
-.tl-body {
-  position: relative;
-  padding-left: 32px;
-}
-.tl-dot {
-  position: absolute;
-  left: -8px;
-  top: 4px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--clr-primary);
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 2px var(--clr-primary);
-  z-index: 1;
-}
-.tl-events { list-style: none; }
-.tl-events li {
-  padding: 9px 16px;
-  margin-bottom: 6px;
-  background: #f9fcf9;
-  border-left: 3px solid var(--clr-primary-lt);
-  font-size: 14px;
-  color: var(--clr-text);
-  line-height: 1.6;
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-.tl-mon {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--clr-primary);
-  margin-right: 8px;
-  min-width: 36px;
-}
-.tl-founding .tl-year { color: var(--clr-accent); }
-.tl-founding .tl-dot {
-  background: var(--clr-accent);
-  box-shadow: 0 0 0 2px var(--clr-accent);
-  width: 20px;
-  height: 20px;
-  left: -10px;
-}
-.tl-founding .tl-events li {
-  border-left-color: var(--clr-accent);
-  background: #fffbf2;
-  font-weight: 600;
-}
-@media (max-width: 768px) {
-  .timeline { padding-left: 76px; }
-  .timeline::before { left: 50px; }
-  .tl-year { left: -76px; width: 46px; font-size: 13px; }
-  .tl-body { padding-left: 24px; }
-}
-</style>
+<link rel="stylesheet" href="/assets/css/company.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

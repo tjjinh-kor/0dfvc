@@ -1,75 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('distribution', 'auction-live');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.auction-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-.refresh-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--clr-text-sub);
-}
-.refresh-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--clr-primary);
-  animation: pulse-green 1.5s ease infinite;
-}
-.countdown-bar {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12.5px;
-  color: var(--clr-text-sub);
-}
-.countdown-progress {
-  width: 80px;
-  height: 4px;
-  background: var(--clr-border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.countdown-fill {
-  height: 100%;
-  background: var(--clr-primary);
-  border-radius: 2px;
-  transition: width 1s linear;
-}
-.tbl-auction { width: 100%; border-collapse: collapse; }
-.tbl-auction th {
-  background: var(--clr-primary);
-  color: #fff;
-  border: 1px solid var(--clr-primary-dk);
-  padding: 10px 10px;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-}
-.tbl-auction td {
-  border: 1px solid var(--clr-border);
-  padding: 9px 10px;
-  font-size: 13.5px;
-  vertical-align: middle;
-}
-.tbl-auction tbody tr:hover td { background: #f9fcf9; }
-.tbl-auction td.cent  { text-align: center; }
-.tbl-auction td.right { text-align: right; font-variant-numeric: tabular-nums; }
-.tbl-auction td.lot   { color: var(--clr-text-sub); font-size: 12px; }
-.final-price { font-weight: 700; color: var(--clr-primary); }
-.tbl-wrap { overflow-x: auto; }
-</style>
+<link rel="stylesheet" href="/assets/css/distribution.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

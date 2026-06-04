@@ -1,58 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('distribution', 'price');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.price-summary {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
-}
-.price-summary-card {
-  flex: 1;
-  min-width: 120px;
-  background: var(--clr-primary-lt);
-  border: 1px solid #c8e6c9;
-  border-radius: var(--radius);
-  padding: 10px 16px;
-  text-align: center;
-}
-.price-summary-card .ps-num {
-  font-size: 22px;
-  font-weight: 800;
-  color: var(--clr-primary);
-}
-.price-summary-card .ps-label {
-  font-size: 12px;
-  color: var(--clr-text-sub);
-  margin-top: 2px;
-}
-.tbl-price { width: 100%; border-collapse: collapse; }
-.tbl-price th {
-  background: var(--clr-primary);
-  color: #fff;
-  border: 1px solid var(--clr-primary-dk);
-  padding: 10px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
-  white-space: nowrap;
-}
-.tbl-price td {
-  border: 1px solid var(--clr-border);
-  padding: 9px 12px;
-  font-size: 13.5px;
-  vertical-align: middle;
-}
-.tbl-price tbody tr:hover td { background: #f9fcf9; }
-.tbl-price td.num  { text-align: right; font-variant-numeric: tabular-nums; }
-.tbl-price td.cent { text-align: center; }
-.price-today { font-weight: 700; color: var(--clr-text); }
-.tbl-wrap { overflow-x: auto; }
-</style>
+<link rel="stylesheet" href="/assets/css/distribution.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

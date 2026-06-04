@@ -1,82 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('support', 'notice');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.notice-search {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-.notice-search input {
-  flex: 1;
-  padding: 9px 14px;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-family: inherit;
-  transition: border-color var(--ease);
-}
-.notice-search input:focus { outline: none; border-color: var(--clr-primary); }
-.tbl-notice { width: 100%; border-collapse: collapse; }
-.tbl-notice th {
-  background: var(--clr-primary);
-  color: #fff;
-  padding: 11px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid var(--clr-primary-dk);
-  white-space: nowrap;
-  text-align: center;
-}
-.tbl-notice td {
-  border: 1px solid var(--clr-border);
-  padding: 11px 12px;
-  font-size: 13.5px;
-  vertical-align: middle;
-}
-.tbl-notice tbody tr:hover td { background: #f9fcf9; cursor: pointer; }
-.tbl-notice td.num   { text-align: center; color: var(--clr-text-sub); }
-.tbl-notice td.date  { text-align: center; color: var(--clr-text-sub); white-space: nowrap; }
-.tbl-notice td.views { text-align: center; color: var(--clr-text-sub); }
-.tbl-notice td.title a { color: var(--clr-text); text-decoration: none; }
-.tbl-notice td.title a:hover { color: var(--clr-primary); text-decoration: underline; }
-.notice-pin {
-  display: inline-block;
-  padding: 2px 8px;
-  font-size: 11px;
-  font-weight: 700;
-  background: var(--clr-primary);
-  color: #fff;
-  border-radius: 10px;
-  margin-right: 6px;
-  vertical-align: middle;
-}
-.pagination {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  margin-top: 24px;
-}
-.pg-btn {
-  min-width: 36px;
-  height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  background: var(--clr-white);
-  font-size: 13px;
-  color: var(--clr-text-sub);
-  cursor: pointer;
-  font-family: inherit;
-  transition: all var(--ease);
-}
-.pg-btn:hover:not(:disabled) { border-color: var(--clr-primary); color: var(--clr-primary); }
-.pg-btn.is-active { background: var(--clr-primary); border-color: var(--clr-primary); color: #fff; font-weight: 700; }
-.pg-btn:disabled { opacity: .4; cursor: default; pointer-events: none; }
-</style>
+<link rel="stylesheet" href="/assets/css/support.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

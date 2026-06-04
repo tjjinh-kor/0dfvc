@@ -1,72 +1,10 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('support', 'notice');
 $noticeId = max(0, (int)($_GET['id'] ?? 0));
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.notice-view-head {
-  border-bottom: 2px solid var(--clr-primary);
-  padding-bottom: 16px;
-  margin-bottom: 24px;
-}
-.notice-view-title {
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--clr-text);
-  line-height: 1.45;
-  margin-bottom: 10px;
-}
-.notice-view-meta {
-  display: flex;
-  gap: 20px;
-  font-size: 13px;
-  color: var(--clr-text-sub);
-}
-.notice-view-body {
-  min-height: 200px;
-  line-height: 1.8;
-  font-size: 14.5px;
-  color: var(--clr-text);
-  padding: 24px 0 32px;
-  border-bottom: 1px solid var(--clr-border);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.notice-nav {
-  margin-top: 24px;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-.notice-nav-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  font-size: 13.5px;
-  border-bottom: 1px solid var(--clr-border);
-  transition: background var(--ease);
-}
-.notice-nav-item:last-child { border-bottom: none; }
-.notice-nav-item:hover { background: var(--clr-bg); }
-.notice-nav-item a { color: var(--clr-text); text-decoration: none; flex: 1; }
-.notice-nav-item a:hover { color: var(--clr-primary); }
-.nav-label {
-  width: 60px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--clr-text-sub);
-  flex-shrink: 0;
-}
-.notice-nav-none { color: var(--clr-text-sub); font-style: italic; }
-.notice-back {
-  display: flex;
-  justify-content: center;
-  margin-top: 28px;
-}
-</style>
+<link rel="stylesheet" href="/assets/css/support.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

@@ -1,6 +1,111 @@
 /* ==========================================
-   사회공헌 페이지 공통 스타일
+   사회공헌 페이지 전용 스타일
+   (곰두리봉사단 / 김장나눔 / 나눔활동 / 사랑에열매)
    ========================================== */
+
+/* ── 공통 컴포넌트 (구 sub-pages.css) ──────── */
+.page-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--clr-text-sub);
+}
+.spinner-ring {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--clr-border);
+  border-top-color: var(--clr-primary);
+  border-radius: 50%;
+  animation: sp-spin .8s linear infinite;
+}
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+
+.page-error {
+  display: none;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--clr-text-sub);
+}
+.page-error .err-icon { margin-bottom: 16px; opacity: .3; }
+.page-error .err-msg  { font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
+
+.dev-notice {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  color: #795548;
+  margin-bottom: 16px;
+}
+
+.dist-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+}
+.filter-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--clr-text-sub);
+  white-space: nowrap;
+}
+.filter-date {
+  padding: 7px 12px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-family: inherit;
+  color: var(--clr-text);
+  background: var(--clr-white);
+  cursor: pointer;
+  transition: border-color var(--ease);
+}
+.filter-date:focus { outline: none; border-color: var(--clr-primary); }
+.filter-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.filter-tab {
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--clr-border);
+  border-radius: 20px;
+  background: var(--clr-white);
+  color: var(--clr-text-sub);
+  cursor: pointer;
+  transition: all var(--ease);
+  font-family: inherit;
+}
+.filter-tab:hover { border-color: var(--clr-primary); color: var(--clr-primary); }
+.filter-tab.is-active {
+  background: var(--clr-primary);
+  border-color: var(--clr-primary);
+  color: #fff;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px 0;
+  color: var(--clr-text-sub);
+  font-size: 14px;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .65; }
+}
 
 /* ── 개요 소개문 ─────────────────────────── */
 .sv-lead {
@@ -115,7 +220,6 @@
 }
 .gallery-item:focus-visible { outline: 2px solid var(--clr-primary); outline-offset: 2px; }
 .gallery-item:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-
 .gallery-thumb {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -133,7 +237,6 @@
   opacity: .45;
 }
 .gal-ph span { font-size: 11.5px; }
-
 .gal-overlay {
   position: absolute;
   inset: 0;
@@ -150,7 +253,6 @@
   transition: opacity var(--ease);
 }
 .gallery-item:hover .gal-overlay { opacity: 1; }
-
 .gal-title {
   margin: 0;
   padding: 10px 12px 4px;
@@ -167,8 +269,6 @@
   font-size: 12px;
   color: var(--clr-text-sub);
 }
-
-/* 결과 없음 */
 .gal-empty {
   grid-column: 1 / -1;
   text-align: center;
@@ -212,7 +312,6 @@
   line-height: 1.6;
   margin: 0;
 }
-
 .donation-cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -240,12 +339,7 @@
   line-height: 1;
 }
 .donation-amount small { font-size: .45em; font-weight: 600; color: var(--clr-text-sub); }
-.donation-desc {
-  font-size: 13.5px;
-  color: var(--clr-text-sub);
-  line-height: 1.7;
-}
-
+.donation-desc { font-size: 13.5px; color: var(--clr-text-sub); line-height: 1.7; }
 .donation-tbl-wrap { overflow-x: auto; }
 .donation-tbl { width: 100%; border-collapse: collapse; }
 .donation-tbl th {
@@ -279,15 +373,55 @@
 }
 .donation-total .td-amount { font-size: 15px; }
 
+/* ── 사랑에열매 알림 (fruit-of-love.php) ── */
+.fol-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+  font-size: 13.5px;
+  color: #6d4c0a;
+  line-height: 1.7;
+}
+.fol-notice svg { flex-shrink: 0; margin-top: 2px; }
+
+/* ── 김장나눔 하이라이트 (kimchi.php) ────── */
+.kimchi-highlight {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.kimchi-hl-card {
+  text-align: center;
+  padding: 22px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--clr-border);
+  background: var(--clr-bg);
+}
+.kimchi-hl-card .kh-icon  { font-size: 30px; line-height: 1; margin-bottom: 10px; }
+.kimchi-hl-card .kh-num   { display: block; font-size: 24px; font-weight: 800; color: var(--clr-primary); margin-bottom: 4px; }
+.kimchi-hl-card .kh-label { font-size: 12.5px; color: var(--clr-text-sub); }
+
 /* ── 반응형 ─────────────────────────────── */
 @media (max-width: 768px) {
-  .gallery-grid     { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .sv-act-list      { grid-template-columns: 1fr; }
-  .donation-cards   { grid-template-columns: 1fr; }
+  .gallery-grid   { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .sv-act-list    { grid-template-columns: 1fr; }
+  .donation-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .dist-filter { gap: 8px 10px; padding: 12px; }
+  .filter-tab  { padding: 5px 12px; font-size: 12px; }
+  .kimchi-highlight { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 480px) {
-  .gallery-grid { grid-template-columns: 1fr; }
-  .sv-stat { flex: 1 1 calc(50% - 8px); }
-  .sv-stats { gap: 10px; }
+  .gallery-grid    { grid-template-columns: 1fr; }
+  .sv-stat         { flex: 1 1 calc(50% - 8px); }
+  .sv-stats        { gap: 10px; }
   .donation-amount { font-size: 24px; }
+  .kimchi-highlight { grid-template-columns: 1fr; }
 }

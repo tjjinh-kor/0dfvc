@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('market', 'auctioneer');
 require_once dirname(__DIR__) . '/common/header.php';
@@ -18,79 +18,7 @@ $auctioneers = [
   ],
 ];
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.person-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px;
-  margin-top: 8px;
-}
-.person-card {
-  background: var(--clr-white);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  padding: 24px 16px 20px;
-  text-align: center;
-  transition: box-shadow var(--ease), transform var(--ease);
-}
-.person-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-.person-avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: var(--clr-primary-lt);
-  border: 3px solid var(--clr-primary);
-  margin: 0 auto 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.person-name {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--clr-text);
-  margin-bottom: 4px;
-}
-.person-role {
-  display: inline-block;
-  padding: 3px 10px;
-  background: var(--clr-primary);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 12px;
-  margin-bottom: 10px;
-}
-.person-career {
-  font-size: 13px;
-  color: var(--clr-text-sub);
-  margin-bottom: 6px;
-}
-.person-items {
-  font-size: 13px;
-  color: var(--clr-primary);
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-.person-cert {
-  font-size: 12px;
-  color: var(--clr-text-sub);
-  padding: 4px 10px;
-  background: var(--clr-bg);
-  border-radius: 4px;
-  display: inline-block;
-}
-.panel-count {
-  font-size: 13px;
-  color: var(--clr-text-sub);
-  margin-bottom: 16px;
-}
-.panel-count strong { color: var(--clr-primary); }
-</style>
+<link rel="stylesheet" href="/assets/css/market.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

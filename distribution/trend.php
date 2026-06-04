@@ -1,61 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('distribution', 'trend');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.trend-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  padding: 14px 18px;
-  background: var(--clr-bg);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  margin-bottom: 20px;
-}
-.trend-select {
-  padding: 7px 12px;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  font-size: 13.5px;
-  font-family: inherit;
-  color: var(--clr-text);
-  background: #fff;
-  cursor: pointer;
-  min-width: 160px;
-}
-.trend-select:focus { outline: none; border-color: var(--clr-primary); }
-.chart-box {
-  position: relative;
-  background: #fff;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  padding: 20px 16px 12px;
-  margin-bottom: 20px;
-}
-.chart-box canvas { max-height: 320px; }
-.trend-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-.trend-table th {
-  background: var(--clr-primary);
-  color: #fff;
-  border: 1px solid var(--clr-primary-dk);
-  padding: 9px 14px;
-  font-size: 13px;
-  text-align: center;
-  white-space: nowrap;
-}
-.trend-table td {
-  border: 1px solid var(--clr-border);
-  padding: 8px 14px;
-  font-size: 13.5px;
-  text-align: right;
-}
-.trend-table td:first-child { text-align: center; color: var(--clr-text-sub); }
-.trend-table tbody tr:hover td { background: #f9fcf9; }
-</style>
+<link rel="stylesheet" href="/assets/css/distribution.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

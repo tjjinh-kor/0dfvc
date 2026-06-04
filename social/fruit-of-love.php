@@ -1,25 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('social', 'fruit-of-love');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
 <link rel="stylesheet" href="/assets/css/social.css">
-<style>
-.fol-notice {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 20px;
-  background: #fff8e1;
-  border: 1px solid #ffe082;
-  border-radius: var(--radius);
-  margin-bottom: 32px;
-  font-size: 13.5px;
-  color: #6d4c0a;
-  line-height: 1.7;
-}
-.fol-notice svg { flex-shrink: 0; margin-top: 2px; }
-</style>
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>

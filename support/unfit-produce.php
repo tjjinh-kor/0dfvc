@@ -1,35 +1,9 @@
-<?php
+﻿<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('support', 'unfit-produce');
 require_once dirname(__DIR__) . '/common/header.php';
 ?>
-<link rel="stylesheet" href="/assets/css/sub-pages.css">
-<style>
-.tbl-unfit { width: 100%; border-collapse: collapse; }
-.tbl-unfit th {
-  background: var(--clr-primary);
-  color: #fff;
-  padding: 11px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  border: 1px solid var(--clr-primary-dk);
-  text-align: center;
-  white-space: nowrap;
-}
-.tbl-unfit td {
-  border: 1px solid var(--clr-border);
-  padding: 10px 12px;
-  font-size: 13.5px;
-  vertical-align: middle;
-  text-align: center;
-}
-.tbl-unfit td.left { text-align: left; }
-.tbl-unfit tbody tr:hover td { background: #f9fcf9; }
-.tbl-wrap { overflow-x: auto; }
-.result-fail    { color: #e53935; font-weight: 700; }
-.result-pass    { color: #2e7d32; font-weight: 700; }
-.result-caution { color: #e65100; font-weight: 700; }
-</style>
+<link rel="stylesheet" href="/assets/css/support.css">
 
 <div class="sub-wrap">
   <?php require_once dirname(__DIR__) . '/common/nav.php'; ?>
