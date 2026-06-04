@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('company', 'location');
 require_once dirname(__DIR__) . '/common/header.php';
@@ -13,12 +13,18 @@ require_once dirname(__DIR__) . '/common/header.php';
 
     <div class="location-wrap">
 
-      <!-- 카카오맵 -->
-      <div id="kakao-map"></div>
+      <!-- 카카오맵 iframe -->
+      <iframe
+        src="https://maps.google.com/maps?q=대전광역시+대덕구+한밭대로+987+오정농수산물도매시장&t=m&z=16&output=embed&hl=ko"
+        style="width:100%;height:420px;border:0;border-radius:16px;"
+        title="대전청과 위치 지도"
+        allowfullscreen
+        loading="lazy">
+      </iframe>
 
       <!-- 지도 앱 바로가기 -->
       <div class="location-btns">
-        <a href="https://map.kakao.com/link/to/대전청과,36.3594,127.3341"
+        <a href="https://map.kakao.com/link/search/대전광역시 대덕구 한밭대로 987 오정농수산물도매시장"
            class="btn-map btn-kakao"
            target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -26,7 +32,7 @@ require_once dirname(__DIR__) . '/common/header.php';
           </svg>
           카카오맵으로 보기
         </a>
-        <a href="https://map.naver.com/v5/search/대전광역시 유성구 도안대로 298"
+        <a href="https://map.naver.com/v5/search/대전광역시 대덕구 한밭대로 987"
            class="btn-map btn-naver"
            target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -50,15 +56,15 @@ require_once dirname(__DIR__) . '/common/header.php';
           </div>
           <div class="location-item">
             <span class="location-item-label">주소</span>
-            <span class="location-item-val">대전광역시 유성구 도안대로 298<br>(대전농수산물도매시장 청과부류)</span>
+            <span class="location-item-val">대전광역시 대덕구 한밭대로 987<br>오정농수산물도매시장 내 대전청과(주)</span>
           </div>
           <div class="location-item">
-            <span class="location-item-label">대표전화</span>
-            <span class="location-item-val"><a href="tel:042-610-3400">042-610-3400</a></span>
+            <span class="location-item-label">과일부</span>
+            <span class="location-item-val"><a href="tel:042-632-7750">042-632-7750~3</a></span>
           </div>
           <div class="location-item">
-            <span class="location-item-label">팩스</span>
-            <span class="location-item-val">042-610-3419</span>
+            <span class="location-item-label">채소부</span>
+            <span class="location-item-val"><a href="tel:042-636-5025">042-636-5025~6</a></span>
           </div>
           <div class="location-item">
             <span class="location-item-label">경매시간</span>
@@ -80,22 +86,13 @@ require_once dirname(__DIR__) . '/common/header.php';
           <div class="location-item">
             <span class="location-item-label">버스</span>
             <span class="location-item-val">
-              <strong>농수산물도매시장 정류장 하차</strong><br>
-              · 급행 1번 · 102번 · 201번
+              <strong>오정농수산물도매시장 정류장 하차</strong><br>
+              · 102번
             </span>
           </div>
           <div class="location-item">
-            <span class="location-item-label">지하철</span>
-            <span class="location-item-val">
-              1호선 <strong>반석역</strong> 하차 후 택시 약 10분
-            </span>
-          </div>
-          <div class="location-item">
-            <span class="location-item-label">자가용</span>
-            <span class="location-item-val">
-              호남고속도로 <strong>서대전IC</strong>에서 도안대로 방면 약 10분<br>
-              지하 주차장 무료 이용 가능
-            </span>
+            <span class="location-item-label">주차</span>
+            <span class="location-item-val">시장 내 주차장 이용 가능</span>
           </div>
         </div>
 
@@ -103,31 +100,5 @@ require_once dirname(__DIR__) . '/common/header.php';
     </div><!-- /.location-wrap -->
   </div>
 </div>
-
-<!-- 카카오맵 API -->
-<script type="text/javascript"
-        src="//dapi.kakao.com/v2/maps/sdk.js?appkey=YOUR_KAKAO_KEY&libraries=services">
-</script>
-<script>
-(function () {
-  var container = document.getElementById('kakao-map');
-  var options = {
-    center: new kakao.maps.LatLng(36.3594, 127.3341),
-    level: 4
-  };
-  var map = new kakao.maps.Map(container, options);
-
-  /* 마커 */
-  var markerPos = new kakao.maps.LatLng(36.3594, 127.3341);
-  var marker = new kakao.maps.Marker({ position: markerPos });
-  marker.setMap(map);
-
-  /* 인포윈도우 */
-  var infowindow = new kakao.maps.InfoWindow({
-    content: '<div style="padding:8px 12px;font-size:13px;font-weight:700;color:#1a5c2a;">대전청과(주)</div>'
-  });
-  infowindow.open(map, marker);
-}());
-</script>
 
 <?php require_once dirname(__DIR__) . '/common/footer.php'; ?>

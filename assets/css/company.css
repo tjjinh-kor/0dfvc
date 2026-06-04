@@ -448,12 +448,12 @@
 .disclosure-filter {
   display: flex;
   gap: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
   flex-wrap: wrap;
 }
 .filter-btn {
-  padding: 7px 20px;
-  font-size: 14px;
+  padding: 9px 24px;
+  font-size: 15px;
   font-weight: 600;
   border: 1.5px solid var(--clr-border);
   border-radius: 24px;
@@ -479,9 +479,9 @@
 .tbl-disclosure th {
   background: var(--clr-primary);
   color: #fff;
-  border: none;
-  padding: 13px 16px;
-  font-size: 14.5px;
+  border-right: 1px solid rgba(255,255,255,0.18);
+  padding: 14px 18px;
+  font-size: 15px;
   font-weight: 600;
   text-align: center;
   white-space: nowrap;
@@ -489,21 +489,19 @@
 .tbl-disclosure th:first-child { border-radius: 10px 0 0 0; }
 .tbl-disclosure th:last-child  { border-radius: 0 10px 0 0; }
 .tbl-disclosure td {
-  border: none;
-  border-bottom: 1px solid #f0f0f0;
-  padding: 13px 16px;
-  font-size: 14.5px;
+  border: 1px solid #dce8dd;
+  padding: 13px 18px;
+  font-size: 15px;
   vertical-align: middle;
 }
-.tbl-disclosure tbody tr:last-child td { border-bottom: none; }
 .tbl-disclosure tbody tr:hover td { background: var(--clr-primary-lt); }
 .tbl-disclosure td:first-child { text-align: center; }
 .tbl-disclosure td:nth-child(3) { text-align: center; color: var(--clr-text-sub); font-size: 14px; }
 .tbl-disclosure td:last-child { text-align: center; }
 .category-badge {
   display: inline-block;
-  padding: 4px 12px;
-  font-size: 12.5px;
+  padding: 5px 14px;
+  font-size: 13.5px;
   font-weight: 600;
   border-radius: 14px;
   background: var(--clr-primary-lt);
@@ -514,8 +512,8 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 6px 14px;
-  font-size: 13.5px;
+  padding: 7px 16px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--clr-primary);
   border: 1.5px solid var(--clr-primary);
@@ -533,10 +531,10 @@
   box-shadow: 0 2px 8px rgba(26,92,42,.2);
 }
 .tbl-notice {
-  margin-top: 16px;
-  font-size: 14px;
+  margin-top: 20px;
+  font-size: 15px;
   color: var(--clr-text-sub);
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 /* ── 매장구성 (store.php) ────────────────── */
@@ -756,6 +754,148 @@
   border-top: 2px solid #ccc;
   border-left: 2px solid #ccc;
   border-top-left-radius: 10px;
+}
+
+/* ── 경영공시 섹션 구조 (실데이터 반영) ────── */
+.disclosure-legal {
+  padding: 18px 24px;
+  background: var(--clr-primary-lt);
+  border: 1px solid #c8e6c9;
+  border-left: 4px solid var(--clr-primary);
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+  font-size: 15px;
+  color: var(--clr-text);
+  line-height: 1.9;
+}
+.disclosure-section { margin-bottom: 48px; }
+.disclosure-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--clr-primary);
+  border-left: 4px solid var(--clr-primary);
+  padding: 12px 18px;
+  background: var(--clr-primary-lt);
+  margin-bottom: 18px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.disclosure-section-date {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--clr-text-sub);
+}
+.tbl-fin { width: 100%; border-collapse: collapse; }
+.tbl-fin th {
+  background: var(--clr-primary);
+  color: #fff;
+  border-right: 1px solid rgba(255,255,255,0.18);
+  padding: 13px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.tbl-fin th:first-child { border-radius: 10px 0 0 0; }
+.tbl-fin th:last-child  { border-radius: 0 10px 0 0; }
+.tbl-fin td {
+  border: 1px solid #dce8dd;
+  padding: 13px 16px;
+  font-size: 15px;
+  vertical-align: middle;
+  text-align: left;
+  line-height: 1.5;
+}
+.tbl-fin tbody tr:hover td { background: var(--clr-primary-lt); }
+.tbl-fin .td-num    { text-align: right; font-variant-numeric: tabular-nums; padding-right: 28px; }
+.tbl-fin .td-pct    { text-align: center; }
+.tbl-fin .td-center { text-align: center; }
+.tbl-fin .td-indent { padding-left: 32px; }
+.tbl-fin .td-sub    { color: var(--clr-text-sub); }
+/* 주주현황·임원현황: 첫 번째 열 중앙 정렬 */
+.tbl-fin td:first-child { text-align: center; }
+.tbl-fin th:first-child { text-align: center !important; }
+/* 재무상태표·손익계산서(fin-tables-grid 내): 항목 열 좌측 정렬 유지 */
+.fin-tables-grid .tbl-fin td:first-child { text-align: left; }
+.fin-tables-grid .tbl-fin th:first-child { text-align: left !important; }
+.tbl-fin .tr-category td {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--clr-text-sub);
+  background: #f7f7f7;
+  padding: 8px 16px;
+  letter-spacing: .06em;
+}
+.tbl-fin .tr-category:hover td { background: #f7f7f7; }
+.tbl-fin .tr-subtotal td {
+  font-weight: 700;
+  font-size: 15px;
+  background: #f0f9f1;
+  border-top: 1px solid #d0e8d2;
+  color: var(--clr-text);
+}
+.tbl-fin .tr-total td {
+  font-weight: 700;
+  font-size: 15.5px;
+  background: var(--clr-primary-lt);
+  border-top: 2px solid var(--clr-primary);
+  color: var(--clr-primary);
+}
+.fin-tables-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+.fin-sub-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 12px;
+  padding-left: 6px;
+}
+.disclosure-download {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--clr-primary-lt);
+  border: 1px solid #c8e6c9;
+  border-radius: var(--radius);
+}
+.disclosure-download-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--clr-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.disclosure-download-text { flex: 1; }
+.disclosure-download-text strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 5px;
+}
+.disclosure-download-text span {
+  font-size: 14.5px;
+  color: var(--clr-text-sub);
+}
+@media (max-width: 768px) {
+  .fin-tables-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .disclosure-download { flex-wrap: wrap; gap: 12px; }
+  .tbl-fin th, .tbl-fin td { padding: 10px 12px; font-size: 13.5px; }
+  .tbl-fin .td-indent { padding-left: 22px; }
+  .disclosure-section-title { font-size: 15px; padding: 10px 14px; }
 }
 
 /* ── 페이지 타이틀 바 배경 (company) ─────── */
