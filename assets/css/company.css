@@ -356,6 +356,37 @@
   align-items: center;
 }
 
+/* ── 조직도 T자 분기 (감사/이사 레벨) ────── */
+.org-t-level {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  width: 100%;
+  align-items: center;
+}
+.org-t-left {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 16px 0;
+}
+.org-t-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 0;
+}
+.org-t-vline {
+  background: #ccc;
+  align-self: stretch;
+  min-height: 40px;
+}
+.org-t-hline {
+  height: 2px;
+  background: #ccc;
+  flex: 1;
+  min-width: 24px;
+}
+
 /* ── 조직도 트리 (tree 방식) ─────────────── */
 .org-tree {
   width: 100%;
