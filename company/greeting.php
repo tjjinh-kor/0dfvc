@@ -23,7 +23,7 @@ require_once dirname(__DIR__) . '/common/header.php';
           <span>대표이사 사진</span>
         </div>
         <p class="greeting-photo-caption">
-          홍길동 대표이사
+          송  인  석
           <span>대전청과(주) 대표이사</span>
         </p>
       </div>
@@ -62,7 +62,7 @@ require_once dirname(__DIR__) . '/common/header.php';
 
         <div class="greeting-sig">
           대전청과(주)
-          <strong>대표이사 홍길동</strong>
+          <strong>대표이사   송 인 석</strong>
         </div>
       </div>
 

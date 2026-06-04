@@ -425,3 +425,11 @@
   .donation-amount { font-size: 24px; }
   .kimchi-highlight { grid-template-columns: 1fr; }
 }
+
+/* ── 페이지 타이틀 바 배경 (social) ─────────── */
+.ptb-social {
+  background-image: url('/assets/images/sub/sub-social.jpg');
+}
+.ptb-social::before {
+  background: linear-gradient(135deg, rgba(60,20,0,.70) 0%, rgba(60,20,0,.40) 100%);
+}

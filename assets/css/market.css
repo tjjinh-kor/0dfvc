@@ -582,3 +582,11 @@
   .flow-chart { justify-content: flex-start; }
   .flow-box   { min-width: 80px; font-size: 12px; padding: 10px; }
 }
+
+/* ── 페이지 타이틀 바 배경 (market) ────────── */
+.ptb-market {
+  background-image: url('/assets/images/sub/sub-market.jpg');
+}
+.ptb-market::before {
+  background: linear-gradient(135deg, rgba(5,35,10,.74) 0%, rgba(5,35,10,.46) 100%);
+}

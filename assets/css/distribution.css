@@ -551,3 +551,11 @@
 @media (max-width: 480px) {
   .volume-summary { grid-template-columns: 1fr; }
 }
+
+/* ── 페이지 타이틀 바 배경 (distribution) ── */
+.ptb-distribution {
+  background-image: url('/assets/images/sub/sub-distribution.jpg');
+}
+.ptb-distribution::before {
+  background: linear-gradient(135deg, rgba(0,28,70,.72) 0%, rgba(0,28,70,.42) 100%);
+}

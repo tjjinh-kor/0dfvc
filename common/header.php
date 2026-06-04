@@ -91,9 +91,12 @@ $menu = $menu ?? getCurrentMenu('', '');
 <div id="mobileOverlay" class="mobile-overlay"></div>
 
 <?php if ($menu['sectionLabel']): ?>
-<div class="page-title-bar">
+<div class="page-title-bar ptb-<?= htmlspecialchars($menu['section']) ?>">
     <div class="page-title-inner">
-        <span class="page-title-text"><?= htmlspecialchars($menu['pageLabel']) ?></span>
+        <div class="page-title-left">
+            <span class="page-title-sub"><?= htmlspecialchars($menu['sectionLabel']) ?></span>
+            <span class="page-title-text"><?= htmlspecialchars($menu['pageLabel']) ?></span>
+        </div>
         <nav class="breadcrumb" aria-label="breadcrumb">
             <ol>
                 <li><a href="<?= BASE_PATH ?>/">홈</a></li>

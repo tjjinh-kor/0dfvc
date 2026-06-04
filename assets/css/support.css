@@ -389,3 +389,11 @@
   .dist-filter { gap: 8px 10px; padding: 12px; }
   .filter-tab  { padding: 5px 12px; font-size: 12px; }
 }
+
+/* ── 페이지 타이틀 바 배경 (support) ────────── */
+.ptb-support {
+  background-image: url('/assets/images/sub/sub-support.jpg');
+}
+.ptb-support::before {
+  background: linear-gradient(135deg, rgba(20,25,55,.72) 0%, rgba(20,25,55,.44) 100%);
+}

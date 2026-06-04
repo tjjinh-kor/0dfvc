@@ -105,7 +105,7 @@ require_once dirname(__DIR__) . '/common/header.php';
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon" style="color:var(--clr-accent);">11월</span>대전청과 창립 — 대전광역시 농수산물도매시장 청과부류 도매법인 출범</li>
+            <li><span class="tl-mon">11월</span>대전청과 창립 — 대전광역시 농수산물도매시장 청과부류 도매법인 출범</li>
           </ul>
         </div>
       </div>
