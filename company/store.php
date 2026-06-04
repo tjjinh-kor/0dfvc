@@ -1,60 +1,7 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('company', 'store');
 require_once dirname(__DIR__) . '/common/header.php';
-
-$floors = [
-    [
-        'label'   => 'B1층',
-        'name'    => '지하 1층',
-        'icon'    => 'parking',
-        'color'   => '#607d8b',
-        'summary' => '주차장',
-        'areas'   => [
-            ['zone' => '주차구역', 'desc' => '승용차 약 200대 동시 수용 가능한 지하 주차장'],
-            ['zone' => '하역장',   'desc' => '새벽 경매 후 물량 이동을 위한 화물 하역 전용 통로'],
-        ],
-    ],
-    [
-        'label'   => '1F',
-        'name'    => '지상 1층',
-        'icon'    => 'auction',
-        'color'   => '#1a5c2a',
-        'summary' => '청과 경매장 · 산지유통인 구역',
-        'areas'   => [
-            ['zone' => '청과 경매장',    'desc' => '약 3,000㎡ 규모의 주 경매 공간으로 매일 새벽 2시 경매 진행'],
-            ['zone' => '인도장',         'desc' => '경매 낙찰 물량을 중도매인에게 인도하는 공간'],
-            ['zone' => '산지유통인 사무실', 'desc' => '전국 산지 농가 및 유통인 전용 업무 공간 (약 20개 룸)'],
-            ['zone' => '고객 안내센터',  'desc' => '방문 고객 안내 및 분실물 보관'],
-        ],
-    ],
-    [
-        'label'   => '2F',
-        'name'    => '지상 2층',
-        'icon'    => 'store',
-        'color'   => '#2e7d32',
-        'summary' => '중도매인 점포',
-        'areas'   => [
-            ['zone' => '중도매인 점포',  'desc' => '100개 점포 운영 — 과일·채소 소매 및 소도매 거래'],
-            ['zone' => '냉장 보관실',    'desc' => '점포별 전용 냉장 창고 (온도 0~5℃ 유지)'],
-            ['zone' => '공용 편의구역',  'desc' => '구매자 대기공간 및 간이 휴게 시설'],
-        ],
-    ],
-    [
-        'label'   => '3F',
-        'name'    => '지상 3층',
-        'icon'    => 'office',
-        'color'   => '#388e3c',
-        'summary' => '관리동 · 편의시설',
-        'areas'   => [
-            ['zone' => '본사 사무실',  'desc' => '대전청과(주) 본사 — 경영지원, 영업, 경매사업 부서'],
-            ['zone' => '대회의실',     'desc' => '약 50석 규모의 대회의실 (외부 대관 가능)'],
-            ['zone' => '소회의실',     'desc' => '6인용 소회의실 2개 운영'],
-            ['zone' => '직원 식당',    'desc' => '임직원 및 협력업체 직원 이용 가능 (평일 운영)'],
-            ['zone' => '직원 휴게실',  'desc' => '복지 휴게 공간 — 커피머신, 안마의자 등'],
-        ],
-    ],
-];
 ?>
 <link rel="stylesheet" href="/assets/css/company.css">
 
@@ -64,56 +11,38 @@ $floors = [
   <div class="sub-content">
     <h2 class="sub-content-title">매장구성</h2>
 
-    <!-- 층 탭 버튼 -->
-    <div class="floor-nav">
-      <?php foreach ($floors as $i => $fl): ?>
-      <button class="floor-nav-btn<?= $i === 1 ? ' is-active' : '' ?>"
-              data-target="floor-<?= $i ?>">
-        <?= htmlspecialchars($fl['label']) ?>
-      </button>
-      <?php endforeach; ?>
+    <div class="store-map-wrap">
+      <img
+        src="/assets/images/store-map.jpg"
+        alt="매장 구성도"
+        class="store-map-img"
+        id="storeMapImg"
+      >
+      <p class="store-map-hint">이미지를 클릭하면 크게 볼 수 있습니다.</p>
     </div>
 
-    <!-- 층별 패널 -->
-    <?php foreach ($floors as $i => $fl): ?>
-    <div class="floor-panel<?= $i === 1 ? ' is-active' : '' ?>" id="floor-<?= $i ?>">
-
-      <div class="floor-header" style="background-color:<?= htmlspecialchars($fl['color']) ?>;">
-        <div class="floor-badge"><?= htmlspecialchars($fl['label']) ?></div>
-        <div class="floor-header-text">
-          <div class="floor-name"><?= htmlspecialchars($fl['name']) ?></div>
-          <div class="floor-summary"><?= htmlspecialchars($fl['summary']) ?></div>
-        </div>
-      </div>
-
-      <div class="floor-areas">
-        <?php foreach ($fl['areas'] as $area): ?>
-        <div class="floor-area">
-          <div class="floor-area-zone"><?= htmlspecialchars($area['zone']) ?></div>
-          <div class="floor-area-desc"><?= htmlspecialchars($area['desc']) ?></div>
-        </div>
-        <?php endforeach; ?>
-      </div>
-
+    <!-- 라이트박스 -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose" aria-label="닫기">&#10005;</button>
+      <img src="/assets/images/store-map.jpg" alt="매장 구성도 확대" class="lightbox-img">
     </div>
-    <?php endforeach; ?>
 
   </div>
 </div>
 
 <script>
 (function () {
-  var navBtns = document.querySelectorAll('.floor-nav-btn');
-  var panels  = document.querySelectorAll('.floor-panel');
+  var img      = document.getElementById('storeMapImg');
+  var box      = document.getElementById('lightbox');
+  var closeBtn = document.getElementById('lightboxClose');
 
-  navBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      navBtns.forEach(function (b) { b.classList.remove('is-active'); });
-      panels.forEach(function (p) { p.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      document.getElementById(btn.dataset.target).classList.add('is-active');
-    });
-  });
+  function open()  { box.classList.add('is-open');    document.body.style.overflow = 'hidden'; }
+  function close() { box.classList.remove('is-open'); document.body.style.overflow = ''; }
+
+  img.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 }());
 </script>
 

@@ -85,22 +85,22 @@
   flex-shrink: 0;
   text-align: center;
 }
-.greeting-photo-box {
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  background: linear-gradient(155deg, #eef6f0 0%, #d9eddd 100%);
-  border: none;
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #aaa;
-  font-size: 14px;
-  gap: 12px;
-  box-shadow: 0 4px 20px rgba(26,92,42,.1);
+.ceo-photo {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #f5b400;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: #fff;
 }
-.greeting-photo-box svg { opacity: .3; }
+.ceo-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .greeting-photo-caption {
   margin-top: 18px;
   font-size: 15px;
@@ -538,89 +538,66 @@
 }
 
 /* ── 매장구성 (store.php) ────────────────── */
-.floor-nav {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-}
-.floor-nav-btn {
-  padding: 9px 24px;
-  font-size: 15px;
-  font-weight: 600;
-  border: 1.5px solid var(--clr-border);
-  border-radius: 24px;
-  background: #fff;
-  color: var(--clr-text-sub);
-  cursor: pointer;
-  transition: all var(--ease);
-  font-family: inherit;
-  box-shadow: 0 1px 4px rgba(0,0,0,.04);
-}
-.floor-nav-btn:hover {
-  border-color: var(--clr-primary);
-  color: var(--clr-primary);
-  background: var(--clr-primary-lt);
-}
-.floor-nav-btn.is-active {
-  background: var(--clr-primary);
-  border-color: var(--clr-primary);
-  color: #fff;
-  box-shadow: 0 3px 12px rgba(26,92,42,.25);
-}
-.floor-panel { display: none; }
-.floor-panel.is-active { display: block; }
-.floor-header {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 24px 28px;
-  border-radius: 14px;
-  margin-bottom: 20px;
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(0,0,0,.12);
-}
-.floor-badge {
-  font-size: 28px;
-  font-weight: 900;
-  min-width: 60px;
+/* ── 매장구성 (store.php) ─────────────── */
+.store-map-wrap {
   text-align: center;
-  opacity: .95;
 }
-.floor-name {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-.floor-summary { font-size: 14px; opacity: .85; }
-.floor-areas { display: flex; flex-direction: column; gap: 10px; }
-.floor-area {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 16px 20px;
-  background: #f9fdf9;
-  border: none;
+.store-map-img {
+  max-width: 100%;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.05);
-  transition: box-shadow var(--ease), transform var(--ease);
+  box-shadow: 0 4px 20px rgba(0,0,0,.10);
+  cursor: zoom-in;
+  display: block;
+  margin: 0 auto;
+  transition: box-shadow .2s ease, transform .2s ease;
 }
-.floor-area:hover {
-  box-shadow: 0 4px 16px rgba(26,92,42,.1);
+.store-map-img:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,.16);
   transform: translateY(-2px);
 }
-.floor-area-zone {
-  flex-shrink: 0;
-  min-width: 130px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--clr-primary);
+.store-map-hint {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--clr-text-sub);
 }
-.floor-area-desc {
-  font-size: 15px;
-  color: #555;
-  line-height: 1.65;
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.88);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
 }
+.lightbox.is-open { display: flex; }
+.lightbox-img {
+  max-width: 92vw;
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.5);
+  object-fit: contain;
+  cursor: default;
+}
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: rgba(255,255,255,.15);
+  border: none;
+  color: #fff;
+  font-size: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s ease;
+  line-height: 1;
+}
+.lightbox-close:hover { background: rgba(255,255,255,.30); }
 
 /* ── 찾아오시는길 (location.php) ─────────── */
 .location-wrap {
@@ -717,7 +694,8 @@
 /* ── 반응형 ─────────────────────────────── */
 @media (max-width: 768px) {
   .greeting-wrap { flex-direction: column; gap: 28px; }
-  .greeting-photo { width: 160px; }
+  .greeting-photo { width: 100%; }
+  .ceo-photo { width: 140px; height: 140px; }
   .greeting-text .lead { font-size: 17px; padding: 16px 18px; }
   .timeline { padding-left: 76px; }
   .timeline::before { left: 50px; }
@@ -731,11 +709,7 @@
   .tbl-disclosure { font-size: 13px; }
   .tbl-disclosure th,
   .tbl-disclosure td { padding: 9px 8px; }
-  .floor-area { flex-direction: column; gap: 6px; }
-  .floor-area-zone { min-width: auto; }
-  .floor-badge { font-size: 22px; min-width: 48px; }
-  .floor-header { padding: 18px 20px; border-radius: 10px; }
-  .location-card { padding: 18px 16px; border-radius: 12px; }
+.location-card { padding: 18px 16px; border-radius: 12px; }
 }
 
 /* ── 조직도 L자형 라운드 커넥터 ─────────── */

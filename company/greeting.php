@@ -15,12 +15,8 @@ require_once dirname(__DIR__) . '/common/header.php';
 
       <!-- 대표이사 사진 -->
       <div class="greeting-photo">
-        <div class="greeting-photo-box">
-          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" stroke-width="1.2">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-          <span>대표이사 사진</span>
+        <div class="ceo-photo">
+          <img src="./images/ceo.jpg" alt="대표이사">
         </div>
         <p class="greeting-photo-caption">
           송  인  석

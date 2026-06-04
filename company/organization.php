@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('company', 'organization');
 require_once dirname(__DIR__) . '/common/header.php';
@@ -18,22 +18,38 @@ require_once dirname(__DIR__) . '/common/header.php';
         <div class="org-box org-box-ceo">대표이사</div>
         <div class="org-vline" style="height:20px;"></div>
 
-        <!-- ② T-분기: 감사(좌) / 이사(우) — 세로선이 관통하며 연결 -->
-        <div class="org-t-level">
-          <div class="org-t-left">
+        <!-- ② 부사장 (단독 중앙) -->
+        <div class="org-box org-box-dept">부사장</div>
+
+        <div class="org-vline" style="height:20px;"></div>
+
+        <!-- ③ 감사(과일부 열) + 이사(관리부 열) — 같은 행, 감사↔중앙 연결선 유지 -->
+        <div style="display:flex; width:100%; position:relative; align-items:center; padding:16px 0;">
+
+          <!-- 중앙 세로선 (부사장↔부서 연결) -->
+          <div style="position:absolute; left:calc(50% - 1px); top:0; bottom:0; width:2px; background:#ccc;"></div>
+
+          <!-- 감사→중앙 수평 연결선 -->
+          <div style="position:absolute; left:calc(100%/6); right:50%; top:calc(50% - 1px); height:2px; background:#ccc;"></div>
+
+          <!-- 과일부 열: 감사 -->
+          <div style="flex:1; display:flex; justify-content:center; align-items:center; position:relative; z-index:1;">
             <div class="org-box org-box-audit" style="min-width:110px;">감사</div>
-            <div class="org-t-hline" style="width:72px; flex:none;"></div>
           </div>
-          <div class="org-t-vline"></div>
-          <div class="org-t-right">
-            <div class="org-t-hline" style="width:72px; flex:none;"></div>
+
+          <!-- 채소부 열: 세로선 통과 -->
+          <div style="flex:1;"></div>
+
+          <!-- 관리부 열: 이사 -->
+          <div style="flex:1; display:flex; justify-content:center; align-items:center; position:relative; z-index:1;">
             <div class="org-box org-box-audit" style="min-width:110px;">이사</div>
           </div>
+
         </div>
 
         <div class="org-vline" style="height:20px;"></div>
 
-        <!-- ③ 하위 부서 3개 분기 -->
+        <!-- ④ 하위 부서 3개 분기 -->
         <div class="org-branch org-cols-3">
 
           <!-- 과일부 -->
