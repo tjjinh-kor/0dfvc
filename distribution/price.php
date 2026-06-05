@@ -11,10 +11,6 @@ require_once dirname(__DIR__) . '/common/header.php';
   <div class="sub-content">
     <h2 class="sub-content-title">시세현황</h2>
 
-    <div class="dev-notice" id="dev-notice">
-      📊 API 연결 전 테스트 데이터입니다.
-    </div>
-
     <!-- 필터 -->
     <div class="dist-filter">
       <span class="filter-label">기준일</span>
@@ -88,22 +84,6 @@ require_once dirname(__DIR__) . '/common/header.php';
 <script src="<?= BASE_PATH ?>/assets/js/config.js"></script>
 <script src="<?= BASE_PATH ?>/assets/js/distribution.js"></script>
 <script>
-/* ── 더미 데이터 ─────────────────────────────────────── */
-var DUMMY_PRICES = [
-  {category:'과일', item_name:'사과 (후지)',  unit:'10kg', today_price:42000, yesterday_price:41000, week_ago_price:40000, change_pct:2.4,  change_direction:'up'},
-  {category:'과일', item_name:'배 (원황)',    unit:'15kg', today_price:55000, yesterday_price:56000, week_ago_price:53000, change_pct:-1.8, change_direction:'down'},
-  {category:'과일', item_name:'감귤',          unit:'5kg',  today_price:18000, yesterday_price:18000, week_ago_price:17000, change_pct:0,    change_direction:'same'},
-  {category:'과일', item_name:'포도 (샤인)',  unit:'4kg',  today_price:32000, yesterday_price:30000, week_ago_price:29000, change_pct:6.7,  change_direction:'up'},
-  {category:'채소', item_name:'배추',          unit:'포기', today_price:4500,  yesterday_price:4200,  week_ago_price:4000,  change_pct:7.1,  change_direction:'up'},
-  {category:'채소', item_name:'무',            unit:'개',   today_price:1800,  yesterday_price:1900,  week_ago_price:1700,  change_pct:-5.3, change_direction:'down'},
-  {category:'채소', item_name:'대파',          unit:'kg',   today_price:3200,  yesterday_price:3100,  week_ago_price:3000,  change_pct:3.2,  change_direction:'up'},
-  {category:'채소', item_name:'시금치',        unit:'4kg',  today_price:22000, yesterday_price:22000, week_ago_price:20000, change_pct:0,    change_direction:'same'},
-  {category:'채소', item_name:'오이',          unit:'kg',   today_price:2800,  yesterday_price:3000,  week_ago_price:2600,  change_pct:-6.7, change_direction:'down'},
-  {category:'기타', item_name:'고추 (청양)',   unit:'kg',   today_price:12000, yesterday_price:11500, week_ago_price:11000, change_pct:4.3,  change_direction:'up'},
-  {category:'기타', item_name:'마늘',          unit:'kg',   today_price:8500,  yesterday_price:8300,  week_ago_price:8000,  change_pct:2.4,  change_direction:'up'},
-  {category:'기타', item_name:'생강',          unit:'kg',   today_price:15000, yesterday_price:15500, week_ago_price:14000, change_pct:-3.2, change_direction:'down'},
-];
-
 var currentCat = '';
 
 /* ── 초기화 ──────────────────────────────────────────── */
@@ -117,7 +97,6 @@ var currentCat = '';
     loadPrices();
   });
 
-  Dist.showDevNotice();
   loadPrices();
 }());
 
@@ -134,10 +113,7 @@ function loadPrices() {
   Dist.apiFetch('/api/prices', params)
     .then(function(res) { renderPrices(res.data || []); })
     .catch(function() {
-      var rows = DUMMY_PRICES.filter(function(r) {
-        return !currentCat || r.category === currentCat;
-      });
-      renderPrices(rows);
+      Dist.showError('데이터를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.');
     });
 }
 

@@ -11,10 +11,6 @@ require_once dirname(__DIR__) . '/common/header.php';
   <div class="sub-content">
     <h2 class="sub-content-title">반입물량</h2>
 
-    <div class="dev-notice" id="dev-notice">
-      📊 API 연결 전 테스트 데이터입니다.
-    </div>
-
     <!-- 필터 -->
     <div class="dist-filter">
       <span class="filter-label">기준일</span>
@@ -89,21 +85,6 @@ require_once dirname(__DIR__) . '/common/header.php';
 <script src="<?= BASE_PATH ?>/assets/js/config.js"></script>
 <script src="<?= BASE_PATH ?>/assets/js/distribution.js"></script>
 <script>
-var DUMMY_VOLUME = [
-  {category:'과일', item_name:'사과 (후지)',  origin:'경북 청송', quantity:5200, unit:'kg'},
-  {category:'과일', item_name:'배 (원황)',    origin:'충남 천안', quantity:3800, unit:'kg'},
-  {category:'과일', item_name:'감귤',          origin:'제주 서귀포', quantity:8500, unit:'kg'},
-  {category:'과일', item_name:'포도 (샤인)',  origin:'경북 김천', quantity:1200, unit:'kg'},
-  {category:'채소', item_name:'배추',          origin:'강원 영월', quantity:12000, unit:'kg'},
-  {category:'채소', item_name:'무',            origin:'경기 이천', quantity:7800, unit:'kg'},
-  {category:'채소', item_name:'대파',          origin:'전남 진도', quantity:3200, unit:'kg'},
-  {category:'채소', item_name:'시금치',        origin:'경남 남해', quantity:1500, unit:'kg'},
-  {category:'채소', item_name:'오이',          origin:'경북 상주', quantity:2400, unit:'kg'},
-  {category:'기타', item_name:'마늘',          origin:'경남 창녕', quantity:4200, unit:'kg'},
-  {category:'기타', item_name:'고추 (청양)',   origin:'충북 청주', quantity:1800, unit:'kg'},
-  {category:'기타', item_name:'생강',          origin:'전남 완도', quantity:900,  unit:'kg'},
-];
-
 var currentCat = '';
 
 (function init() {
@@ -116,7 +97,6 @@ var currentCat = '';
     loadVolume();
   });
 
-  Dist.showDevNotice();
   loadVolume();
 }());
 
@@ -132,10 +112,7 @@ function loadVolume() {
   Dist.apiFetch('/api/receipt', params)
     .then(function(res) { renderVolume(res.data || []); })
     .catch(function() {
-      var rows = DUMMY_VOLUME.filter(function(r) {
-        return !currentCat || r.category === currentCat;
-      });
-      renderVolume(rows);
+      Dist.showError('데이터를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.');
     });
 }
 

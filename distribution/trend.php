@@ -11,10 +11,6 @@ require_once dirname(__DIR__) . '/common/header.php';
   <div class="sub-content">
     <h2 class="sub-content-title">품목별동향</h2>
 
-    <div class="dev-notice" id="dev-notice">
-      📊 API 연결 전 테스트 데이터입니다.
-    </div>
-
     <!-- 컨트롤 -->
     <div class="trend-controls">
       <span class="filter-label">품목 선택</span>
@@ -69,30 +65,14 @@ require_once dirname(__DIR__) . '/common/header.php';
 <script src="<?= BASE_PATH ?>/assets/js/distribution.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-/* ── 더미 데이터 생성 ──────────────────────────────────── */
 var ITEMS_META = {
-  '사과 (후지)': { base: 40000, unit: '10kg' },
-  '배 (원황)':   { base: 54000, unit: '15kg' },
-  '배추':         { base: 4200,  unit: '포기' },
-  '대파':         { base: 3000,  unit: 'kg'  },
-  '마늘':         { base: 8200,  unit: 'kg'  },
-  '고추 (청양)':  { base: 11500, unit: 'kg'  },
+  '사과 (후지)': { unit: '10kg' },
+  '배 (원황)':   { unit: '15kg' },
+  '배추':         { unit: '포기' },
+  '대파':         { unit: 'kg'  },
+  '마늘':         { unit: 'kg'  },
+  '고추 (청양)':  { unit: 'kg'  },
 };
-
-function makeDummy(item, days) {
-  var meta = ITEMS_META[item];
-  var rows = [];
-  for (var i = days - 1; i >= 0; i--) {
-    var d    = new Date();
-    d.setDate(d.getDate() - i);
-    var date = d.toISOString().split('T')[0];
-    var rand = (Math.random() - 0.48) * meta.base * 0.04;
-    var prev = rows.length ? rows[rows.length - 1].price : meta.base;
-    var p    = Math.max(100, Math.round(prev + rand));
-    rows.push({ trend_date: date, price: p, unit: meta.unit });
-  }
-  return rows;
-}
 
 var chartInst = null;
 var currentItem = Object.keys(ITEMS_META)[0];
@@ -117,7 +97,6 @@ var currentDays = 7;
     loadTrend();
   });
 
-  Dist.showDevNotice();
   loadTrend();
 }());
 
@@ -128,7 +107,7 @@ function loadTrend() {
 
   Dist.apiFetch('/api/prices/trend', { item: currentItem, days: currentDays })
     .then(function(res) { renderTrend(res.data || []); })
-    .catch(function()   { renderTrend(makeDummy(currentItem, currentDays)); });
+    .catch(function()   { Dist.showError('데이터를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.'); });
 }
 
 /* ── 렌더 ───────────────────────────────────────────────── */

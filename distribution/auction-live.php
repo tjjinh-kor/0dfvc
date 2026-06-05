@@ -26,10 +26,6 @@ require_once dirname(__DIR__) . '/common/header.php';
       </div>
     </div>
 
-    <div class="dev-notice" id="dev-notice">
-      📊 API 연결 전 테스트 데이터입니다.
-    </div>
-
     <!-- 필터 -->
     <div class="dist-filter">
       <span class="filter-label">상태</span>
@@ -92,30 +88,6 @@ require_once dirname(__DIR__) . '/common/header.php';
 <script src="<?= BASE_PATH ?>/assets/js/config.js"></script>
 <script src="<?= BASE_PATH ?>/assets/js/distribution.js"></script>
 <script>
-/* ── 더미 데이터 ───────────────────────────────────────── */
-var BASE_LOTS = [
-  {lot_no:'A001', item_name:'사과 (후지)', category:'과일', origin:'경북 청송', grade:'특', quantity:100, unit:'kg', starting_price:4200, final_price:4350, status:'completed'},
-  {lot_no:'A002', item_name:'배 (원황)',   category:'과일', origin:'충남 천안', grade:'상', quantity:80,  unit:'kg', starting_price:3700, final_price:0,    status:'ongoing'},
-  {lot_no:'A003', item_name:'포도 (샤인)',  category:'과일', origin:'경북 김천', grade:'특', quantity:60,  unit:'kg', starting_price:8000, final_price:0,    status:'waiting'},
-  {lot_no:'A004', item_name:'감귤',          category:'과일', origin:'제주 서귀포', grade:'보통', quantity:200, unit:'kg', starting_price:3500, final_price:3200, status:'cancelled'},
-  {lot_no:'A005', item_name:'배추',          category:'채소', origin:'강원 영월', grade:'상', quantity:150, unit:'포기', starting_price:4000, final_price:4500, status:'completed'},
-  {lot_no:'A006', item_name:'무',            category:'채소', origin:'경기 이천', grade:'상', quantity:200, unit:'개',   starting_price:1500, final_price:0,    status:'ongoing'},
-  {lot_no:'A007', item_name:'대파',          category:'채소', origin:'전남 진도', grade:'특', quantity:100, unit:'kg',   starting_price:3000, final_price:3200, status:'completed'},
-  {lot_no:'A008', item_name:'고추 (청양)',   category:'기타', origin:'충북 청주', grade:'상', quantity:80,  unit:'kg',   starting_price:11000, final_price:11500, status:'completed'},
-  {lot_no:'A009', item_name:'마늘',          category:'기타', origin:'경남 창녕', grade:'특', quantity:50,  unit:'kg',   starting_price:8000, final_price:0,    status:'waiting'},
-  {lot_no:'A010', item_name:'시금치',        category:'채소', origin:'경남 남해', grade:'상', quantity:40,  unit:'kg',   starting_price:5000, final_price:0,    status:'waiting'},
-];
-
-function makeDummyAuction() {
-  var now = new Date();
-  return BASE_LOTS.map(function(lot, i) {
-    var t = new Date(now); t.setMinutes(t.getMinutes() - i * 3);
-    return Object.assign({}, lot, {
-      auction_at: t.toISOString().replace('T', ' ').substring(0, 19),
-    });
-  });
-}
-
 /* ── 자동 갱신 상태 ────────────────────────────────────── */
 var REFRESH_SEC = 30;
 var countdown   = REFRESH_SEC;
@@ -127,7 +99,6 @@ var currentCat    = '';
 (function init() {
   Dist.initTabs('#status-tabs', function(val) { currentStatus = val; loadAuction(); });
   Dist.initTabs('#cat-tabs',    function(val) { currentCat    = val; loadAuction(); });
-  Dist.showDevNotice();
   loadAuction();
 }());
 
@@ -143,16 +114,7 @@ function loadAuction() {
 
   Dist.apiFetch('/api/auction/live', params)
     .then(function(res) { renderAuction(res.data || []); })
-    .catch(function()   { renderAuction(filterDummy()); });
-}
-
-function filterDummy() {
-  var rows = makeDummyAuction();
-  return rows.filter(function(r) {
-    var okS = !currentStatus || r.status   === currentStatus;
-    var okC = !currentCat    || r.category === currentCat;
-    return okS && okC;
-  });
+    .catch(function()   { Dist.showError('데이터를 불러올 수 없습니다. 잠시 후 다시 시도해주세요.'); });
 }
 
 /* ── 테이블 렌더 ─────────────────────────────────────────── */

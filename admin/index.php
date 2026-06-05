@@ -15,17 +15,17 @@ try {
 
     $stats['notice']         = (int)$db->query('SELECT COUNT(*) FROM notice')->fetchColumn();
     $stats['contact_total']  = (int)$db->query('SELECT COUNT(*) FROM contact_inquiry')->fetchColumn();
-    $stats['contact_unread'] = (int)$db->query('SELECT COUNT(*) FROM contact_inquiry WHERE is_read = 0')->fetchColumn();
+    $stats['contact_unread'] = (int)$db->query('SELECT COUNT(*) FROM contact_inquiry WHERE is_answered = 0')->fetchColumn();
     $stats['prices_today']   = (int)$db->query("SELECT COUNT(*) FROM prices WHERE recorded_at = CURDATE()")->fetchColumn();
-    $stats['unclaimed']      = (int)$db->query('SELECT COUNT(*) FROM unclaimed')->fetchColumn();
-    $stats['unfit']          = (int)$db->query('SELECT COUNT(*) FROM unfit_produce')->fetchColumn();
+    $stats['unclaimed']      = (int)$db->query('SELECT COUNT(*) FROM unclaimed_products')->fetchColumn();
+    $stats['unfit']          = (int)$db->query('SELECT COUNT(*) FROM unfit_products')->fetchColumn();
 
     $recent_notices = $db->query(
         'SELECT id, title, is_pinned, view_count, created_at FROM notice ORDER BY created_at DESC LIMIT 5'
     )->fetchAll();
 
     $recent_contacts = $db->query(
-        'SELECT id, name, subject, is_read, created_at FROM contact_inquiry ORDER BY created_at DESC LIMIT 5'
+        'SELECT id, name, subject, is_answered, created_at FROM contact_inquiry ORDER BY created_at DESC LIMIT 5'
     )->fetchAll();
 
 } catch (Throwable $e) {
@@ -46,7 +46,7 @@ require_once __DIR__ . '/admin_header.php';
   <div class="stat-card">
     <a href="<?= BASE_PATH ?>/admin/contact_list.php">
       <div class="stat-num <?= $stats['contact_unread'] > 0 ? 'danger' : '' ?>"><?= $stats['contact_unread'] ?></div>
-      <div class="stat-label">미읽음 문의</div>
+      <div class="stat-label">미답변 문의</div>
       <div class="stat-hint">전체 <?= $stats['contact_total'] ?>건</div>
     </a>
   </div>
@@ -128,7 +128,7 @@ require_once __DIR__ . '/admin_header.php';
           <?php else: foreach ($recent_contacts as $c): ?>
           <tr>
             <td>
-              <?php if (!$c['is_read']): ?><span class="read-badge"></span><?php endif; ?>
+              <?php if (!$c['is_answered']): ?><span class="read-badge"></span><?php endif; ?>
               <?= e($c['name']) ?>
             </td>
             <td class="tbl-ellipsis">

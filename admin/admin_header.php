@@ -55,6 +55,11 @@ function _sb(string $page, string $cur): string {
       <?php endif; ?>
     </a>
 
+    <a href="<?= BASE_PATH ?>/admin/org_member_list.php" class="sb-link<?= _sb('org_member', $_pg) ?>">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      조직도 담당자 관리
+    </a>
+
     <div class="sb-section-label">공시 데이터</div>
 
     <a href="<?= BASE_PATH ?>/admin/prices_form.php" class="sb-link<?= _sb('prices', $_pg) ?>">

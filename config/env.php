@@ -30,7 +30,7 @@ define('SITE_NAME', '대전청과(주)');
 if ($_djcg_isLocal) {
     define('BASE_PATH', '');
     define('SITE_URL',  'http://localhost');
-    define('API_URL',   'http://localhost/0dfvc_api');
+    define('API_URL',   'http://localhost:8001');
 } elseif ($_djcg_isStaging) {
     define('BASE_PATH', '/new');
     define('SITE_URL',  'https://www.djcg.co.kr/new');
@@ -42,7 +42,7 @@ if ($_djcg_isLocal) {
 }
 
 // ── DB 설정 (프론트 admin 패널용)
-define('DB_HOST',    'localhost');   // 가비아 공유호스팅은 localhost 고정
+define('DB_HOST',    'db.djcg.co.kr');   // 가비아 공유호스팅은 localhost 고정
 define('DB_NAME',    'dbxzonesfvc');    // 가비아 MySQL 관리 > DB명 확인
 define('DB_CHARSET', 'utf8mb4');
 
