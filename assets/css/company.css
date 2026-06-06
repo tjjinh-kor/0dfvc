@@ -3,50 +3,6 @@
    (인사말 / 연혁 / 조직도 / 경영공시 / 매장구성 / 찾아오시는길)
    ========================================== */
 
-/* ── 서브 레이아웃 오버라이드 (company 전용) ─── */
-
-.side-nav {
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 24px rgba(0,0,0,.09);
-  border: none;
-}
-.side-nav-title {
-  background: linear-gradient(135deg, var(--clr-primary) 0%, #0f3d1c 100%);
-  padding: 20px 22px;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: .03em;
-  text-align: center;
-}
-.side-nav-list {
-  border: none;
-  padding: 10px;
-  background: #fff;
-}
-.side-nav-list li {
-  border-bottom: none;
-  margin-bottom: 3px;
-}
-.side-nav-list li:last-child { margin-bottom: 0; }
-.side-nav-list a {
-  border-radius: 10px;
-  padding: 11px 16px;
-  font-size: 15px;
-  color: #555;
-  gap: 0;
-}
-.side-nav-list a::before { display: none; }
-.side-nav-list a:hover {
-  background: var(--clr-primary-lt);
-  color: var(--clr-primary);
-  font-weight: 600;
-}
-.side-nav-list a.is-active {
-  background: var(--clr-primary);
-  color: #fff;
-  font-weight: 700;
-}
 
 .sub-content {
   border: none;

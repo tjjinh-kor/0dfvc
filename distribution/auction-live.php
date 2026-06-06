@@ -1,4 +1,7 @@
 ﻿<?php
+header('Location: https://at.agromarket.kr/domeinfo/sanRealtime.do');
+exit;
+
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('distribution', 'auction-live');
 require_once dirname(__DIR__) . '/common/header.php';
