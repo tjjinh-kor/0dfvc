@@ -22,7 +22,7 @@ if (!function_exists('get_db')) {
 $deptMembers = [];
 try {
     $stmt = get_db()->query(
-        'SELECT dept, name, position, charge, phone, photo
+        'SELECT dept, name, is_auctioneer, position, charge, phone, photo
          FROM organization_members
          WHERE is_active = 1
          ORDER BY dept, sort_order, id'
@@ -259,7 +259,7 @@ button.org-box { cursor:pointer; font-family:inherit; font-size:inherit; }
 .omp-viewport { overflow:hidden; flex:1; min-width:0; }
 .omp-track {
   display:flex;
-  gap:14px;
+  gap:20px; /* SL_GAP 과 반드시 일치 */
   transition:transform .3s ease;
   will-change:transform;
 }
@@ -296,30 +296,34 @@ button.org-box { cursor:pointer; font-family:inherit; font-size:inherit; }
 
 /* ── 담당자 카드 ────────────────────────────────────────── */
 .omc {
-  display:flex; flex-direction:column; align-items:center; gap:7px;
-  background:#fff; border:1px solid #e4ede6; border-radius:12px;
-  padding:18px 16px 14px; box-sizing:border-box;
-  box-shadow:0 2px 8px rgba(0,0,0,.055);
-  transition:transform .15s, box-shadow .15s;
+  display:flex; flex-direction:row; align-items:stretch; gap:0;
+  background:#fff; border:1px solid #ddeee1; border-radius:18px;
+  padding:0; box-sizing:border-box; overflow:hidden; min-height:150px;
+  box-shadow:0 4px 20px rgba(0,0,0,.07);
+  transition:transform .18s, box-shadow .18s;
 }
-.omc:hover { transform:translateY(-2px); box-shadow:0 4px 16px rgba(26,92,42,.12); }
+.omc:hover { transform:translateY(-5px); box-shadow:0 10px 32px rgba(26,92,42,.16); }
 .omc-avatar {
-  width:54px; height:54px; border-radius:50%;
+  width:120px; max-width:120px; min-height:150px; border-radius:8px 0 0 8px;
   background:var(--clr-primary,#1a5c2a); color:#fff;
-  font-size:20px; font-weight:700;
+  font-size:36px; font-weight:700;
   display:flex; align-items:center; justify-content:center; flex-shrink:0;
 }
-.omc-photo { width:54px; height:54px; border-radius:50%; object-fit:cover; flex-shrink:0; border:2px solid #e4ede6; }
-.omc-name  { font-size:14px; font-weight:700; color:var(--clr-text,#222); text-align:center; }
-.omc-meta  { font-size:12px; color:var(--clr-text-sub,#666); text-align:center; line-height:1.65; }
-.omc-phone { font-size:12px; color:var(--clr-primary,#1a5c2a); font-weight:600; }
+.omc-photo       { width:120px; max-width:120px; height:100%; min-height:150px; border-radius:8px 0 0 8px; object-fit:cover; flex-shrink:0; border:none; }
+.omc-info        { display:flex; flex-direction:column; gap:4px; flex:1; min-width:0; overflow:hidden; padding:14px 16px; justify-content:center; }
+.omc-name        { font-size:17px; font-weight:800; color:var(--clr-text,#1a1a1a); text-align:left; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.omc-badge       { font-size:10px; font-weight:700; color:#fff; background:var(--clr-primary,#1a5c2a); border-radius:4px; padding:2px 6px; white-space:nowrap; flex-shrink:0; }
+.omc-position    { font-size:13px; font-weight:600; color:var(--clr-text-sub,#555); text-align:left; }
+.omc-charge-wrap { display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-start; margin-top:2px; max-width:100%; overflow:hidden; }
+.omc-tag         { font-size:11px; font-weight:600; color:var(--clr-primary,#1a5c2a); background:var(--clr-primary-lt,#e8f4eb); border-radius:20px; padding:3px 10px; white-space:nowrap; }
+.omc-phone       { font-size:13px; color:var(--clr-primary,#1a5c2a); font-weight:700; letter-spacing:.02em; margin-top:2px; text-align:left; }
 </style>
 
 <script>
 var DEPT_DATA   = <?= json_encode($deptMembers, JSON_UNESCAPED_UNICODE) ?>;
 var UPLOAD_BASE = '<?= BASE_PATH ?>/uploads/org/';
 var SUB_DEPTS   = ['총무부', '경리부', '전산실'];
-var SL_GAP      = 14; // 카드 사이 간격(px)
+var SL_GAP      = 20; // 카드 사이 간격(px)
 
 var openMain = null;
 var openSub  = null;
@@ -358,7 +362,7 @@ function handleMainClick(dept, btn) {
   panel.classList.add('is-open');
   btn.classList.add('is-open');
   openMain = dept;
-  initSliders(inner);
+  setTimeout(function() { initSliders(inner); }, 450);
   panelScrollIntoView(panel);
 }
 
@@ -374,7 +378,7 @@ function handleSubClick(dept, btn) {
   panel.classList.add('is-open');
   btn.classList.add('is-open');
   openSub = dept;
-  initSliders(inner);
+  setTimeout(function() { initSliders(inner); }, 450);
   panelScrollIntoView(panel);
 }
 
@@ -405,7 +409,7 @@ function handleExecClick(dept, btn) {
     panel.classList.add('is-open');
     btn.classList.add('is-open');
     openExecs[dept] = true;
-    initSliders(inner);
+    setTimeout(function() { initSliders(inner); }, 450);
     panelScrollIntoView(panel);
   }
 }
@@ -469,15 +473,24 @@ function renderCard(m) {
   var pic = m.photo
     ? '<img class="omc-photo" src="' + UPLOAD_BASE + esc(m.photo) + '" alt="' + esc(m.name) + '">'
     : '<div class="omc-avatar">' + esc(m.name.charAt(0)) + '</div>';
-  var meta = '';
-  if (m.position) meta += esc(m.position);
-  if (m.charge)   meta += (meta ? '<br>' : '') + esc(m.charge);
+  var badge    = m.is_auctioneer == 1 ? '<span class="omc-badge">경매사</span>' : '';
+  var position = m.position ? '<div class="omc-position">' + esc(m.position) + '</div>' : '';
+  var charge   = '';
+  if (m.charge) {
+    var tags = m.charge.split(/[,·\/]+/).map(function(t){ return t.trim(); }).filter(Boolean);
+    charge = '<div class="omc-charge-wrap">'
+      + tags.map(function(t){ return '<span class="omc-tag">' + esc(t) + '</span>'; }).join('')
+      + '</div>';
+  }
   var phone = m.phone ? '<div class="omc-phone">' + esc(m.phone) + '</div>' : '';
   return '<div class="omc">'
     + pic
-    + '<div class="omc-name">' + esc(m.name) + '</div>'
-    + (meta ? '<div class="omc-meta">' + meta + '</div>' : '')
-    + phone
+    + '<div class="omc-info">'
+    +   '<div class="omc-name">' + esc(m.name) + badge + '</div>'
+    +   position
+    +   charge
+    +   phone
+    + '</div>'
     + '</div>';
 }
 
@@ -486,7 +499,7 @@ function renderCard(m) {
 ══════════════════════════════════════════════ */
 function getPerPage() {
   var w = window.innerWidth;
-  return w >= 769 ? 3 : w >= 480 ? 2 : 1;
+  return w >= 480 ? 2 : 1;
 }
 
 function initSliders(container) {
@@ -543,8 +556,12 @@ function navSlider(sid, dir) {
 function applyTransform(sid) {
   var s = sliders[sid];
   if (!s) return;
-  var offset = s.idx * s.perPage * (s.cardW + SL_GAP);
-  s.track.style.transform = 'translateX(-' + offset + 'px)';
+  var total  = s.track.querySelectorAll('.omc').length;
+  var trackW = total * s.cardW + (total - 1) * SL_GAP;
+  var vpW    = s.track.parentElement.offsetWidth;
+  var maxOff = Math.max(0, trackW - vpW);
+  var rawOff = s.idx * s.perPage * (s.cardW + SL_GAP);
+  s.track.style.transform = 'translateX(-' + Math.min(rawOff, maxOff) + 'px)';
 }
 
 function buildDots(sid) {
