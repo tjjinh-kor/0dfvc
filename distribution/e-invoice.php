@@ -54,8 +54,7 @@ require_once dirname(__DIR__) . '/common/header.php';
     <div class="einvoice-action">
       <p>전자송품장 시스템 이용을 위해 사전 회원가입이 필요합니다.</p>
       <p style="font-size:13px;color:#999">신규 이용 문의: 042-610-3400 (경매운영팀)</p>
-      <a href="#" class="btn-einvoice" target="_blank" rel="noopener"
-         onclick="alert('전자송품장 시스템 URL을 설정해주세요.'); return false;">
+      <a href="https://at.agromarket.kr/index.do" class="btn-einvoice" target="_blank" rel="noopener noreferrer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
           <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
