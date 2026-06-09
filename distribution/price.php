@@ -5,61 +5,73 @@ require_once dirname(__DIR__) . '/common/header.php';
 ?>
 <link rel="stylesheet" href="/assets/css/distribution.css">
 <style>
-/* ── 필터 카드 (label 위쪽) ──────────────────────── */
+/* ── 필터 카드 ──────────────────────────────────── */
 .price-filter.dist-filter {
   align-items: flex-end;
-  padding: 18px 24px;
-  gap: 16px 20px;
+  padding: 20px 24px;
+  gap: 10px 12px;
   background: #fff;
-  border: 1px solid #e8e8e8;
-  border-radius: 10px;
-  box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
   margin-bottom: 20px;
 }
 .price-filter .filter-group {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
 }
 .price-filter .filter-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: #888;
-  text-transform: uppercase;
-  letter-spacing: .04em;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
   white-space: nowrap;
+  letter-spacing: -.01em;
 }
 .price-filter .filter-date,
 .price-filter .filter-select {
-  height: 38px;
-  padding: 0 12px;
-  min-width: 120px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 5px;
   font-size: 14px;
   background: #fafafa;
   color: #222;
-  transition: border-color .15s;
+  font-family: inherit;
+  transition: border-color .15s, background .15s;
 }
-.price-filter .filter-date { min-width: 150px; }
+.price-filter .filter-date   { width: 132px; }
+.price-filter .filter-select { min-width: 96px; }
 .price-filter .filter-date:focus,
 .price-filter .filter-select:focus { outline: none; border-color: var(--clr-primary); background: #fff; }
 .price-filter .filter-btn {
-  height: 38px;
-  padding: 0 28px;
-  background: #1e1e1e;
+  height: 36px;
+  padding: 0 30px;
+  background: #2a2a2a;
   color: #fff;
   border: none;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 14px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  letter-spacing: .02em;
+  letter-spacing: .04em;
   transition: background .15s;
+  white-space: nowrap;
 }
-.price-filter .filter-btn:hover { background: #3a3a3a; }
+.price-filter .filter-btn:hover { background: var(--clr-primary); }
+
+@media (max-width: 768px) {
+  .price-filter.dist-filter { padding: 14px 16px; gap: 10px; }
+  .price-filter .filter-date { width: 120px; }
+  .price-filter .filter-select { min-width: 82px; }
+  .price-filter .filter-btn { padding: 0 24px; }
+}
+@media (max-width: 480px) {
+  .price-filter .filter-date { width: 108px; font-size: 13px; }
+  .price-filter .filter-select { font-size: 13px; }
+}
 
 /* ── 건수 표시 ───────────────────────────────────── */
 .price-meta {

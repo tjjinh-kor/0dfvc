@@ -56,59 +56,66 @@ require_once dirname(__DIR__) . '/common/header.php';
 .vol-filter {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 18px 24px;
+  gap: 16px;
+  padding: 20px 24px;
   background: #fff;
-  border: 1px solid #e8e8e8;
-  border-radius: 10px;
-  box-shadow: 0 1px 6px rgba(0,0,0,.05);
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
   margin-bottom: 20px;
 }
 .vol-filter-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 10px 16px;
+  gap: 10px 12px;
 }
 .vol-filter .filter-group {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
 }
 .vol-filter .filter-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: #888;
-  text-transform: uppercase;
-  letter-spacing: .04em;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
   white-space: nowrap;
+  letter-spacing: -.01em;
 }
 .vol-filter .filter-date,
 .vol-filter .filter-select {
-  height: 38px;
-  padding: 0 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 5px;
   font-size: 14px;
   background: #fafafa;
   color: #222;
   font-family: inherit;
-  transition: border-color .15s;
+  transition: border-color .15s, background .15s;
 }
-.vol-filter .filter-date   { min-width: 148px; }
-.vol-filter .filter-select { min-width: 110px; }
+.vol-filter .filter-date   { width: 132px; }
+.vol-filter .filter-select { min-width: 96px; }
 .vol-filter .filter-date:focus,
 .vol-filter .filter-select:focus { outline: none; border-color: var(--clr-primary); background: #fff; }
+
+/* 날짜 컨트롤 전체 묶음 (날짜범위 + 기간버튼) */
+.vol-date-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
 /* 날짜 범위 묶음 */
 .vol-date-range {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .vol-date-sep {
-  font-size: 16px;
+  font-size: 14px;
   color: #bbb;
   flex-shrink: 0;
 }
@@ -118,20 +125,22 @@ require_once dirname(__DIR__) . '/common/header.php';
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
+  align-items: center;
 }
 .vol-quick-btn {
-  height: 38px;
-  padding: 0 16px;
+  height: 36px;
+  padding: 0 13px;
   font-size: 13px;
   font-weight: 600;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  background: #fafafa;
-  color: #666;
+  border: 1px solid #d8d8d8;
+  border-radius: 5px;
+  background: #f6f6f6;
+  color: #555;
   cursor: pointer;
   font-family: inherit;
-  transition: all .15s;
+  transition: border-color .12s, color .12s, background .12s;
   white-space: nowrap;
+  letter-spacing: -.01em;
 }
 .vol-quick-btn:hover { border-color: var(--clr-primary); color: var(--clr-primary); background: #f0f8f1; }
 .vol-quick-btn.is-active {
@@ -142,20 +151,21 @@ require_once dirname(__DIR__) . '/common/header.php';
 
 /* 조회 버튼 */
 .vol-filter .filter-btn {
-  height: 38px;
-  padding: 0 32px;
-  background: #1e1e1e;
+  height: 36px;
+  padding: 0 30px;
+  background: #2a2a2a;
   color: #fff;
   border: none;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 14px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  letter-spacing: .02em;
+  letter-spacing: .04em;
   transition: background .15s;
+  white-space: nowrap;
 }
-.vol-filter .filter-btn:hover { background: #3a3a3a; }
+.vol-filter .filter-btn:hover { background: var(--clr-primary); }
 
 /* ── 건수 표시 ──────────────────────────────────── */
 .vol-meta {
@@ -254,13 +264,13 @@ require_once dirname(__DIR__) . '/common/header.php';
 }
 
 /* 컬럼 너비 */
-.tbl-vol col.c-item   { min-width: 90px; }
-.tbl-vol col.c-grade  { min-width: 110px; }
-.tbl-vol col.c-date   { width: 110px; }
+.tbl-vol col.c-date   { width: 108px; }
+.tbl-vol col.c-item   { width: 76px; }
+.tbl-vol col.c-grade  { width: 88px; }
 .tbl-vol col.c-cnt    { width: 80px; }
 .tbl-vol col.c-qty    { width: 90px; }
 .tbl-vol col.c-wt     { width: 105px; }
-.tbl-vol col.c-remark { width: 70px; }
+.tbl-vol col.c-remark { width: 120px; }
 
 /* ── 페이지네이션 ────────────────────────────────── */
 .vol-pagination {
@@ -274,13 +284,18 @@ require_once dirname(__DIR__) . '/common/header.php';
 
 @media (max-width: 768px) {
   .tbl-vol th, .tbl-vol td { padding: 11px 13px; font-size: 13px; }
-  .vol-filter  { padding: 14px 16px; }
+  .vol-filter  { padding: 14px 16px; gap: 14px; }
   .vol-notice  { padding: 14px 16px; gap: 12px; }
+  .vol-filter .filter-date { width: 120px; }
+  .vol-filter .filter-select { min-width: 82px; }
+  .vol-filter .filter-btn { padding: 0 24px; }
 }
 @media (max-width: 480px) {
   .vol-notice-icon { width: 40px; height: 40px; }
   .vol-notice-list { font-size: 13px; }
-  .vol-quick-btn  { padding: 0 12px; font-size: 12px; }
+  .vol-quick-btn  { padding: 0 10px; font-size: 12px; }
+  .vol-filter .filter-date { width: 108px; font-size: 13px; }
+  .vol-filter .filter-select { font-size: 13px; }
 }
 </style>
 
@@ -300,7 +315,7 @@ require_once dirname(__DIR__) . '/common/header.php';
       <ul class="vol-notice-list">
         <li>품목 또는 품종을 꼭 입력해 주세요!</li>
         <li>한번에 조회 할 수 있는 날짜범위는 최대 1개월 입니다</li>
-        <li>조회내역은 정산자료이며, 당일 자료는 오후 6시 이후에 열람이 가능합니다.</li>
+        <li>조회내역은 정산자료이며, 당일 자료는 오후 5시 이후에 열람이 가능합니다.</li>
       </ul>
     </div>
 
@@ -310,19 +325,21 @@ require_once dirname(__DIR__) . '/common/header.php';
       <div class="vol-filter-row">
         <span class="filter-group">
           <label class="filter-label">정산일자</label>
-          <div class="vol-date-range">
-            <input type="date" class="filter-date" id="filter-date-from">
-            <span class="vol-date-sep">~</span>
-            <input type="date" class="filter-date" id="filter-date-to">
+          <div class="vol-date-ctrls">
+            <div class="vol-date-range">
+              <input type="date" class="filter-date" id="filter-date-from">
+              <span class="vol-date-sep">~</span>
+              <input type="date" class="filter-date" id="filter-date-to">
+            </div>
+            <div class="vol-quick-btns">
+              <button class="vol-quick-btn" data-range="prev">전일</button>
+              <button class="vol-quick-btn is-active" data-range="today">당일</button>
+              <button class="vol-quick-btn" data-range="3d">3일</button>
+              <button class="vol-quick-btn" data-range="1w">1주일</button>
+              <button class="vol-quick-btn" data-range="1m">1개월</button>
+            </div>
           </div>
         </span>
-        <div class="vol-quick-btns">
-          <button class="vol-quick-btn" data-range="prev">전일</button>
-          <button class="vol-quick-btn is-active" data-range="today">당일</button>
-          <button class="vol-quick-btn" data-range="3d">3일</button>
-          <button class="vol-quick-btn" data-range="1w">1주일</button>
-          <button class="vol-quick-btn" data-range="1m">1개월</button>
-        </div>
       </div>
       <!-- 조건 행 -->
       <div class="vol-filter-row">
@@ -379,9 +396,9 @@ require_once dirname(__DIR__) . '/common/header.php';
     <div id="vol-wrap" style="display:none">
       <table class="tbl-vol">
         <colgroup>
+          <col class="c-date">
           <col class="c-item">
           <col class="c-grade">
-          <col class="c-date">
           <col class="c-cnt">
           <col class="c-qty">
           <col class="c-wt">
@@ -389,9 +406,9 @@ require_once dirname(__DIR__) . '/common/header.php';
         </colgroup>
         <thead>
           <tr>
-            <th style="text-align:left">품목</th>
-            <th style="text-align:left">품종</th>
             <th>정산일자</th>
+            <th>품목</th>
+            <th>품종</th>
             <th>건수</th>
             <th>수량</th>
             <th>물량(kg)</th>
@@ -521,6 +538,23 @@ function onDateChange() {
   resetSubFilters();
   clearGrid();
   showPending('날짜가 변경되었습니다. 조회 버튼을 눌러주세요.');
+  preloadDropdowns();
+}
+
+/* ── 드롭다운 사전 로딩 (품목/품종 선택 없이 날짜 기준으로만 옵션 구성) ── */
+function preloadDropdowns() {
+  var dateFrom = document.getElementById('filter-date-from').value;
+  var dateTo   = document.getElementById('filter-date-to').value;
+  if (!dateFrom || !dateTo) return;
+
+  Dist.apiFetch('/api/receipt', { date_from: dateFrom, date_to: dateTo })
+    .then(function (res) {
+      if (res.success && Array.isArray(res.data) && res.data.length) {
+        allRows = res.data;
+        populateDropdowns();
+      }
+    })
+    .catch(function () { /* 사전 로딩 실패는 무시 */ });
 }
 
 /* ── 상태 헬퍼 ──────────────────────────────────── */
@@ -555,6 +589,13 @@ function resetSubFilters() {
 function loadVolume() {
   var dateFrom = document.getElementById('filter-date-from').value;
   var dateTo   = document.getElementById('filter-date-to').value;
+  var item     = document.getElementById('filter-item').value;
+  var grade    = document.getElementById('filter-grade').value;
+
+  if (!item && !grade) {
+    showPending('품목 또는 품종 중 하나는 선택해 주세요.');
+    return;
+  }
 
   if (!dateFrom || !dateTo) {
     showPending('날짜를 선택해 주세요.');
@@ -571,6 +612,15 @@ function loadVolume() {
   }
   if (Math.round((d2 - d1) / 86400000) > 31) {
     showPending('날짜 범위는 최대 1개월(31일)까지 조회 가능합니다.');
+    return;
+  }
+
+  /* preloadDropdowns 로 이미 해당 날짜 데이터가 로딩된 경우 재호출 없이 필터만 적용 */
+  if (allRows.length) {
+    hidePending();
+    Dist.hideError();
+    clearGrid();
+    applyFilters();
     return;
   }
 
@@ -672,11 +722,11 @@ function renderPage() {
   var html     = '';
 
   pageRows.forEach(function (r) {
-    var dateStr = (r.arrival_date || '').substring(2); /* YYYY-MM-DD → YY-MM-DD */
+    var dateStr = r.arrival_date || '';
     html += '<tr>'
+      + '<td class="cent">' + dateStr + '</td>'
       + '<td class="txt">'  + (r.item_name || '-') + '</td>'
       + '<td class="txt">'  + (r.grade     || '-') + '</td>'
-      + '<td class="cent">' + dateStr + '</td>'
       + '<td class="num">'  + Dist.num(r.box_count) + '</td>'
       + '<td class="num">'  + Dist.num(r.quantity)  + '</td>'
       + '<td class="num">'  + Dist.num(r.weight)    + '</td>'
