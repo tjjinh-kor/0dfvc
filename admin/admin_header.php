@@ -60,6 +60,11 @@ function _sb(string $page, string $cur): string {
       조직도 담당자 관리
     </a>
 
+    <a href="<?= BASE_PATH ?>/admin/company_news_list.php" class="sb-link<?= _sb('company_news', $_pg) ?>">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2z"/><path d="M16 2v4H8V2"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><line x1="8" y1="9" x2="12" y2="9"/></svg>
+      회사소식 관리
+    </a>
+
     <div class="sb-section-label">공시 데이터</div>
 
     <a href="<?= BASE_PATH ?>/admin/prices_form.php" class="sb-link<?= _sb('prices', $_pg) ?>">

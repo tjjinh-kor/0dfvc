@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $position      = trim($_POST['position']      ?? '');
     $charge        = trim($_POST['charge']        ?? '');
     $phone         = trim($_POST['phone']         ?? '');
+    $email         = trim($_POST['email']         ?? '');
     $sortOrder     = max(0, min(255, (int)($_POST['sort_order'] ?? 0)));
     $isActive      = isset($_POST['is_active']) ? 1 : 0;
     $existingPhoto = basename(trim($_POST['existing_photo'] ?? ''));
@@ -69,18 +70,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 $db->prepare(
                     'UPDATE organization_members
-                     SET dept=?, name=?, position=?, charge=?, phone=?,
+                     SET dept=?, name=?, position=?, charge=?, phone=?, email=?,
                          photo=?, sort_order=?, is_active=?, updated_at=NOW()
                      WHERE id=?'
-                )->execute([$dept, $name, $position, $charge, $phone,
+                )->execute([$dept, $name, $position, $charge, $phone, $email,
                             $photo, $sortOrder, $isActive, $id]);
                 flash('success', '담당자 정보가 수정되었습니다.');
             } else {
                 $db->prepare(
                     'INSERT INTO organization_members
-                     (dept, name, position, charge, phone, photo, sort_order, is_active)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-                )->execute([$dept, $name, $position, $charge, $phone,
+                     (dept, name, position, charge, phone, email, photo, sort_order, is_active)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                )->execute([$dept, $name, $position, $charge, $phone, $email,
                             $photo, $sortOrder, $isActive]);
                 flash('success', '담당자가 등록되었습니다.');
             }
@@ -96,14 +97,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // 오류 시 입력값 유지
-    $row = compact('dept', 'name', 'position', 'charge', 'phone',
+    $row = compact('dept', 'name', 'position', 'charge', 'phone', 'email',
                    'sortOrder', 'isActive', 'existingPhoto');
 
 } else {
     // ── GET ───────────────────────────────────────────────
     $errors = [];
     $row    = ['dept' => '', 'name' => '', 'position' => '', 'charge' => '',
-               'phone' => '', 'sortOrder' => 0, 'isActive' => 1, 'existingPhoto' => ''];
+               'phone' => '', 'email' => '', 'sortOrder' => 0, 'isActive' => 1, 'existingPhoto' => ''];
 
     if ($isEdit) {
         try {
@@ -121,6 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'position'      => $fetched['position'],
                 'charge'        => $fetched['charge'],
                 'phone'         => $fetched['phone'],
+                'email'         => $fetched['email'] ?? '',
                 'sortOrder'     => (int)$fetched['sort_order'],
                 'isActive'      => (int)$fetched['is_active'],
                 'existingPhoto' => $fetched['photo'],
@@ -191,10 +193,11 @@ require_once __DIR__ . '/admin_header.php';
 
       <div class="form-grid">
         <div class="form-row">
-          <label for="f-phone">연락처</label>
-          <input type="text" id="f-phone" name="phone"
-                 value="<?= e($row['phone']) ?>" maxlength="20"
-                 placeholder="예: 010-0000-0000">
+          <label for="f-email">이메일</label>
+          <input type="email" id="f-email" name="email"
+                 value="<?= e($row['email']) ?>" maxlength="100"
+                 placeholder="예: example@djcg.co.kr">
+          <div class="hint">조직도 카드에 표시됩니다.</div>
         </div>
         <div class="form-row">
           <label for="f-sort">정렬 순서</label>
@@ -203,6 +206,14 @@ require_once __DIR__ . '/admin_header.php';
                  style="width:90px">
           <div class="hint">숫자가 낮을수록 먼저 표시됩니다.</div>
         </div>
+      </div>
+
+      <div class="form-row">
+        <label for="f-phone">연락처</label>
+        <input type="text" id="f-phone" name="phone"
+               value="<?= e($row['phone']) ?>" maxlength="20"
+               placeholder="예: 010-0000-0000">
+        <div class="hint">내부 관리용. 조직도 카드에는 표시되지 않습니다.</div>
       </div>
 
       <div class="form-row">

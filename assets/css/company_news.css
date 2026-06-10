@@ -1,0 +1,341 @@
+/* ==========================================
+   회사소식 전용 스타일
+   (company/news.php  /  company/news-view.php)
+   ※ company.css 에서 분리 — 회사소개 공통 스타일과 무관
+   ========================================== */
+
+
+/* ── 더미 데이터 알림 배너 ──────────────────── */
+.news-dev-notice {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  color: #795548;
+  margin-bottom: 16px;
+}
+
+/* ── 스피너 / 에러 ──────────────────────────── */
+.news-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--clr-text-sub);
+}
+.news-spinner .spinner-ring {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--clr-border);
+  border-top-color: var(--clr-primary);
+  border-radius: 50%;
+  animation: news-spin .8s linear infinite;
+}
+@keyframes news-spin { to { transform: rotate(360deg); } }
+
+.news-error {
+  display: none;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--clr-text-sub);
+}
+.news-error .err-icon { margin-bottom: 16px; opacity: .3; }
+.news-error .err-msg  { font-size: 14px; margin-bottom: 20px; }
+
+/* ── 목록 툴바 ──────────────────────────────── */
+.news-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 14px;
+  border-bottom: 1px solid #ccc;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.news-toolbar-left {
+  display: flex;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--clr-text-sub);
+  flex-wrap: wrap;
+}
+.news-total-count strong { color: var(--clr-text); font-weight: 700; }
+.news-page-nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  color: var(--clr-text-sub);
+  padding-left: 12px;
+  margin-left: 12px;
+  border-left: 1px solid var(--clr-border);
+}
+.news-page-span { white-space: nowrap; }
+.news-page-input {
+  width: 44px;
+  height: 28px;
+  padding: 0 6px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  text-align: center;
+  font-family: inherit;
+  color: var(--clr-text);
+}
+.news-page-input:focus { outline: none; border-color: var(--clr-primary); }
+.news-page-go {
+  height: 28px;
+  padding: 0 11px;
+  background: #444;
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--ease);
+}
+.news-page-go:hover { background: var(--clr-primary); }
+
+/* ── 검색 ────────────────────────────────────── */
+.news-search {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.news-search-type {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  background: #fafafa;
+  font-family: inherit;
+  color: var(--clr-text);
+  cursor: pointer;
+}
+.news-search-input {
+  height: 34px;
+  width: 176px;
+  padding: 0 12px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--clr-text);
+  transition: border-color var(--ease);
+}
+.news-search-input:focus { outline: none; border-color: var(--clr-primary); }
+.news-search-btn {
+  height: 34px;
+  padding: 0 18px;
+  background: #333;
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background var(--ease);
+  white-space: nowrap;
+}
+.news-search-btn:hover { background: var(--clr-primary); }
+
+/* ── 목록 테이블 ─────────────────────────────── */
+.news-table-wrap { overflow-x: auto; }
+.tbl-news {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+}
+.tbl-news thead tr {
+  border-top: 2px solid #2a2a2a;
+  border-bottom: 1px solid #bbb;
+}
+.tbl-news th {
+  padding: 13px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2a2a2a;
+  text-align: center;
+  background: transparent;
+  white-space: nowrap;
+}
+.tbl-news td {
+  padding: 14px 12px;
+  font-size: 14px;
+  color: var(--clr-text);
+  border-bottom: 1px solid #efefef;
+  vertical-align: middle;
+}
+.tbl-news tbody tr:last-child td { border-bottom: 1px solid #bbb; }
+.tbl-news tbody tr:hover td      { background: #f9fcf9; cursor: pointer; }
+.tbl-news td.col-num    { text-align: center; width: 70px;  color: var(--clr-text-sub); font-size: 13.5px; }
+.tbl-news td.col-author { text-align: center; width: 88px;  color: var(--clr-text-sub); font-size: 13.5px; }
+.tbl-news td.col-title  { text-align: left; }
+.tbl-news td.col-title a { color: var(--clr-text); text-decoration: none; line-height: 1.5; }
+.tbl-news td.col-title a:hover { color: var(--clr-primary); text-decoration: underline; }
+.tbl-news td.col-date   { text-align: center; width: 108px; color: var(--clr-text-sub); font-size: 13px; white-space: nowrap; }
+.tbl-news td.col-views  { text-align: center; width: 68px;  color: var(--clr-text-sub); font-size: 13.5px; }
+.news-no-data {
+  text-align: center;
+  padding: 48px 0;
+  color: var(--clr-text-sub);
+  font-size: 14px;
+}
+
+/* ── 목록 페이지네이션 ──────────────────────── */
+.news-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 22px;
+}
+.news-pg-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  background: var(--clr-white);
+  font-size: 13px;
+  color: var(--clr-text-sub);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--ease);
+}
+.news-pg-btn:hover:not(:disabled) { border-color: var(--clr-primary); color: var(--clr-primary); }
+.news-pg-btn.is-active { background: var(--clr-primary); border-color: var(--clr-primary); color: #fff; font-weight: 700; }
+.news-pg-btn:disabled  { opacity: .4; cursor: default; pointer-events: none; }
+
+/* ── 상세 헤더 ───────────────────────────────── */
+.nv-head {
+  background: #f4f4f4;
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radius);
+  padding: 26px 30px;
+}
+.nv-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+.nv-meta {
+  display: flex;
+  gap: 22px;
+  font-size: 13px;
+  color: var(--clr-text-sub);
+}
+.nv-divider {
+  border: none;
+  border-top: 2px solid #222;
+  margin: 20px 0 0;
+}
+
+/* ── 출처/원문보기 ───────────────────────────── */
+.nv-source {
+  margin: 20px 0 24px;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.nv-source-row {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  font-size: 13.5px;
+}
+.nv-source-row:last-child { border-bottom: none; }
+.nv-source-label {
+  flex-shrink: 0;
+  width: 80px;
+  padding: 10px 16px;
+  font-weight: 700;
+  color: var(--clr-text-sub);
+  background: #fafafa;
+  border-right: 1px solid #ddd;
+}
+.nv-source-val {
+  flex: 1;
+  padding: 10px 16px;
+  color: var(--clr-text);
+  word-break: break-all;
+}
+.nv-source-val a { color: #1565c0; }
+.nv-source-val a:hover { text-decoration: underline; }
+
+/* ── 상세 본문 ───────────────────────────────── */
+.nv-body {
+  min-height: 200px;
+  line-height: 1.95;
+  font-size: 15px;
+  color: var(--clr-text);
+  padding: 30px 0 36px;
+  border-bottom: 1px solid var(--clr-border);
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+.nv-body img    { max-width: 100%; height: auto; display: block; margin: 8px auto; }
+.nv-body iframe { max-width: 100%; }
+.nv-body p      { margin-bottom: 14px; }
+
+/* 반응형 영상 래퍼 */
+.nv-video-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.nv-video-wrap iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+/* ── 이전/다음글 ─────────────────────────────── */
+.news-nav {
+  margin-top: 22px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.news-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--clr-border);
+  font-size: 13.5px;
+  transition: background var(--ease);
+}
+.news-nav-item:last-child { border-bottom: none; }
+.news-nav-item:hover      { background: var(--clr-bg); }
+.news-nav-label { flex-shrink: 0; width: 52px; font-size: 12px; font-weight: 700; color: var(--clr-text-sub); }
+.news-nav-item a { flex: 1; color: var(--clr-text); text-decoration: none; }
+.news-nav-item a:hover { color: var(--clr-primary); }
+.news-nav-none { color: var(--clr-text-sub); font-style: italic; font-size: 13px; }
+.news-back { display: flex; justify-content: center; margin-top: 28px; }
+
+/* ── 반응형 ──────────────────────────────────── */
+@media (max-width: 768px) {
+  .news-toolbar      { flex-direction: column; align-items: flex-start; }
+  .news-search-input { width: 130px; }
+  .nv-head  { padding: 18px 16px; }
+  .nv-title { font-size: 17px; }
+  .nv-body  { font-size: 14px; padding: 22px 0 28px; }
+}
+@media (max-width: 480px) {
+  .news-search-input { width: 100px; }
+  .news-page-nav     { display: none; }
+}

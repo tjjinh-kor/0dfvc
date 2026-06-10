@@ -12,8 +12,8 @@
 // ── 파일시스템 루트 (PHP include 경로용)
 define('APP_ROOT', dirname(__DIR__));
 
-// ── 환경 감지
-$_djcg_host    = $_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? 'localhost';
+// ── 환경 감지 (HTTP_HOST는 포트 포함 가능 — localhost:8000 등 → 포트 제거 후 비교)
+$_djcg_host    = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? 'localhost')[0]);
 $_djcg_isLocal = in_array($_djcg_host, ['localhost', '127.0.0.1', '::1'], true)
               || strpos($_djcg_host, '.local') !== false
               || strpos($_djcg_host, '.test')  !== false;
@@ -41,17 +41,18 @@ if ($_djcg_isLocal) {
     define('API_URL',   'https://api.djcg.co.kr');
 }
 
-// ── DB 설정 (프론트 admin 패널용)
-define('DB_HOST',    'db.djcg.co.kr');   // 가비아 공유호스팅은 localhost 고정
-define('DB_NAME',    'dbxzonesfvc');    // 가비아 MySQL 관리 > DB명 확인
+// ── DB 설정 (API config/db.php 와 동일한 방식)
+define('DB_NAME',    'dbxzonesfvc');
+define('DB_USER',    'xzonesfvc');
+define('DB_PASS',    '23285310x!');
 define('DB_CHARSET', 'utf8mb4');
 
 if ($_djcg_isLocal) {
-    define('DB_USER', 'root');
-    define('DB_PASS', '');
+    // 로컬 개발: 가비아 원격 DB 직접 연결 (로컬에 MySQL 없음)
+    define('DB_HOST', '211.47.74.49');
 } else {
-    define('DB_USER', 'xzonesfvc');          // 가비아 MySQL 사용자명
-    define('DB_PASS', '23285310x!');   // ★ 배포 전 반드시 실제 비밀번호로 교체
+    // 운영(가비아 공유호스팅): MySQL 은 localhost 고정
+    define('DB_HOST', 'localhost');
 }
 
 unset($_djcg_host, $_djcg_isLocal, $_djcg_script, $_djcg_isStaging);

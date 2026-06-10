@@ -22,7 +22,7 @@ if (!function_exists('get_db')) {
 $deptMembers = [];
 try {
     $stmt = get_db()->query(
-        'SELECT dept, name, is_auctioneer, position, charge, phone, photo
+        'SELECT dept, name, is_auctioneer, position, charge, email, photo
          FROM organization_members
          WHERE is_active = 1
          ORDER BY dept, sort_order, id'
@@ -254,7 +254,8 @@ button.org-box { cursor:pointer; font-family:inherit; font-size:inherit; }
 .omp-subtitle { font-size:13px; font-weight:700; color:var(--clr-text-sub,#555); margin-bottom:10px; }
 
 /* ── 슬라이더 레이아웃 ─────────────────────────────────── */
-.omp-swrap { width:100%; }
+.omp-swrap { width:100%; transition: opacity .18s ease; }
+.omp-inner.is-loading .omp-swrap { opacity: 0; }
 .omp-nav   { display:flex; align-items:center; gap:6px; }
 .omp-viewport { overflow:hidden; flex:1; min-width:0; }
 .omp-track {
@@ -316,7 +317,7 @@ button.org-box { cursor:pointer; font-family:inherit; font-size:inherit; }
 .omc-position    { font-size:13px; font-weight:600; color:var(--clr-text-sub,#555); text-align:left; }
 .omc-charge-wrap { display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-start; margin-top:2px; max-width:100%; overflow:hidden; }
 .omc-tag         { font-size:11px; font-weight:600; color:var(--clr-primary,#1a5c2a); background:var(--clr-primary-lt,#e8f4eb); border-radius:20px; padding:3px 10px; white-space:nowrap; }
-.omc-phone       { font-size:13px; color:var(--clr-primary,#1a5c2a); font-weight:700; letter-spacing:.02em; margin-top:2px; text-align:left; }
+.omc-email       { font-size:12px; color:var(--clr-text-sub,#555); margin-top:2px; text-align:left; word-break:break-all; }
 </style>
 
 <script>
@@ -328,6 +329,7 @@ var SL_GAP      = 20; // 카드 사이 간격(px)
 var openMain = null;
 var openSub  = null;
 var sliders  = {};   // sid → { idx, perPage, pageCount, cardW, track, dotsEl, prevBtn, nextBtn }
+var mainOpenTimer = null; // 부서 전환 시 close→open 타이머
 
 var EXEC_DEPTS = ['대표이사', '부사장', '감사', '이사'];
 var EXEC_IDS   = {
@@ -354,16 +356,32 @@ function handleMainClick(dept, btn) {
   closeSubPanel();
   closeAllExecPanels();
   if (openMain === dept) { closeMainPanel(); return; }
-  if (openMain) clearBtnState(openMain);
 
-  var panel = document.getElementById('org-panel');
-  var inner = document.getElementById('org-panel-inner');
-  inner.innerHTML = dept === '관리부' ? renderMgmtPanel() : renderSinglePanel(dept);
-  panel.classList.add('is-open');
-  btn.classList.add('is-open');
-  openMain = dept;
-  setTimeout(function() { initSliders(inner); }, 450);
-  panelScrollIntoView(panel);
+  var panel   = document.getElementById('org-panel');
+  var inner   = document.getElementById('org-panel-inner');
+  var wasOpen = openMain !== null;
+
+  if (openMain) clearBtnState(openMain);
+  openMain = null;
+  if (mainOpenTimer) { clearTimeout(mainOpenTimer); mainOpenTimer = null; }
+
+  function doOpen() {
+    inner.innerHTML = dept === '관리부' ? renderMgmtPanel() : renderSinglePanel(dept);
+    inner.classList.add('is-loading');
+    panel.classList.add('is-open');
+    btn.classList.add('is-open');
+    openMain = dept;
+    mainOpenTimer = setTimeout(function() { initSliders(inner); mainOpenTimer = null; }, 450);
+    panelScrollIntoView(panel);
+  }
+
+  if (wasOpen) {
+    // 이미 열린 패널: 닫힘 전환(0.42s) 후 새 부서로 교체
+    panel.classList.remove('is-open');
+    mainOpenTimer = setTimeout(doOpen, 430);
+  } else {
+    doOpen();
+  }
 }
 
 function handleSubClick(dept, btn) {
@@ -375,6 +393,7 @@ function handleSubClick(dept, btn) {
   var panel = document.getElementById('org-sub-panel');
   var inner = document.getElementById('org-sub-panel-inner');
   inner.innerHTML = renderSinglePanel(dept);
+  inner.classList.add('is-loading');
   panel.classList.add('is-open');
   btn.classList.add('is-open');
   openSub = dept;
@@ -406,6 +425,7 @@ function handleExecClick(dept, btn) {
     openExecs[dept] = false;
   } else {
     inner.innerHTML = renderSinglePanel(dept);
+    inner.classList.add('is-loading');
     panel.classList.add('is-open');
     btn.classList.add('is-open');
     openExecs[dept] = true;
@@ -470,9 +490,10 @@ function renderSliderHtml(sid, members) {
 }
 
 function renderCard(m) {
+  var name = m.name || '';
   var pic = m.photo
-    ? '<img class="omc-photo" src="' + UPLOAD_BASE + esc(m.photo) + '" alt="' + esc(m.name) + '">'
-    : '<div class="omc-avatar">' + esc(m.name.charAt(0)) + '</div>';
+    ? '<img class="omc-photo" src="' + UPLOAD_BASE + esc(m.photo) + '" alt="' + esc(name) + '">'
+    : '<div class="omc-avatar">' + esc(name.charAt(0) || '?') + '</div>';
   var badge    = m.is_auctioneer == 1 ? '<span class="omc-badge">경매사</span>' : '';
   var position = m.position ? '<div class="omc-position">' + esc(m.position) + '</div>' : '';
   var charge   = '';
@@ -482,14 +503,14 @@ function renderCard(m) {
       + tags.map(function(t){ return '<span class="omc-tag">' + esc(t) + '</span>'; }).join('')
       + '</div>';
   }
-  var phone = m.phone ? '<div class="omc-phone">' + esc(m.phone) + '</div>' : '';
+  var email = m.email ? '<div class="omc-email">' + esc(m.email) + '</div>' : '';
   return '<div class="omc">'
     + pic
     + '<div class="omc-info">'
-    +   '<div class="omc-name">' + esc(m.name) + badge + '</div>'
+    +   '<div class="omc-name">' + esc(name) + badge + '</div>'
     +   position
     +   charge
-    +   phone
+    +   email
     + '</div>'
     + '</div>';
 }
@@ -540,6 +561,10 @@ function initSliders(container) {
       if (nextBtn) nextBtn.onclick = function(e) { e.stopPropagation(); navSlider(sid,  1); };
       attachTouch(wrap, sid);
     }
+  });
+  // --sl-card-w 설정 완료 후 다음 프레임에서 is-loading 해제 → 카드가 올바른 너비로 첫 등장
+  requestAnimationFrame(function() {
+    container.classList.remove('is-loading');
   });
 }
 

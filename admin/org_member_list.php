@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $rows = [];
 try {
     $stmt = get_db()->query(
-        'SELECT id, dept, name, position, charge, phone, photo, sort_order, is_active
+        'SELECT id, dept, name, position, charge, email, photo, sort_order, is_active
          FROM organization_members
          ORDER BY dept, sort_order, id'
     );
@@ -61,7 +61,7 @@ require_once __DIR__ . '/admin_header.php';
           <th style="min-width:90px">성명</th>
           <th style="min-width:90px">직위</th>
           <th>담당</th>
-          <th style="width:140px">연락처</th>
+          <th style="width:160px">이메일</th>
           <th class="cent" style="width:50px">순서</th>
           <th class="cent" style="min-width:70px">활성</th>
           <th class="cent" style="width:110px">관리</th>
@@ -89,7 +89,7 @@ require_once __DIR__ . '/admin_header.php';
           <td style="min-width:80px"><?= e($m['name']) ?></td>
           <td class="text-muted"><?= e($m['position']) ?></td>
           <td class="tbl-ellipsis"><?= e($m['charge']) ?></td>
-          <td><?= e($m['phone']) ?></td>
+          <td class="tbl-ellipsis"><?= e($m['email'] ?? '') ?></td>
           <td class="cent"><?= (int)$m['sort_order'] ?></td>
           <td class="cent">
             <?php if ($m['is_active']): ?>
