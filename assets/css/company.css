@@ -1,36 +1,10 @@
-/* ==========================================
-   회사소개 페이지 전용 스타일
-   (인사말 / 연혁 / 조직도 / 경영공시 / 매장구성 / 찾아오시는길)
+﻿/* ==========================================
+   ?뚯궗?뚭컻 ?섏씠吏 ?꾩슜 ?ㅽ???   (?몄궗留?/ ?고쁺 / 議곗쭅??/ 寃쎌쁺怨듭떆 / 留ㅼ옣援ъ꽦 / 李얠븘?ㅼ떆?붽만)
    ========================================== */
 
 
-.sub-content {
-  border: none;
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(0,0,0,.07);
-  padding: 48px;
-}
-.sub-content-title {
-  font-size: 27px;
-  font-weight: 800;
-  color: var(--clr-text);
-  padding-bottom: 18px;
-  border-bottom: none;
-  margin-bottom: 36px;
-  position: relative;
-}
-.sub-content-title::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 38px;
-  height: 3px;
-  background: var(--clr-primary);
-  border-radius: 3px;
-}
 
-/* ── 인사말 (greeting.php) ───────────────── */
+/* ?? ?몄궗留?(greeting.php) ????????????????? */
 .greeting-wrap {
   display: flex;
   gap: 52px;
@@ -105,7 +79,7 @@
   margin-top: 4px;
 }
 
-/* ── 연혁 (history.php) ──────────────────── */
+/* ?? ?고쁺 (history.php) ???????????????????? */
 .timeline {
   position: relative;
   padding-left: 120px;
@@ -198,7 +172,7 @@
   color: #fff;
 }
 
-/* ── 조직도 (organization.php) ───────────── */
+/* ?? 議곗쭅??(organization.php) ????????????? */
 .org-chart {
   overflow-x: auto;
   padding-bottom: 8px;
@@ -312,7 +286,7 @@
   align-items: center;
 }
 
-/* ── 조직도 T자 분기 (감사/이사 레벨) ────── */
+/* ?? 議곗쭅??T??遺꾧린 (媛먯궗/?댁궗 ?덈꺼) ?????? */
 .org-t-level {
   display: grid;
   grid-template-columns: 1fr 2px 1fr;
@@ -343,7 +317,7 @@
   min-width: 24px;
 }
 
-/* ── 조직도 트리 (tree 방식) ─────────────── */
+/* ?? 議곗쭅???몃━ (tree 諛⑹떇) ??????????????? */
 .org-tree {
   width: 100%;
   overflow-x: auto;
@@ -355,7 +329,7 @@
   align-items: center;
   min-width: 500px;
 }
-/* 감사를 CEO 좌측에 배치하는 그리드 행 */
+/* 媛먯궗瑜?CEO 醫뚯륫??諛곗튂?섎뒗 洹몃━????*/
 .org-ceo-row {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -367,7 +341,7 @@
   align-items: center;
   justify-content: flex-end;
 }
-/* 수평 분기: 3등분 컬럼 */
+/* ?섑룊 遺꾧린: 3?깅텇 而щ읆 */
 .org-branch {
   display: flex;
   align-items: flex-start;
@@ -380,7 +354,7 @@
   flex-direction: column;
   align-items: center;
 }
-/* 각 컬럼 상단 수직 드롭선 */
+/* 媛?而щ읆 ?곷떒 ?섏쭅 ?쒕∼??*/
 .org-branch > .org-branch-col::before {
   content: '';
   display: block;
@@ -389,7 +363,7 @@
   background: #ccc;
   margin: 0 auto;
 }
-/* 수평 연결선: 1번 컬럼 중앙 ↔ 3번 컬럼 중앙 */
+/* ?섑룊 ?곌껐?? 1踰?而щ읆 以묒븰 ??3踰?而щ읆 以묒븰 */
 .org-branch.org-cols-3::after {
   content: '';
   position: absolute;
@@ -400,7 +374,7 @@
   background: #ccc;
 }
 
-/* ── 경영공시 (disclosure.php) ───────────── */
+/* ?? 寃쎌쁺怨듭떆 (disclosure.php) ????????????? */
 .disclosure-filter {
   display: flex;
   gap: 8px;
@@ -493,8 +467,8 @@
   line-height: 1.9;
 }
 
-/* ── 매장구성 (store.php) ────────────────── */
-/* ── 매장구성 (store.php) ─────────────── */
+/* ?? 留ㅼ옣援ъ꽦 (store.php) ?????????????????? */
+/* ?? 留ㅼ옣援ъ꽦 (store.php) ??????????????? */
 .store-map-wrap {
   text-align: center;
 }
@@ -555,7 +529,7 @@
 }
 .lightbox-close:hover { background: rgba(255,255,255,.30); }
 
-/* ── 찾아오시는길 (location.php) ─────────── */
+/* ?? 李얠븘?ㅼ떆?붽만 (location.php) ??????????? */
 .location-wrap {
   display: flex;
   flex-direction: column;
@@ -647,7 +621,7 @@
   transform: translateY(-1px);
 }
 
-/* ── 반응형 ─────────────────────────────── */
+/* ?? 諛섏쓳????????????????????????????????? */
 @media (max-width: 768px) {
   .greeting-wrap { flex-direction: column; gap: 28px; }
   .greeting-photo { width: 100%; }
@@ -659,7 +633,6 @@
   .tl-body { padding-left: 24px; }
   #kakao-map { height: 280px; border-radius: 12px; }
   .location-info-grid { grid-template-columns: 1fr; }
-  .sub-content { padding: 28px 20px; }
 }
 @media (max-width: 600px) {
   .tbl-disclosure { font-size: 13px; }
@@ -668,7 +641,7 @@
 .location-card { padding: 18px 16px; border-radius: 12px; }
 }
 
-/* ── 조직도 L자형 라운드 커넥터 ─────────── */
+/* ?? 議곗쭅??L?먰삎 ?쇱슫??而ㅻ꽖????????????? */
 .org-connector-left {
   width: 50%;
   align-self: flex-end;
@@ -686,7 +659,7 @@
   border-top-left-radius: 10px;
 }
 
-/* ── 경영공시 섹션 구조 (실데이터 반영) ────── */
+/* ?? 寃쎌쁺怨듭떆 ?뱀뀡 援ъ“ (?ㅻ뜲?댄꽣 諛섏쁺) ?????? */
 .disclosure-legal {
   padding: 18px 24px;
   background: var(--clr-primary-lt);
@@ -744,10 +717,10 @@
 .tbl-fin .td-center { text-align: center; }
 .tbl-fin .td-indent { padding-left: 32px; }
 .tbl-fin .td-sub    { color: var(--clr-text-sub); }
-/* 주주현황·임원현황: 첫 번째 열 중앙 정렬 */
+/* 二쇱＜?꾪솴쨌?꾩썝?꾪솴: 泥?踰덉㎏ ??以묒븰 ?뺣젹 */
 .tbl-fin td:first-child { text-align: center; }
 .tbl-fin th:first-child { text-align: center !important; }
-/* 재무상태표·손익계산서(fin-tables-grid 내): 항목 열 좌측 정렬 유지 */
+/* ?щТ?곹깭?쑣룹넀?듦퀎?곗꽌(fin-tables-grid ??: ??ぉ ??醫뚯륫 ?뺣젹 ?좎? */
 .fin-tables-grid .tbl-fin td:first-child { text-align: left; }
 .fin-tables-grid .tbl-fin th:first-child { text-align: left !important; }
 .tbl-fin .tr-category td {
@@ -828,7 +801,8 @@
   .disclosure-section-title { font-size: 15px; padding: 10px 14px; }
 }
 
-/* ── 페이지 타이틀 바 배경 (company) ─────── */
+
+/* ?? ?섏씠吏 ??댄? 諛?諛곌꼍 (company) ??????? */
 .ptb-company {
   background-image: url('/assets/images/sub/sub-company.jpg');
 }

@@ -11,7 +11,7 @@ require_once dirname(__DIR__) . '/common/header.php';
   <div class="sub-content">
     <h2 class="sub-content-title">도매시장안내</h2>
 
-    <div class="tab-wrap">
+    <div class="tab-wrap guide-tab-wrap">
       <ul class="tab-nav" role="tablist">
         <li><button class="tab-btn is-active" data-tab="function">도매시장의 기능</button></li>
         <li><button class="tab-btn" data-tab="pricing">가격결정방식</button></li>
@@ -25,106 +25,131 @@ require_once dirname(__DIR__) . '/common/header.php';
           농수산물도매시장은 생산자와 소비자 사이에서 공정한 가격을 형성하고, 산지에서 집하된 농산물을
           소비지로 신속하게 분산시키는 핵심 유통 기관입니다.
         </p>
-        <div class="func-grid">
-          <div class="func-card">
-            <div class="func-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" stroke-width="2">
-                <line x1="12" y1="1" x2="12" y2="23"/>
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        <p class="mfunc-section-title">도매시장의 주요기능</p>
+        <div class="mfunc-grid">
+
+          <div class="mfunc-card">
+            <div class="mfunc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
               </svg>
             </div>
-            <div>
-              <div class="func-title">가격 형성 기능</div>
-              <div class="func-desc">
-                공개 경쟁 경매를 통해 그날의 수요와 공급을 반영한 공정하고 투명한 가격이 결정됩니다.
-                생산자와 구매자 모두 납득할 수 있는 시장 가격을 형성합니다.
-              </div>
+            <div class="mfunc-body">
+              <div class="mfunc-title">공정한 거래 기능</div>
+              <ul class="mfunc-list">
+                <li>전자경매를 통한 공정한 가격 결정</li>
+                <li>생산자와 구매자 간 신뢰 있는 거래 환경 제공</li>
+                <li>투명한 유통 질서 유지</li>
+              </ul>
             </div>
           </div>
-          <div class="func-card">
-            <div class="func-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" stroke-width="2">
-                <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-                <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+
+          <div class="mfunc-card">
+            <div class="mfunc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
               </svg>
             </div>
-            <div>
-              <div class="func-title">수집·분산 기능</div>
-              <div class="func-desc">
-                전국 각지의 산지 농가에서 생산된 농산물을 한 곳에 집하하고, 경매 후 중도매인을 통해
-                대전 및 충청권 소비지로 신속하게 분산·공급합니다.
-              </div>
+            <div class="mfunc-body">
+              <div class="mfunc-title">신속한 물류 처리 기능</div>
+              <ul class="mfunc-list">
+                <li>농산물 반입·검품·분산 처리</li>
+                <li>신선도 유지 및 빠른 유통 지원</li>
+                <li>전국 산지와 소비지를 연결하는 물류 허브 역할</li>
+              </ul>
             </div>
           </div>
-          <div class="func-card">
-            <div class="func-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" stroke-width="2">
-                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
-                <line x1="1" y1="10" x2="23" y2="10"/>
+
+          <div class="mfunc-card">
+            <div class="mfunc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>
               </svg>
             </div>
-            <div>
-              <div class="func-title">대금 결제 기능</div>
-              <div class="func-desc">
-                도매법인이 구매 대금 지급을 보증함으로써 생산자는 안전하게 대금을 수령할 수 있습니다.
-                경매 완료 후 신속한 정산 시스템으로 자금 흐름을 원활하게 합니다.
-              </div>
+            <div class="mfunc-body">
+              <div class="mfunc-title">시장정보 제공 기능</div>
+              <ul class="mfunc-list">
+                <li>시세 및 거래 정보 제공</li>
+                <li>품목별 가격 동향 안내</li>
+                <li>생산자와 유통인의 의사결정 지원</li>
+              </ul>
             </div>
           </div>
-          <div class="func-card">
-            <div class="func-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a5c2a" stroke-width="2">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+
+          <div class="mfunc-card">
+            <div class="mfunc-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8C8 10 5.9 16.17 3.82 19.34a1 1 0 0 0 .83 1.57A11 11 0 0 0 21 12c0-1.49-.27-2.91-.76-4.22A10.81 10.81 0 0 0 17 8z"/><line x1="3" y1="21" x2="8.5" y2="15.5"/>
               </svg>
             </div>
-            <div>
-              <div class="func-title">정보 제공 기능</div>
-              <div class="func-desc">
-                매일 갱신되는 시세·반입량·경매 결과 등 유통 정보를 생산자·구매자에게 공개함으로써
-                합리적인 출하 및 구매 결정을 지원합니다.
-              </div>
+            <div class="mfunc-body">
+              <div class="mfunc-title">농산물 수급 안정 기능</div>
+              <ul class="mfunc-list">
+                <li>계절·기상에 따른 물량 조절</li>
+                <li>농산물 가격 안정화 지원</li>
+                <li>안정적인 공급 체계 유지</li>
+              </ul>
             </div>
           </div>
+
         </div>
       </div>
 
       <!-- ── 탭2: 가격결정방식 ── -->
       <div class="tab-panel" data-tab="pricing">
-        <p class="panel-intro">
-          대전청과(주)는 <strong>경매(공개 입찰)</strong>를 원칙으로 가격을 결정합니다.
-          시장 상황에 따라 정가매매 방식을 보완적으로 운영합니다.
-        </p>
-        <div class="pricing-grid">
-          <div class="pricing-card">
-            <div class="pricing-card-head">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><polyline points="22 4 12 14.01 9 11.01"/><path d="M20 21H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4"/></svg>
-              경매 (주요 방식)
-            </div>
-            <div class="pricing-card-body">
-              <p>경쟁 입찰을 통해 최고가를 제시한 중도매인에게 낙찰되는 방식입니다. 수요와 공급을 반영한 가장 공정한 가격 결정 방법입니다.</p>
-              <div class="pricing-steps">
-                <div class="pricing-step"><div class="pricing-step-num">1</div><div class="pricing-step-text">경매사가 품목·등급·수량 등을 확인하여 경매 개시</div></div>
-                <div class="pricing-step"><div class="pricing-step-num">2</div><div class="pricing-step-text">중도매인들이 동시에 단말기 또는 구두로 입찰</div></div>
-                <div class="pricing-step"><div class="pricing-step-num">3</div><div class="pricing-step-text">최고가 입찰자에게 낙찰 선언</div></div>
-                <div class="pricing-step"><div class="pricing-step-num">4</div><div class="pricing-step-text">전자시스템으로 즉시 결과 전송 및 인도</div></div>
-              </div>
-            </div>
+
+        <div class="pricing-intro">
+          <div class="pricing-intro-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8C8 10 5.9 16.17 3.82 19.34a1 1 0 0 0 .83 1.57A11 11 0 0 0 21 12c0-1.49-.27-2.91-.76-4.22A10.81 10.81 0 0 0 17 8z"/>
+              <line x1="3" y1="21" x2="8.5" y2="15.5"/>
+            </svg>
           </div>
-          <div class="pricing-card">
-            <div class="pricing-card-head accent">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              정가매매 (보완 방식)
-            </div>
-            <div class="pricing-card-body">
-              <p>도매법인과 중도매인이 협의하여 사전에 가격을 결정하는 방식입니다. 규격화된 품목이나 계약 물량에 적용됩니다.</p>
-              <div class="pricing-steps">
-                <div class="pricing-step"><div class="pricing-step-num" style="background:var(--clr-accent)">1</div><div class="pricing-step-text">산지와 도매법인 간 사전 계약 또는 협의</div></div>
-                <div class="pricing-step"><div class="pricing-step-num" style="background:var(--clr-accent)">2</div><div class="pricing-step-text">협의된 가격으로 물량 확정 및 인도</div></div>
-                <div class="pricing-step"><div class="pricing-step-num" style="background:var(--clr-accent)">3</div><div class="pricing-step-text">결과 공시 및 대금 정산</div></div>
-              </div>
-            </div>
-          </div>
+          <p>대전청과(주)는 <strong>경매 또는 정가·수의매매의 거래방식을</strong> 운영하며
+            공정하고 안정적인 거래 환경을 제공하고 있습니다.</p>
         </div>
+
+        <p class="mfunc-section-title">가격결정방식</p>
+
+        <div class="pricing-grid">
+
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <div class="pricing-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                </svg>
+              </div>
+              <div class="pricing-title">경매</div>
+            </div>
+            <ul class="pricing-list">
+              <li>다수의 중도매인과 매매참가인이 공개적으로 가격을 제시</li>
+              <li>가장 높은 가격을 제시한 구매자에게 낙찰</li>
+              <li>수요와 공급에 따라 공정하고 투명하게 가격 형성</li>
+            </ul>
+            <p class="pricing-desc">출하자가 출하한 농산물을 도매시장법인이 경매에 부치고, 구매자들이 가격을 제시하여 최고 가격을 제시한 구매자에게 판매되는 방식입니다.</p>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <div class="pricing-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+              </div>
+              <div class="pricing-title">정가·수의매매</div>
+            </div>
+            <ul class="pricing-list">
+              <li>출하자가 사전에 판매예정가격 제시 또는 협의 거래</li>
+              <li>시장 상황과 농산물 특성에 따라 운영</li>
+              <li>가격·물량 등 거래 조건을 협의하여 거래 성립</li>
+            </ul>
+            <p class="pricing-desc">출하 농산물의 특성, 수급 상황, 구매 조건 등을 고려하여 가격과 물량을 협의해 거래하는 방식으로, 시장 상황에 따라 정가매매 또는 수의매매 형태로 운영됩니다.</p>
+          </div>
+
+        </div>
+
+        <p class="pricing-footnote">※ 시장 상황 및 농산물의 특성에 따라 위 방식이 적절히 운영될 수 있습니다.</p>
       </div>
 
       <!-- ── 탭3: 거래체계도 ── -->
@@ -133,35 +158,53 @@ require_once dirname(__DIR__) . '/common/header.php';
           농산물은 생산지에서 최종 소비자에게 전달되기까지 아래 유통 단계를 거칩니다.
         </p>
 
-        <div class="flow-chart">
-          <div class="flow-node">
-            <div class="flow-box">생산자<br>(농가)</div>
-            <div class="flow-sub">산지 출하</div>
-          </div>
-          <div class="flow-arrow">›</div>
-          <div class="flow-node">
-            <div class="flow-box">산지<br>유통인</div>
-            <div class="flow-sub">수집·집하</div>
-          </div>
-          <div class="flow-arrow">›</div>
-          <div class="flow-node">
-            <div class="flow-box flow-highlight">대전청과<br>(도매법인)</div>
-            <div class="flow-sub">공개 경매</div>
-          </div>
-          <div class="flow-arrow">›</div>
-          <div class="flow-node">
-            <div class="flow-box">중도매인</div>
-            <div class="flow-sub">도소매 판매</div>
-          </div>
-          <div class="flow-arrow">›</div>
-          <div class="flow-node">
-            <div class="flow-box">소매상·<br>음식점</div>
-            <div class="flow-sub">최종 유통</div>
-          </div>
-          <div class="flow-arrow">›</div>
-          <div class="flow-node">
-            <div class="flow-box">소비자</div>
-            <div class="flow-sub">구매·소비</div>
+        <div class="tc-outer">
+          <div class="tc-diagram">
+
+            <!-- Col 1: 생산·공급자 -->
+            <div class="tc-col tc-col-supply">
+              <div class="tc-node">생산출하자<span class="tc-sub">(단체)</span></div>
+              <div class="tc-v-arr" aria-hidden="true"></div>
+              <div class="tc-node">산지유통인</div>
+            </div>
+
+            <!-- Arrow → -->
+            <div class="tc-h-arr" aria-hidden="true"></div>
+
+            <!-- Col 2: 도매시장 zone -->
+            <div class="tc-market">
+              <div class="tc-market-inner">
+                <div class="tc-node tc-node-corp">도매시장<br>법인</div>
+                <div class="tc-fork" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="tc-market-col">
+                  <div class="tc-node">중도매인</div>
+                  <div class="tc-node">매매참가인</div>
+                </div>
+              </div>
+              <div class="tc-market-badge">도매시장</div>
+            </div>
+
+            <!-- Exit arrows → (dual) -->
+            <div class="tc-fork tc-fork-exit" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </div>
+
+            <!-- Col 3: 유통상 -->
+            <div class="tc-col tc-col-dist">
+              <div class="tc-node">소매상</div>
+              <div class="tc-node">직판상인</div>
+            </div>
+
+            <!-- Arrow → -->
+            <div class="tc-h-arr" aria-hidden="true"></div>
+
+            <!-- Col 4: 소비자 -->
+            <div class="tc-node tc-node-consumer">소비자</div>
+
           </div>
         </div>
 
@@ -169,7 +212,7 @@ require_once dirname(__DIR__) . '/common/header.php';
           <ul>
             <li>도매법인(대전청과)은 생산자로부터 농산물을 위탁받아 경매를 진행하며, 낙찰 대금에서 수수료를 공제 후 정산합니다.</li>
             <li>중도매인은 낙찰받은 물량을 소매상·음식점·급식업체 등에 공급합니다.</li>
-            <li>대금 결제 보증 기능으로 생산자는 안전하게 출하할 수 있습니다.</li>
+            <li>생산 출하자는 도매시장 정산 시스템을 통해 보다 안전하고 안정적인 거래를 진행할 수 있습니다.</li>
           </ul>
         </div>
       </div>
@@ -185,35 +228,35 @@ require_once dirname(__DIR__) . '/common/header.php';
             <div class="step-num">1</div>
             <div>
               <div class="step-title">출하 신청</div>
-              <div class="step-desc">전자송품장 시스템 또는 전화로 품목·수량·등급·산지를 사전에 신고합니다. 신고를 통해 경매 순서 및 인도장 위치를 사전 배정받을 수 있습니다.<br><strong>문의: 042-610-3400 (경매운영팀)</strong></div>
+              <div class="step-desc">전자송품장 시스템 또는 전화로 품목·수량·등급·산지를 사전에 신고합니다. 신고를 통해 경매 순서 및 인도장 위치를 사전 배정받을 수 있습니다.<br><strong>문의: 042-622-7750 </strong></div>
             </div>
           </div>
           <div class="step-item">
             <div class="step-num">2</div>
             <div>
               <div class="step-title">농산물 반입</div>
-              <div class="step-desc">경매 시작 1~2시간 전(보통 새벽 00:00~01:00)에 경매장 내 지정 인도장으로 농산물을 반입합니다. 차량은 하역장을 이용해 주세요.</div>
+              <div class="step-desc">경매 시작 최소 1~2시간 전(보통 23:00~00:30)에 경매장 내 지정 경매장으로 농산물을 반입합니다. 차량은 하역장을 이용해 주세요.</div>
             </div>
           </div>
           <div class="step-item">
             <div class="step-num">3</div>
             <div>
               <div class="step-title">검수 및 등급 확인</div>
-              <div class="step-desc">경매사가 반입된 농산물의 품질·등급·규격을 검수하고 경매 번호(로트 번호)를 부여합니다. 이 단계에서 부적합 판정 시 반품 처리될 수 있습니다.</div>
+              <div class="step-desc">경매사가 반입된 농산물의 품질·등급·규격을 검수하고 경매 번호(원표 번호)를 부여합니다. 이 단계에서 부적합 판정 시 반품 처리될 수 있습니다.</div>
             </div>
           </div>
           <div class="step-item">
             <div class="step-num">4</div>
             <div>
               <div class="step-title">경매 진행</div>
-              <div class="step-desc">새벽 02:00 ~ 시작. 경매사가 품목을 호창하면 중도매인들이 전자입찰기 또는 구두로 가격을 제시하며, 최고가 제시자에게 낙찰됩니다.</div>
+              <div class="step-desc">채소는 새벽 01:00 ~ 시작 / 과일은 새벽 04:30 ~ 시작. 경매사가 품목을 호창하면 중도매인들이 RF응찰기 또는 모바일 응찰기로 가격을 제시하며, 최고가 응찰자에게 낙찰됩니다.</div>
             </div>
           </div>
           <div class="step-item">
             <div class="step-num">5</div>
             <div>
               <div class="step-title">대금 정산</div>
-              <div class="step-desc">낙찰 대금에서 도매법인 수수료(거래금액의 약 4~7%)를 공제한 금액이 산지유통인 또는 생산자 계좌로 익일 지급됩니다.</div>
+              <div class="step-desc">낙찰 대금에서 도매법인 수수료 및 기타공제 금액을 공제한 금액이 출하처 또는 생산자 계좌로 당일 지급됩니다.</div>
             </div>
           </div>
         </div>
