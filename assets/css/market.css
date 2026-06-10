@@ -139,56 +139,130 @@
 .panel-count { font-size: 13px; color: var(--clr-text-sub); margin-bottom: 14px; }
 .panel-count strong { color: var(--clr-primary); }
 
-/* ── 경매사 (auctioneer.php) ─────────────── */
-.person-grid {
+/* ── 경매사·중도매인 공용 2분할 탭 ─────────── */
+.auc-tab-wrap .tab-nav,
+.whs-tab-wrap .tab-nav {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px;
-  margin-top: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  overflow: hidden;
 }
-.person-card {
-  background: var(--clr-white);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  padding: 24px 16px 20px;
+.auc-tab-wrap .tab-nav li,
+.whs-tab-wrap .tab-nav li { display: flex; }
+.auc-tab-wrap .tab-btn,
+.whs-tab-wrap .tab-btn {
+  width: 100%;
   text-align: center;
-  transition: box-shadow var(--ease), transform var(--ease);
+  margin-right: 0;
+  border-radius: 0;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 16px 20px;
+  letter-spacing: .04em;
+  line-height: 1.3;
 }
-.person-card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+.auc-tab-wrap .tab-nav li:first-child .tab-btn,
+.whs-tab-wrap .tab-nav li:first-child .tab-btn { border-right: none; border-radius: 3px 0 0 0; }
+.auc-tab-wrap .tab-nav li:last-child  .tab-btn,
+.whs-tab-wrap .tab-nav li:last-child  .tab-btn { border-radius: 0 3px 0 0; }
+
+/* ── 경매사소개 카드 (auc-*) ────────────── */
+.auc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 4px;
 }
-.person-avatar {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+.auc-card {
+  display: flex;
+  background: var(--clr-white);
+  border: 1px solid #ddeee1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(26,92,42,.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.auc-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,92,42,.12); }
+.auc-photo-wrap {
+  flex-shrink: 0;
+  width: 110px;
   background: var(--clr-primary-lt);
-  border: 3px solid var(--clr-primary);
-  margin: 0 auto 14px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.person-name { font-size: 17px; font-weight: 800; color: var(--clr-text); margin-bottom: 4px; }
-.person-role {
-  display: inline-block;
-  padding: 3px 10px;
+.auc-photo {
+  width: 110px;
+  height: 100%;
+  min-height: 155px;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.auc-avatar {
+  width: 54px; height: 54px;
+  border-radius: 50%;
   background: var(--clr-primary);
   color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 12px;
-  margin-bottom: 10px;
+  font-size: 22px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
-.person-career { font-size: 13px; color: var(--clr-text-sub); margin-bottom: 6px; }
-.person-items  { font-size: 13px; color: var(--clr-primary); font-weight: 600; margin-bottom: 8px; }
-.person-cert {
-  font-size: 12px;
-  color: var(--clr-text-sub);
-  padding: 4px 10px;
-  background: var(--clr-bg);
-  border-radius: 4px;
-  display: inline-block;
+.auc-info {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.auc-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.auc-name { font-size: 17px; font-weight: 800; color: var(--clr-text); line-height: 1.2; }
+.auc-badge {
+  font-size: 11px; font-weight: 700;
+  color: var(--clr-primary);
+  background: var(--clr-primary-lt);
+  border: 1px solid #c6e2cb;
+  border-radius: 20px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+.auc-position { font-size: 13px; color: var(--clr-text-sub); font-weight: 600; }
+.auc-items { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.auc-pill {
+  font-size: 12px; font-weight: 600;
+  color: var(--clr-primary-dk);
+  background: var(--clr-primary-lt);
+  border: 1px solid #c6e2cb;
+  border-radius: 20px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.auc-meta {
+  display: flex; flex-direction: column; gap: 4px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #eef4ef;
+}
+.auc-meta-row {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12.5px; color: var(--clr-text-sub); line-height: 1.4;
+}
+.auc-meta-row svg { flex-shrink: 0; opacity: .65; }
+.auc-link { color: var(--clr-text-sub); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.auc-link:hover { color: var(--clr-primary); text-decoration: underline; }
+.auc-meta-none { font-size: 12px; color: #bbb; font-style: italic; }
+@media (max-width: 768px) {
+  .auc-grid { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 480px) {
+  .auc-tab-wrap .tab-btn,
+  .whs-tab-wrap .tab-btn { font-size: 15px; padding: 13px 16px; }
+  .auc-photo-wrap { width: 90px; }
+  .auc-photo { width: 90px; min-height: 130px; }
+  .auc-info { padding: 14px; gap: 5px; }
+  .auc-name { font-size: 15px; }
+  .auc-pill { font-size: 11px; padding: 2px 8px; }
 }
 
 /* ── 중도매인 (wholesaler.php) ───────────── */
@@ -222,6 +296,20 @@
 }
 .tel-link { color: var(--clr-primary); text-decoration: none; font-size: 13px; }
 .tel-link:hover { text-decoration: underline; }
+.whs-site-link {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px; font-weight: 700;
+  color: var(--clr-primary);
+  background: var(--clr-primary-lt);
+  border: 1px solid #c6e2cb;
+  border-radius: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.whs-site-link:hover { background: var(--clr-primary); color: #fff; border-color: var(--clr-primary); }
+.tbl-empty { color: #bbb; font-size: 13px; }
+.tbl-note  { font-size: 13px; color: var(--clr-text-sub); }
 
 /* ── 중도매인매장 (wholesaler-store.php) ──── */
 .store-intro {

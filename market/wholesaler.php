@@ -1,28 +1,10 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('market', 'wholesaler');
 require_once dirname(__DIR__) . '/common/header.php';
 
-$wholesalers = [
-  'fruit' => [
-    ['no'=>'F-01', 'store'=>'A01', 'company'=>'한빛청과',   'owner'=>'김영수', 'items'=>'사과·배·포도',    'tel'=>'042-000-0001'],
-    ['no'=>'F-02', 'store'=>'A02', 'company'=>'청솔과일',   'owner'=>'이민호', 'items'=>'사과·복숭아',     'tel'=>'042-000-0002'],
-    ['no'=>'F-03', 'store'=>'A03', 'company'=>'제주유통',   'owner'=>'박지원', 'items'=>'감귤·한라봉',     'tel'=>'042-000-0003'],
-    ['no'=>'F-04', 'store'=>'A04', 'company'=>'풍성과일',   'owner'=>'정수연', 'items'=>'수입과일·포도',   'tel'=>'042-000-0004'],
-    ['no'=>'F-05', 'store'=>'A05', 'company'=>'으뜸청과',   'owner'=>'최동준', 'items'=>'사과·배·단감',    'tel'=>'042-000-0005'],
-    ['no'=>'F-06', 'store'=>'A06', 'company'=>'대한과일',   'owner'=>'윤서준', 'items'=>'수박·참외·딸기',  'tel'=>'042-000-0006'],
-    ['no'=>'F-07', 'store'=>'A07', 'company'=>'금강청과',   'owner'=>'강민아', 'items'=>'배·포도·자두',    'tel'=>'042-000-0007'],
-    ['no'=>'F-08', 'store'=>'A08', 'company'=>'미래과일',   'owner'=>'조현우', 'items'=>'열대과일·수입',   'tel'=>'042-000-0008'],
-  ],
-  'veg' => [
-    ['no'=>'V-01', 'store'=>'B01', 'company'=>'싱싱채소',   'owner'=>'임재원', 'items'=>'배추·무·양파',    'tel'=>'042-000-0101'],
-    ['no'=>'V-02', 'store'=>'B02', 'company'=>'녹색마트',   'owner'=>'한지수', 'items'=>'대파·시금치',     'tel'=>'042-000-0102'],
-    ['no'=>'V-03', 'store'=>'B03', 'company'=>'충청채소',   'owner'=>'오민석', 'items'=>'고추·마늘·생강',  'tel'=>'042-000-0103'],
-    ['no'=>'V-04', 'store'=>'B04', 'company'=>'새봄채소',   'owner'=>'신예진', 'items'=>'오이·호박·가지',  'tel'=>'042-000-0104'],
-    ['no'=>'V-05', 'store'=>'B05', 'company'=>'자연채소',   'owner'=>'권태민', 'items'=>'상추·깻잎·쑥갓', 'tel'=>'042-000-0105'],
-    ['no'=>'V-06', 'store'=>'B06', 'company'=>'사계절채소', 'owner'=>'황보영', 'items'=>'당근·브로콜리',   'tel'=>'042-000-0106'],
-  ],
-];
+$res  = apiGet('/api/wholesalers');
+$data = $res['data'] ?? ['fruit' => [], 'veg' => []];
 ?>
 <link rel="stylesheet" href="/assets/css/market.css">
 
@@ -32,51 +14,77 @@ $wholesalers = [
   <div class="sub-content">
     <h2 class="sub-content-title">중도매인소개</h2>
 
-    <div class="tab-wrap">
+    <div class="tab-wrap whs-tab-wrap">
       <ul class="tab-nav" role="tablist">
         <li><button class="tab-btn is-active" data-tab="fruit">과일</button></li>
         <li><button class="tab-btn" data-tab="veg">채소</button></li>
       </ul>
 
-      <?php foreach (['fruit'=>'과일', 'veg'=>'채소'] as $key => $label): ?>
+      <?php foreach (['fruit' => '과일', 'veg' => '채소'] as $key => $label):
+        $members = $data[$key] ?? [];
+      ?>
       <div class="tab-panel <?= $key === 'fruit' ? 'is-active' : '' ?>" data-tab="<?= $key ?>">
         <p class="panel-count">
-          <strong><?= $label ?></strong> 부류 중도매인 총 <strong><?= count($wholesalers[$key]) ?></strong>개소
+          <strong><?= $label ?></strong> 부류 중도매인 총 <strong><?= count($members) ?></strong>개소
         </p>
+
         <div class="tbl-wrap">
           <table class="tbl-wholesaler">
             <thead>
               <tr>
-                <th style="width:60px">순번</th>
-                <th style="width:70px">점포번호</th>
-                <th>상호명</th>
+                <th style="width:72px">번호</th>
+                <th style="width:150px">상호명</th>
                 <th style="width:80px">대표자</th>
-                <th>취급 품목</th>
-                <th style="width:120px">연락처</th>
+                <th>취급품목</th>
+                <th style="width:128px">연락처</th>
+                <th style="width:148px">비고</th>
               </tr>
             </thead>
             <tbody>
-              <?php foreach ($wholesalers[$key] as $i => $w): ?>
+              <?php if (empty($members)): ?>
               <tr>
-                <td class="cent"><?= $i + 1 ?></td>
-                <td class="cent"><span class="store-no"><?= htmlspecialchars($w['store']) ?></span></td>
-                <td><strong><?= htmlspecialchars($w['company']) ?></strong></td>
-                <td class="cent"><?= htmlspecialchars($w['owner']) ?></td>
-                <td><?= htmlspecialchars($w['items']) ?></td>
+                <td colspan="6" class="cent" style="padding:28px;color:var(--clr-text-sub);">
+                  등록된 중도매인이 없습니다.
+                </td>
+              </tr>
+              <?php else: ?>
+              <?php foreach ($members as $w): ?>
+              <tr>
+                <td class="cent"><?= htmlspecialchars($w['brokcode'] ?? '-') ?></td>
+                <td><strong><?= htmlspecialchars($w['company_name'] ?? '') ?></strong></td>
+                <td class="cent"><?= htmlspecialchars($w['representative'] ?? '') ?></td>
+                <td><?= htmlspecialchars($w['items'] ?? '') ?></td>
                 <td class="cent">
-                  <a href="tel:<?= htmlspecialchars($w['tel']) ?>" class="tel-link">
-                    <?= htmlspecialchars($w['tel']) ?>
+                  <?php if (!empty($w['phone'])): ?>
+                  <a href="tel:<?= htmlspecialchars($w['phone']) ?>" class="tel-link">
+                    <?= htmlspecialchars($w['phone']) ?>
                   </a>
+                  <?php else: ?>
+                  <span class="tbl-empty">-</span>
+                  <?php endif; ?>
+                </td>
+                <td class="cent">
+                  <?php if (!empty($w['website_url'])): ?>
+                  <a href="<?= htmlspecialchars($w['website_url']) ?>"
+                     class="whs-site-link"
+                     target="_blank"
+                     rel="noopener noreferrer">홍보사이트</a>
+                  <?php elseif (!empty($w['note'])): ?>
+                  <span class="tbl-note"><?= htmlspecialchars($w['note']) ?></span>
+                  <?php else: ?>
+                  <span class="tbl-empty">-</span>
+                  <?php endif; ?>
                 </td>
               </tr>
               <?php endforeach; ?>
+              <?php endif; ?>
             </tbody>
           </table>
         </div>
       </div>
       <?php endforeach; ?>
 
-    </div>
+    </div><!-- /.tab-wrap -->
   </div>
 </div>
 
