@@ -77,6 +77,30 @@ function get_flash(): ?array {
     return null;
 }
 
+// ── Notice 첨부파일 업로드 경로 ───────────────────────────────
+define('NOTICE_UPLOAD_DIR', APP_ROOT . '/uploads/notice');
+
+// ── Notice 파일 삭제 헬퍼 ─────────────────────────────────────
+function delete_notice_file(PDO $db, int $fileId): void {
+    $stmt = $db->prepare('SELECT stored_name FROM notice_files WHERE id = ?');
+    $stmt->execute([$fileId]);
+    $row = $stmt->fetch();
+    if (!$row) return;
+    $path = NOTICE_UPLOAD_DIR . '/' . $row['stored_name'];
+    if (file_exists($path)) @unlink($path);
+    $db->prepare('DELETE FROM notice_files WHERE id = ?')->execute([$fileId]);
+}
+
+function delete_notice_files_cascade(PDO $db, int $noticeId): void {
+    $stmt = $db->prepare('SELECT stored_name FROM notice_files WHERE notice_id = ?');
+    $stmt->execute([$noticeId]);
+    foreach ($stmt->fetchAll() as $row) {
+        $path = NOTICE_UPLOAD_DIR . '/' . $row['stored_name'];
+        if (file_exists($path)) @unlink($path);
+    }
+    $db->prepare('DELETE FROM notice_files WHERE notice_id = ?')->execute([$noticeId]);
+}
+
 // ── HTML 이스케이프 ───────────────────────────────────────────
 function e(string $s): string {
     return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

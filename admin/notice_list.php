@@ -12,7 +12,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'delete' && $id > 0) {
         try {
-            get_db()->prepare('DELETE FROM notice WHERE id = ?')->execute([$id]);
+            $db = get_db();
+            delete_notice_files_cascade($db, $id);
+            $db->prepare('DELETE FROM notice WHERE id = ?')->execute([$id]);
             flash('success', '공지사항이 삭제되었습니다.');
         } catch (Throwable $e) {
             flash('error', '삭제 중 오류가 발생했습니다: ' . $e->getMessage());

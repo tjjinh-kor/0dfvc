@@ -480,3 +480,85 @@ ul, ol { list-style: none; }
 .mt-0 { margin-top: 0; }
 .mb-16 { margin-bottom: 16px; }
 .read-badge { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--danger); margin-right:4px; vertical-align:middle; }
+
+/* ==========================================
+   NOTICE FILE ATTACHMENT
+   ========================================== */
+/* 확장자 뱃지 */
+.nf-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 3px;
+  letter-spacing: .03em;
+  flex-shrink: 0;
+  color: #fff;
+}
+.ext-pdf { background: #e53935; }
+.ext-hwp { background: #1565c0; }
+.ext-doc { background: #1976d2; }
+.ext-xls { background: #2e7d32; }
+.ext-img { background: #7b1fa2; }
+.ext-zip { background: #e65100; }
+.ext-etc { background: #546e7a; }
+
+/* 기존 파일 목록 */
+.nf-existing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.nf-existing-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.nf-fname {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.nf-fsize { color: var(--muted); font-size: 12px; white-space: nowrap; flex-shrink: 0; }
+
+/* 업로드 영역 */
+.nf-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  transition: border-color var(--ease);
+}
+.nf-upload-area:focus-within { border-color: var(--acc); }
+.nf-upload-area input[type="file"] {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text);
+  width: 100%;
+}
+.nf-upload-hint {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 선택 미리보기 */
+.nf-preview-list { margin-top: 6px; }
+.nf-preview-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.nf-preview-item:last-child { border-bottom: none; }

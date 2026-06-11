@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('support', 'notice');
 require_once dirname(__DIR__) . '/common/header.php';
@@ -11,10 +11,6 @@ require_once dirname(__DIR__) . '/common/header.php';
   <div class="sub-content">
     <h2 class="sub-content-title">공지사항</h2>
 
-    <div class="dev-notice" id="dev-notice">
-      ℹ️ API 연결 전 테스트 데이터입니다.
-    </div>
-
     <form class="notice-search" id="search-form" onsubmit="return false;">
       <input type="text" id="search-input" placeholder="제목 또는 내용으로 검색" maxlength="100" autocomplete="off">
       <button type="submit" class="btn btn-primary" onclick="doSearch()">검색</button>
@@ -25,7 +21,7 @@ require_once dirname(__DIR__) . '/common/header.php';
       <span>공지사항을 불러오는 중...</span>
     </div>
 
-    <div class="page-error" id="page-error">
+    <div class="page-error" id="page-error" style="display:none">
       <svg class="err-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5">
         <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
         <line x1="12" y1="16" x2="12.01" y2="16"/>
@@ -58,24 +54,6 @@ require_once dirname(__DIR__) . '/common/header.php';
   var PER_PAGE  = 10;
   var state     = { page: 1, q: '', total: 0 };
 
-  var DUMMY = [
-    {id:15, is_pinned:false, title:'2025년 설 연휴 영업 안내',                    date:'2025-01-10', views:312},
-    {id:14, is_pinned:false, title:'전자송품장 시스템 점검 안내 (1월 18일)',      date:'2025-01-05', views:214},
-    {id:13, is_pinned:false, title:'2024년 연말 결산 경매 일정 안내',             date:'2024-12-20', views:487},
-    {id:12, is_pinned:false, title:'홈페이지 리뉴얼 안내',                        date:'2024-12-10', views:653},
-    {id:11, is_pinned:false, title:'온라인도매시장 이용 방법 안내',               date:'2024-11-25', views:328},
-    {id:10, is_pinned:false, title:'2024년 추석 연휴 영업 안내',                  date:'2024-09-05', views:541},
-    {id: 9, is_pinned:false, title:'경매 시간 변경 안내 (10월부터)',              date:'2024-08-30', views:392},
-    {id: 8, is_pinned:false, title:'대전 도매시장 시설 보수 공사 안내',           date:'2024-07-15', views:276},
-    {id: 7, is_pinned:false, title:'하절기 경매 시간 조정 안내',                  date:'2024-06-01', views:310},
-    {id: 6, is_pinned:false, title:'2024년 상반기 경영공시 안내',                 date:'2024-05-20', views:198},
-    {id: 5, is_pinned:false, title:'중도매인 점포 배치도 업데이트 안내',          date:'2024-04-10', views:245},
-    {id: 4, is_pinned:false, title:'전자세금계산서 의무발급 안내',                date:'2024-03-05', views:389},
-    {id: 3, is_pinned:false, title:'2024년 설 연휴 영업 안내',                    date:'2024-01-15', views:502},
-    {id: 2, is_pinned:false, title:'시세현황 표기 방식 개선 안내',                date:'2023-12-20', views:167},
-    {id: 1, is_pinned:false, title:'대전청과(주) 홈페이지 오픈 안내',             date:'2023-11-01', views:1024},
-  ];
-
   function init() {
     loadNotices();
     document.getElementById('search-input').addEventListener('keypress', function (e) {
@@ -94,24 +72,18 @@ require_once dirname(__DIR__) . '/common/header.php';
     hideError();
     document.getElementById('notice-wrap').style.display = 'none';
 
-    var url = API_BASE + '/api/v1/support/notices?page=' + state.page + '&per_page=' + PER_PAGE;
+    var url = API_BASE + '/api/notice?page=' + state.page + '&per_page=' + PER_PAGE;
     if (state.q) url += '&q=' + encodeURIComponent(state.q);
 
     fetch(url)
       .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
       .then(function (res) {
-        document.getElementById('dev-notice').style.display = 'none';
-        state.total = res.total || 0;
+        state.total = (res.meta && res.meta.total) || res.total || 0;
         render(res.data || [], state.total);
       })
       .catch(function () {
-        document.getElementById('dev-notice').style.display = 'flex';
-        var filtered = DUMMY.filter(function (n) {
-          return !state.q || n.title.indexOf(state.q) !== -1;
-        });
-        state.total = filtered.length;
-        var s = (state.page - 1) * PER_PAGE;
-        render(filtered.slice(s, s + PER_PAGE), state.total);
+        hideSpinner();
+        showError();
       });
   };
 
@@ -134,17 +106,17 @@ require_once dirname(__DIR__) . '/common/header.php';
       return;
     }
 
-    var offset = total - (state.page - 1) * PER_PAGE;
-    var html   = '';
-    rows.forEach(function (n, i) {
+    var html = '';
+    rows.forEach(function (n) {
       var numCell = n.is_pinned
         ? '<span class="notice-pin">공지</span>'
-        : String(offset - i);
+        : String(n.id);
+      var dateStr = (n.created_at || '').substring(0, 10);
       html += '<tr onclick="location.href=\'/support/notice-view.php?id=' + n.id + '\'">'
         + '<td class="num">' + numCell + '</td>'
         + '<td class="title"><a href="/support/notice-view.php?id=' + n.id + '">' + esc(n.title) + '</a></td>'
-        + '<td class="date">'  + n.date + '</td>'
-        + '<td class="views">' + Number(n.views || 0).toLocaleString() + '</td>'
+        + '<td class="date">'  + dateStr + '</td>'
+        + '<td class="views">' + Number(n.view_count || 0).toLocaleString() + '</td>'
         + '</tr>';
     });
     tbody.innerHTML = html;
@@ -167,6 +139,7 @@ require_once dirname(__DIR__) . '/common/header.php';
 
   function showSpinner() { document.getElementById('spinner').style.display = 'flex'; }
   function hideSpinner() { document.getElementById('spinner').style.display = 'none'; }
+  function showError()   { document.getElementById('page-error').style.display = 'flex'; }
   function hideError()   { document.getElementById('page-error').style.display = 'none'; }
   function esc(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
