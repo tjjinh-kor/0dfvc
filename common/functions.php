@@ -21,11 +21,10 @@ function getCurrentMenu(string $section, string $page): array {
             'online-market'  => '온라인도매시장',
         ]],
         'market'       => ['label' => '시장정보', 'pages' => [
-            'guide'            => '도매시장안내',
-            'auctioneer'       => '경매사소개',
-            'wholesaler'       => '중도매인소개',
-            'wholesaler-store' => '중도매인점포',
-            'auction-time'     => '경매시간',
+            'guide'        => '도매시장안내',
+            'auctioneer'   => '경매사소개',
+            'wholesaler'   => '중도매인소개',
+            'auction-time' => '경매시간',
         ]],
         'social'       => ['label' => '사회공헌', 'pages' => [
             'volunteer'      => '곰두리봉사단',
