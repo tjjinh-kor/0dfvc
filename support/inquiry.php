@@ -28,7 +28,7 @@ require_once dirname(__DIR__) . '/common/header.php';
     <div id="inquiry-form-wrap">
       <p style="font-size:14px; color:var(--clr-text-sub); margin-bottom:28px; line-height:1.7">
         궁금하신 사항을 남겨 주시면 담당자가 확인 후 연락드립니다.<br>
-        <strong style="color:var(--clr-text)">대표전화</strong>로도 문의하실 수 있습니다: <strong style="color:var(--clr-primary)">042-610-3400</strong>
+        <strong style="color:var(--clr-text)">대표전화</strong>로도 문의하실 수 있습니다: <strong style="color:var(--clr-primary)">042-622-7750~3</strong>
       </p>
 
       <form class="inquiry-form" id="inquiry-form" novalidate>
@@ -146,19 +146,35 @@ require_once dirname(__DIR__) . '/common/header.php';
       phone:   document.getElementById('f-phone').value.trim(),
       email:   document.getElementById('f-email').value.trim(),
       subject: document.getElementById('f-subject').value.trim(),
-      message: document.getElementById('f-message').value.trim(),
+      content: document.getElementById('f-message').value.trim(),
     };
 
-    fetch(API_BASE + '/api/v1/support/inquiry', {
+    fetch(API_BASE + '/api/contact', {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
       body:    JSON.stringify(payload),
     })
-      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(showDone)
+      .then(function (r) {
+        return r.json().then(function (body) {
+          return { ok: r.ok, status: r.status, body: body };
+        });
+      })
+      .then(function (result) {
+        if (result.ok && result.body.success) {
+          showDone();
+        } else {
+          var msg = (result.body && result.body.message)
+            ? result.body.message
+            : '접수 중 오류가 발생했습니다 (HTTP ' + result.status + '). 잠시 후 다시 시도해 주세요.';
+          alert(msg);
+          btn.disabled    = false;
+          btn.textContent = '문의 접수';
+        }
+      })
       .catch(function () {
-        /* API 미연결 시 더미 성공 처리 */
-        showDone();
+        alert('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+        btn.disabled    = false;
+        btn.textContent = '문의 접수';
       });
   }
 

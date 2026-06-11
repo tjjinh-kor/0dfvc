@@ -13,7 +13,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $db = get_db();
         if ($action === 'toggle_read' && $id > 0) {
-            $db->prepare('UPDATE contact_inquiry SET is_read = 1 - is_read WHERE id = ?')->execute([$id]);
+            $db->prepare(
+                'UPDATE contact_inquiry
+                 SET is_read = 1 - is_read,
+                     read_at = CASE WHEN is_read = 0 THEN NOW() ELSE NULL END
+                 WHERE id = ?'
+            )->execute([$id]);
         } elseif ($action === 'delete' && $id > 0) {
             $db->prepare('DELETE FROM contact_inquiry WHERE id = ?')->execute([$id]);
             flash('success', '문의가 삭제되었습니다.');
@@ -75,10 +80,13 @@ try {
         $s = $db->prepare('SELECT * FROM contact_inquiry WHERE id = ?');
         $s->execute([$viewId]);
         $viewRow = $s->fetch() ?: null;
-        // 읽음 처리
+        // 읽음 처리 (read_at 함께 기록)
         if ($viewRow && !$viewRow['is_read']) {
-            $db->prepare('UPDATE contact_inquiry SET is_read = 1 WHERE id = ?')->execute([$viewId]);
+            $db->prepare(
+                'UPDATE contact_inquiry SET is_read = 1, read_at = NOW() WHERE id = ?'
+            )->execute([$viewId]);
             $viewRow['is_read'] = 1;
+            $viewRow['read_at'] = date('Y-m-d H:i:s');
         }
     }
 
