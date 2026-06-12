@@ -15,6 +15,9 @@
  */
 (function () {
   function initTabs(wrap) {
+    if (wrap.dataset.tabInit) return;
+    wrap.dataset.tabInit = '1';
+
     var nav    = wrap.querySelector('.tab-nav');
     var btns   = wrap.querySelectorAll('.tab-btn');
     var panels = wrap.querySelectorAll('.tab-panel');
@@ -58,8 +61,14 @@
     if (btn) btn.click();
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
+  function _init() {
     document.querySelectorAll('.tab-wrap').forEach(initTabs);
     restoreFromHash();
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', _init);
+  } else {
+    _init();
+  }
 })();

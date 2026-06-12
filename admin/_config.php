@@ -80,6 +80,9 @@ function get_flash(): ?array {
 // ── Notice 첨부파일 업로드 경로 ───────────────────────────────
 define('NOTICE_UPLOAD_DIR', APP_ROOT . '/uploads/notice');
 
+// ── 사회공헌 활동사진 업로드 경로 ─────────────────────────────
+define('SOCIAL_UPLOAD_DIR', APP_ROOT . '/uploads/social');
+
 // ── Notice 파일 삭제 헬퍼 ─────────────────────────────────────
 function delete_notice_file(PDO $db, int $fileId): void {
     $stmt = $db->prepare('SELECT stored_name FROM notice_files WHERE id = ?');
@@ -89,6 +92,18 @@ function delete_notice_file(PDO $db, int $fileId): void {
     $path = NOTICE_UPLOAD_DIR . '/' . $row['stored_name'];
     if (file_exists($path)) @unlink($path);
     $db->prepare('DELETE FROM notice_files WHERE id = ?')->execute([$fileId]);
+}
+
+// ── 사회공헌 활동사진 삭제 헬퍼 ──────────────────────────────
+function delete_social_gallery_image(PDO $db, int $id): void {
+    $stmt = $db->prepare('SELECT image_name FROM social_gallery WHERE id = ?');
+    $stmt->execute([$id]);
+    $row = $stmt->fetch();
+    if ($row && $row['image_name']) {
+        $path = SOCIAL_UPLOAD_DIR . '/' . $row['image_name'];
+        if (file_exists($path)) @unlink($path);
+    }
+    $db->prepare('DELETE FROM social_gallery WHERE id = ?')->execute([$id]);
 }
 
 function delete_notice_files_cascade(PDO $db, int $noticeId): void {

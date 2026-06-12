@@ -426,6 +426,87 @@
 }
 .sitemap-links a:hover::before { border-color: var(--clr-primary); }
 
+/* ── 개인정보처리방침 (privacy.php) ──────────── */
+.prv-lead {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--clr-text);
+  margin-bottom: 28px;
+}
+.prv-lead strong { color: var(--clr-primary); }
+
+.prv-section { margin-top: 28px; }
+.prv-section-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.prv-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.prv-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--clr-text);
+}
+.prv-list li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  border-radius: 50%;
+  background: var(--clr-primary);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+.prv-list li em {
+  font-style: normal;
+  color: var(--clr-text-sub);
+  font-size: 13px;
+  margin-left: 4px;
+}
+
+.prv-info-box {
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-left: 3px solid var(--clr-primary);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--clr-text);
+  margin-bottom: 12px;
+}
+.prv-info-box strong {
+  display: block;
+  font-weight: 700;
+  color: var(--clr-primary);
+  margin-bottom: 4px;
+}
+
+.prv-date {
+  margin-top: 36px;
+  padding: 14px 20px;
+  background: var(--clr-primary-lt);
+  border: 1px solid #c8e6c9;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  color: var(--clr-text-sub);
+  text-align: right;
+}
+
 /* ── 공지사항 첨부파일 (notice-view.php) ──── */
 .nv-files {
   margin: 24px 0;

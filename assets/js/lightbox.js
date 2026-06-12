@@ -16,6 +16,7 @@
   /* ── CSS 주입 ──────────────────────────────── */
   var css = [
     '#js-lb{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;gap:20px;padding:20px;box-sizing:border-box}',
+    '#js-lb[hidden]{display:none!important}',
     '.lb-bg{position:absolute;inset:0;background:rgba(0,0,0,.88);cursor:pointer}',
     '.lb-nav{position:relative;z-index:1;flex-shrink:0;width:46px;height:46px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.32);color:#fff;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;font-family:inherit}',
     '.lb-nav:hover{background:rgba(255,255,255,.28)}',

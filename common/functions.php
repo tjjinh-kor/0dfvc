@@ -27,10 +27,9 @@ function getCurrentMenu(string $section, string $page): array {
             'auction-time' => '경매시간',
         ]],
         'social'       => ['label' => '사회공헌', 'pages' => [
-            'volunteer'      => '곰두리봉사단',
-            'naanum'         => '나눔에날후원',
-            'fruit-of-love'  => '사랑에열매',
-            'kimchi'         => '김장나눔행사',
+            'volunteer'      => '복지관후원',
+            'kimchi'         => '나눔행사',
+            'fruit-of-love'  => '지역사회후원',
         ]],
         'support'      => ['label' => '고객지원', 'pages' => [
             'notice'         => '공지사항',
@@ -107,4 +106,8 @@ function apiGet(string $endpoint): array {
     // 3순위: 양쪽 모두 불가 → 빈 배열 반환 (fatal error 방지)
     error_log('[DJCG] apiGet: curl 및 allow_url_fopen 모두 비활성. endpoint=' . $endpoint);
     return [];
+}
+
+function e(string $s): string {
+    return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }

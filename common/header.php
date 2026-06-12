@@ -23,7 +23,7 @@ $menu = $menu ?? getCurrentMenu('', '');
             <address class="header-address">대전광역시 대덕구 한밭대로 987 (오정농수산물도매시장)&nbsp;|&nbsp;대표전화: 042-622-7750</address>
             <ul class="header-quick">
                 <li><a href="<?= BASE_PATH ?>/support/sitemap.php">사이트맵</a></li>
-                <li><a href="<?= BASE_PATH ?>/support/inquiry.php">개인정보처리방침</a></li>
+                <li><a href="<?= BASE_PATH ?>/support/privacy.php">개인정보처리방침</a></li>
             </ul>
         </div>
     </div>

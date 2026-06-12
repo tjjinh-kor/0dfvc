@@ -395,7 +395,7 @@ body.is-home {
 .home-social-head p  { font-size: 15px; color: var(--color-text-sub); }
 .social-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 .social-card {

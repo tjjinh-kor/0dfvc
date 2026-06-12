@@ -389,6 +389,133 @@
 }
 .fol-notice svg { flex-shrink: 0; margin-top: 2px; }
 
+/* ── 후원 기관 카드 (volunteer.php) ─────── */
+.org-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+.org-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-left: 3px solid var(--clr-primary);
+  border-radius: var(--radius);
+}
+.org-card-icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  background: var(--clr-primary-lt);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-primary);
+}
+.org-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--clr-text);
+  line-height: 1.4;
+}
+
+/* ── 나눔행사 카드 (kimchi.php) ──────────── */
+.event-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 8px;
+}
+.event-card {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--clr-white);
+}
+.event-card-photo {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.event-ph {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--clr-text-sub);
+  font-size: 12px;
+  opacity: .55;
+}
+.event-card-body {
+  padding: 18px 20px 20px;
+}
+.event-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--clr-primary-lt);
+  border: 1px solid #c8e6c9;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--clr-primary);
+  margin-bottom: 10px;
+}
+.event-card-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin: 0 0 10px;
+}
+.event-card-desc {
+  font-size: 13.5px;
+  color: var(--clr-text-sub);
+  line-height: 1.75;
+  margin: 0 0 12px;
+}
+.event-detail-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+}
+.event-detail-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--clr-text);
+}
+.event-detail-list li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  min-width: 5px;
+  border-radius: 50%;
+  background: var(--clr-primary);
+}
+
+/* ── 지역사회후원 배지 ─────────────────── */
+.community-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--clr-primary-lt);
+  border: 1px solid #c8e6c9;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--clr-primary);
+  margin-bottom: 10px;
+}
+
 /* ── 김장나눔 하이라이트 (kimchi.php) ────── */
 .kimchi-highlight {
   display: grid;
@@ -407,11 +534,55 @@
 .kimchi-hl-card .kh-num   { display: block; font-size: 24px; font-weight: 800; color: var(--clr-primary); margin-bottom: 4px; }
 .kimchi-hl-card .kh-label { font-size: 12.5px; color: var(--clr-text-sub); }
 
+/* ── 지역사회후원 나눔의 가치 ────────────────── */
+.fol-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 4px;
+}
+.fol-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--clr-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+}
+.fol-pillar-icon {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: var(--clr-primary-lt);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-primary);
+}
+.fol-pillar-text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 4px;
+}
+.fol-pillar-text p {
+  font-size: 13px;
+  color: var(--clr-text-sub);
+  line-height: 1.6;
+  margin: 0;
+}
+
 /* ── 반응형 ─────────────────────────────── */
 @media (max-width: 768px) {
-  .gallery-grid   { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .sv-act-list    { grid-template-columns: 1fr; }
-  .donation-cards { grid-template-columns: 1fr; }
+  .gallery-grid    { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .sv-act-list     { grid-template-columns: 1fr; }
+  .donation-cards  { grid-template-columns: 1fr; }
+  .org-card-grid   { grid-template-columns: 1fr; }
+  .event-card-grid { grid-template-columns: 1fr; }
+  .fol-pillar-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .dist-filter { gap: 8px 10px; padding: 12px; }
@@ -424,6 +595,7 @@
   .sv-stats        { gap: 10px; }
   .donation-amount { font-size: 24px; }
   .kimchi-highlight { grid-template-columns: 1fr; }
+  .event-card-title { font-size: 15px; }
 }
 
 /* ── 페이지 타이틀 바 배경 (social) ─────────── */

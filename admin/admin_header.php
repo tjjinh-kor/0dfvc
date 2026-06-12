@@ -65,6 +65,11 @@ function _sb(string $page, string $cur): string {
       회사소식 관리
     </a>
 
+    <a href="<?= BASE_PATH ?>/admin/social_gallery_list.php" class="sb-link<?= _sb('social_gallery', $_pg) ?>">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      사회공헌 활동사진
+    </a>
+
     <div class="sb-section-label">공시 데이터</div>
 
     <a href="<?= BASE_PATH ?>/admin/prices_form.php" class="sb-link<?= _sb('prices', $_pg) ?>">

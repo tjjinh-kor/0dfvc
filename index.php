@@ -242,24 +242,19 @@ require_once __DIR__ . '/common/header.php';
         </div>
         <div class="social-grid">
             <a href="<?= BASE_PATH ?>/social/volunteer.php" class="social-card sc-green">
-                <div class="sc-icon"><span>봉</span></div>
-                <h3>곰두리봉사단</h3>
-                <p>임직원이 함께하는<br>정기 봉사활동</p>
-            </a>
-            <a href="<?= BASE_PATH ?>/social/naanum.php" class="social-card sc-blue">
-                <div class="sc-icon"><span>나</span></div>
-                <h3>나눔에날후원</h3>
-                <p>소외계층 및 복지시설<br>후원 활동</p>
-            </a>
-            <a href="<?= BASE_PATH ?>/social/fruit-of-love.php" class="social-card sc-orange">
-                <div class="sc-icon"><span>열</span></div>
-                <h3>사랑에열매</h3>
-                <p>신선한 농산물<br>사랑의 기부</p>
+                <div class="sc-icon"><span>복</span></div>
+                <h3>복지관후원</h3>
+                <p>매월 신선한 농산물<br>정기 복지기관 나눔</p>
             </a>
             <a href="<?= BASE_PATH ?>/social/kimchi.php" class="social-card sc-purple">
-                <div class="sc-icon"><span>김</span></div>
-                <h3>김장나눔행사</h3>
-                <p>매년 겨울 지역주민과<br>함께하는 김장 나눔</p>
+                <div class="sc-icon"><span>나</span></div>
+                <h3>나눔행사</h3>
+                <p>김장나눔·짜장면나눔<br>지역사회 따뜻한 정</p>
+            </a>
+            <a href="<?= BASE_PATH ?>/social/fruit-of-love.php" class="social-card sc-orange">
+                <div class="sc-icon"><span>지</span></div>
+                <h3>지역사회후원</h3>
+                <p>사랑의열매·대덕구청<br>지역사회 공헌 활동</p>
             </a>
         </div>
     </div>

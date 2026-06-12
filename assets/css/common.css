@@ -567,15 +567,78 @@ body:not(.is-home) #main-content { margin-top: -118px; }
 /* ==========================================
    FOOTER
    ========================================== */
-#site-footer { background: #1e1e1e; color: #999; padding: 40px 0; scroll-snap-align: start; }
-
-.footer-logo { margin-bottom: 18px; }
-.footer-logo img {
-  height: 38px;
-  filter: brightness(0) invert(1);
-  opacity: .8;
+#site-footer {
+  background: #263238;
+  color: #90a4ae;
+  border-top: 3px solid var(--clr-primary);
+  scroll-snap-align: start;
 }
-.copyright { font-size: 12px; color: #555; }
+
+.footer-inner { max-width: var(--inner-width); margin: 0 auto; padding: 0 20px; }
+
+/* ── 2컬럼 레이아웃 ─── */
+.footer-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 52px;
+  padding: 40px 0 36px;
+}
+
+/* 좌: 로고 */
+.footer-col-logo { flex-shrink: 0; padding-top: 2px; }
+.footer-col-logo img {
+  height: 48px;
+  display: block;
+  filter: brightness(0) invert(1);
+  opacity: .72;
+}
+
+/* 우: 회사정보 */
+.footer-col-info { flex: 1; min-width: 0; }
+
+.footer-info {
+  font-style: normal;
+  font-size: 13.5px;
+  color: #90a4ae;
+}
+.footer-info strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #cfd8dc;
+  margin-bottom: 10px;
+  letter-spacing: -.01em;
+}
+.footer-info span {
+  display: block;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+}
+.footer-links a {
+  font-size: 13px;
+  color: #78909c;
+  transition: color .18s;
+  padding: 0 12px;
+  border-right: 1px solid rgba(255, 255, 255, .18);
+  line-height: 1;
+}
+.footer-links a:first-child { padding-left: 0; }
+.footer-links a:last-child  { border-right: none; }
+.footer-links a:hover { color: #fff; }
+
+.copyright {
+  font-size: 12px;
+  color: #546e7a;
+  margin: 14px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
 
 /* ==========================================
    공통 컴포넌트
@@ -623,7 +686,6 @@ body:not(.is-home) #main-content { margin-top: -118px; }
 @media (max-width: 1024px) {
   .gnb-link { padding: 0 14px; font-size: 14px; }
   .gnb-link::after { left: 14px; right: 14px; }
-  .footer-body-inner { gap: 32px; }
 }
 
 @media (max-width: 768px) {
@@ -647,17 +709,13 @@ body:not(.is-home) #main-content { margin-top: -118px; }
   .sub-content { padding: 28px 20px; }
 
   /* 푸터 */
-  .footer-quick-bar { display: none; }
-  .footer-body-inner { flex-direction: column; gap: 32px; }
-  .footer-info-wrap { width: 100%; }
-  .footer-nav { flex-wrap: wrap; }
-  .footer-nav-col { flex: 1 1 calc(50% - 12px); }
-  .footer-bottom-inner { flex-direction: column; gap: 8px; text-align: center; }
+  .footer-main        { flex-direction: column; gap: 24px; padding: 28px 0 24px; }
+  .footer-col-logo img { height: 40px; }
+  .footer-info        { font-size: 13px; }
+  .footer-links a     { padding: 0 10px; }
 }
 
 @media (max-width: 480px) {
-  .footer-nav { flex-direction: column; gap: 20px; }
-  .footer-nav-col { flex: none; padding-right: 0; }
   .tab-btn { padding: 9px 18px; font-size: 14px; }
   .sub-content { padding: 18px 12px; }
   .logo-main { font-size: 20px; }

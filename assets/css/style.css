@@ -16,12 +16,7 @@ body.is-home {
 .inner { max-width: var(--inner-width); margin: 0 auto; padding: 0 20px; }
 
 
-/* ===== FOOTER ===== */
-.footer-inner { max-width: var(--inner-width); margin: 0 auto; padding: 0 20px; }
-.footer-info { font-size: 13px; line-height: 1.9; margin-bottom: 16px; }
-.footer-links { display: flex; gap: 20px; margin-bottom: 16px; }
-.footer-links a { font-size: 13px; color: #ccc; }
-.footer-links a:hover { color: #fff; }
+/* ===== FOOTER ===== footer CSS는 common.css에 있음 ===== */
 
 /* ===== HOME: HERO SLIDER ===== */
 .home-hero {
