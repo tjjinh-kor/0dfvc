@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once dirname(__DIR__) . '/common/functions.php';
 $menu = getCurrentMenu('company', 'history');
 require_once dirname(__DIR__) . '/common/header.php';
@@ -14,34 +14,35 @@ require_once dirname(__DIR__) . '/common/header.php';
     <div class="timeline">
 
       <div class="tl-group">
+        <span class="tl-year">2025</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>2024년 전국도매시장 운영실적 평가 "우수" (전국 3위)</li>
+            <li>경매대 녹화시스템 설치</li>
+            <li>쿨링포그시스템 도입</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
         <span class="tl-year">2024</span>
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon">09월</span>온라인도매시장 플랫폼 정식 오픈</li>
-            <li><span class="tl-mon">04월</span>ISO 9001:2015 품질경영시스템 인증 취득</li>
+            <li>블라인드경매 시작 (지방공영도매시장 최초)</li>
+            <li>2023년 전국도매시장 운영실적 평가 "우수" (전국 2위)</li>
           </ul>
         </div>
       </div>
 
       <div class="tl-group">
-        <span class="tl-year">2022</span>
+        <span class="tl-year">2023</span>
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon">11월</span>전자송품장 시스템 도입 · 운영 개시</li>
-            <li><span class="tl-mon">03월</span>대전광역시 우수 중소기업 선정</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tl-group">
-        <span class="tl-year">2020</span>
-        <div class="tl-body">
-          <span class="tl-dot"></span>
-          <ul class="tl-events">
-            <li><span class="tl-mon">07월</span>친환경·로컬푸드 전용 코너 신설</li>
-            <li><span class="tl-mon">01월</span>전산경매시스템 전면 고도화</li>
+            <li>중소벤처기업부장관상 표창</li>
+            <li>전자송품장 시작 (지방공영도매시장 최초)</li>
           </ul>
         </div>
       </div>
@@ -51,61 +52,175 @@ require_once dirname(__DIR__) . '/common/header.php';
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon">10월</span>실시간 경매 현황 전광판 시스템 구축</li>
-            <li><span class="tl-mon">05월</span>사회공헌단 '곰두리봉사단' 창단</li>
+            <li>스마트폰 전자경매 시행</li>
           </ul>
         </div>
       </div>
 
       <div class="tl-group">
-        <span class="tl-year">2015</span>
+        <span class="tl-year">2017</span>
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon">06월</span>사옥 관리동 3층 증축 완공</li>
-            <li><span class="tl-mon">02월</span>전국 산지 직거래 네트워크 50개소 달성</li>
+            <li>ERP 시스템 도입</li>
           </ul>
         </div>
       </div>
 
       <div class="tl-group">
-        <span class="tl-year">2010</span>
+        <span class="tl-year">2013</span>
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon">09월</span>주식회사 법인 전환 — 대전청과(주) 출범</li>
-            <li><span class="tl-mon">03월</span>연간 거래량 10만 톤 돌파</li>
+            <li>시설현대화 완공</li>
           </ul>
         </div>
       </div>
 
       <div class="tl-group">
-        <span class="tl-year">2005</span>
+        <span class="tl-year">2012</span>
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon">08월</span>전자경매 시스템 최초 도입</li>
-            <li><span class="tl-mon">04월</span>중부권 농산물 유통 협력 협약 체결</li>
+            <li>전국도매시장 평가 우수법인 선정</li>
+            <li>기획재정부장관 표창</li>
           </ul>
         </div>
       </div>
 
       <div class="tl-group">
-        <span class="tl-year">2000</span>
+        <span class="tl-year">2011</span>
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon">04월</span>대전농수산물도매시장 현 위치(유성구 도안대로) 이전</li>
+            <li>시설현대화 준공</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">2007</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>석탑산업 훈장 수상</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1999</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>유통소비자 부문 한밭경제대상 수상</li>
+            <li>농산물 유통개선 시책 유공 표창</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1997</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>농업경쟁력 및 국가산업개발 총리 표창</li>
+            <li>농산물유통질서확립 및 시민복지 증대 표창</li>
+            <li>농업경쟁력 강화 및 국가산업개발 표창</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1995</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>전국도매시장 평가 우수법인 선정</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1993</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>전국도매시장 평가 우수법인 선정</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1992</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>농림수산부장관 표창</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1991</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>농수산물 전 품목 상장경매 최초 실시</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1987</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>대전 오정동 농수산물도매시장으로 이전</li>
+            <li>국세청장 표창</li>
+            <li>모범도매시장 표창 (농수산부장관)</li>
+            <li>농산물 유통개선 시책 유공 표창</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1981</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>모범도매시장 지정 및 농수산부장관 표창</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1979</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>대전시 농수산물도매시장 업무개시</li>
+            <li>농수산물도매시장 발전 표창</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-group">
+        <span class="tl-year">1978</span>
+        <div class="tl-body">
+          <span class="tl-dot"></span>
+          <ul class="tl-events">
+            <li>대전수산청과시장에서 대전청과(주) 분리</li>
           </ul>
         </div>
       </div>
 
       <div class="tl-group tl-founding">
-        <span class="tl-year">1995</span>
+        <span class="tl-year">1953</span>
         <div class="tl-body">
           <span class="tl-dot"></span>
           <ul class="tl-events">
-            <li><span class="tl-mon">11월</span>대전청과 창립 — 대전광역시 농수산물도매시장 청과부류 도매법인 출범</li>
+            <li>대전수산청과시장 설립</li>
           </ul>
         </div>
       </div>

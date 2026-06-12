@@ -13,30 +13,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $db = get_db();
         if ($action === 'save') {
-            $product      = trim($_POST['product']      ?? '');
-            $category     = trim($_POST['category']     ?? '');
-            $auctionDate  = trim($_POST['auction_date'] ?? '');
-            $deadline     = trim($_POST['deadline']     ?? '');
-            $amount       = (int)($_POST['amount']      ?? 0);
-            $manager      = trim($_POST['manager']      ?? '');
+            $shipmentDate   = trim($_POST['shipment_date']   ?? '');
+            $category       = trim($_POST['category']        ?? '');
+            $producerName   = trim($_POST['producer_name']   ?? '');
+            $productName    = trim($_POST['product_name']    ?? '');
+            $note           = trim($_POST['note']            ?? '');
+            $managementInfo = trim($_POST['management_info'] ?? '');
+            $isPublished    = isset($_POST['is_published']) ? 1 : 0;
 
-            if ($product === '') { flash('error', '상품명을 입력해주세요.'); goto redirect; }
+            if ($productName === '') { flash('error', '상품명을 입력해주세요.'); goto redirect; }
 
             if ($id > 0) {
                 $db->prepare(
-                    'UPDATE unclaimed SET product=?, category=?, auction_date=?, deadline=?, amount=?, manager=?
+                    'UPDATE unclaimed_product_notices
+                     SET shipment_date=?, category=?, producer_name=?, product_name=?,
+                         note=?, management_info=?, is_published=?, updated_at=NOW()
                      WHERE id=?'
-                )->execute([$product, $category, $auctionDate ?: null, $deadline ?: null, $amount, $manager, $id]);
+                )->execute([
+                    $shipmentDate ?: null, $category, $producerName, $productName,
+                    $note ?: null, $managementInfo ?: null, $isPublished, $id
+                ]);
                 flash('success', '수정되었습니다.');
             } else {
                 $db->prepare(
-                    'INSERT INTO unclaimed (product, category, auction_date, deadline, amount, manager)
-                     VALUES (?, ?, ?, ?, ?, ?)'
-                )->execute([$product, $category, $auctionDate ?: null, $deadline ?: null, $amount, $manager]);
+                    'INSERT INTO unclaimed_product_notices
+                     (shipment_date, category, producer_name, product_name, note, management_info, is_published)
+                     VALUES (?, ?, ?, ?, ?, ?, ?)'
+                )->execute([
+                    $shipmentDate ?: null, $category, $producerName, $productName,
+                    $note ?: null, $managementInfo ?: null, $isPublished
+                ]);
                 flash('success', '등록되었습니다.');
             }
         } elseif ($action === 'delete' && $id > 0) {
-            $db->prepare('DELETE FROM unclaimed WHERE id=?')->execute([$id]);
+            $db->prepare('DELETE FROM unclaimed_product_notices WHERE id=?')->execute([$id]);
             flash('success', '삭제되었습니다.');
         }
     } catch (Throwable $e) {
@@ -55,10 +65,12 @@ $rows    = [];
 
 try {
     $db   = get_db();
-    $rows = $db->query('SELECT * FROM unclaimed ORDER BY id DESC')->fetchAll();
+    $rows = $db->query(
+        'SELECT * FROM unclaimed_product_notices ORDER BY shipment_date DESC, id DESC'
+    )->fetchAll();
 
     if ($editId > 0) {
-        $s = $db->prepare('SELECT * FROM unclaimed WHERE id = ?');
+        $s = $db->prepare('SELECT * FROM unclaimed_product_notices WHERE id = ?');
         $s->execute([$editId]);
         $editRow = $s->fetch() ?: null;
     }
@@ -66,7 +78,16 @@ try {
     flash('error', 'DB 오류: ' . $e->getMessage());
 }
 
-$f = $editRow ?: ['id'=>0,'product'=>'','category'=>'','auction_date'=>'','deadline'=>'','amount'=>'','manager'=>''];
+$f = $editRow ?: [
+    'id'              => 0,
+    'shipment_date'   => '',
+    'category'        => '',
+    'producer_name'   => '',
+    'product_name'    => '',
+    'note'            => '',
+    'management_info' => '',
+    'is_published'    => 1,
+];
 
 require_once __DIR__ . '/admin_header.php';
 ?>
@@ -86,39 +107,53 @@ require_once __DIR__ . '/admin_header.php';
       <input type="hidden" name="id" value="<?= (int)$f['id'] ?>">
 
       <div class="form-grid">
-        <div class="form-row span2">
-          <label>상품명<span class="req">*</span></label>
-          <input type="text" name="product" value="<?= e($f['product']) ?>"
-                 placeholder="예: 사과 (후지) 10kg×50" maxlength="200" required>
+        <div class="form-row">
+          <label>출하일자</label>
+          <input type="date" name="shipment_date"
+                 value="<?= e($f['shipment_date'] ?? '') ?>">
         </div>
         <div class="form-row">
-          <label>품목</label>
+          <label>과채구분</label>
           <select name="category">
-            <?php foreach (['','과일','채소','기타'] as $cat): ?>
-              <option value="<?= $cat ?>" <?= $f['category'] === $cat ? 'selected':'' ?>>
-                <?= $cat ?: '-- 선택 --' ?>
+            <option value="">-- 선택 --</option>
+            <?php foreach (['과일','채소'] as $cat): ?>
+              <option value="<?= $cat ?>" <?= ($f['category'] ?? '') === $cat ? 'selected':'' ?>>
+                <?= $cat ?>
               </option>
             <?php endforeach; ?>
           </select>
         </div>
         <div class="form-row">
-          <label>담당자</label>
-          <input type="text" name="manager" value="<?= e($f['manager']) ?>" maxlength="50">
+          <label>생산자</label>
+          <input type="text" name="producer_name"
+                 value="<?= e($f['producer_name'] ?? '') ?>" maxlength="100"
+                 placeholder="생산자명">
         </div>
         <div class="form-row">
-          <label>낙찰일</label>
-          <input type="date" name="auction_date"
-                 value="<?= e($f['auction_date'] ?? '') ?>">
-        </div>
-        <div class="form-row">
-          <label>수령기한</label>
-          <input type="date" name="deadline"
-                 value="<?= e($f['deadline'] ?? '') ?>">
+          <label>상품명<span class="req">*</span></label>
+          <input type="text" name="product_name"
+                 value="<?= e($f['product_name'] ?? '') ?>" maxlength="150"
+                 placeholder="예: 사과(후지) 10kg" required>
         </div>
         <div class="form-row span2">
-          <label>금액 (원)</label>
-          <input type="number" name="amount" value="<?= (int)($f['amount'] ?? 0) ?>"
-                 min="0" step="1000" placeholder="0">
+          <label>비고</label>
+          <input type="text" name="note"
+                 value="<?= e($f['note'] ?? '') ?>" maxlength="500"
+                 placeholder="기타 전달사항">
+        </div>
+        <div class="form-row span2">
+          <label>영업관리정보 <span style="color:#888;font-weight:400;font-size:12px">(홈페이지 비공개)</span></label>
+          <input type="text" name="management_info"
+                 value="<?= e($f['management_info'] ?? '') ?>" maxlength="500"
+                 placeholder="내부 관리 메모 (공개 화면에 표시되지 않습니다)">
+        </div>
+        <div class="form-row span2">
+          <label>홈페이지 게시</label>
+          <label style="font-weight:normal; cursor:pointer; display:flex; align-items:center; gap:6px">
+            <input type="checkbox" name="is_published" value="1"
+                   <?= (int)($f['is_published'] ?? 1) ? 'checked' : '' ?>>
+            게시함 (체크 해제 시 홈페이지에 노출되지 않습니다)
+          </label>
         </div>
       </div>
 
@@ -143,37 +178,33 @@ require_once __DIR__ . '/admin_header.php';
       <thead>
         <tr>
           <th class="cent" style="width:50px">번호</th>
+          <th class="cent" style="width:100px">출하일자</th>
+          <th class="cent" style="width:65px">과채구분</th>
+          <th style="width:100px">생산자</th>
           <th>상품명</th>
-          <th class="cent" style="width:70px">품목</th>
-          <th class="cent" style="width:110px">낙찰일</th>
-          <th class="cent" style="width:110px">수령기한</th>
-          <th class="cent" style="width:110px">금액</th>
-          <th class="cent" style="width:80px">담당자</th>
+          <th style="width:130px">비고</th>
+          <th style="width:150px">영업관리정보</th>
+          <th class="cent" style="width:60px">게시</th>
           <th class="cent" style="width:100px">관리</th>
         </tr>
       </thead>
       <tbody>
         <?php if (empty($rows)): ?>
-        <tr><td colspan="8" class="no-data">등록된 미수령상품이 없습니다.</td></tr>
-        <?php else:
-          $today = new DateTime();
-          foreach ($rows as $i => $r):
-            $deadlineDt  = !empty($r['deadline']) ? new DateTime($r['deadline']) : null;
-            $isNear      = $deadlineDt && $deadlineDt >= $today
-                           && ($deadlineDt->diff($today)->days <= 7);
-            $isOver      = $deadlineDt && $deadlineDt < $today;
-        ?>
+        <tr><td colspan="9" class="no-data">등록된 미수령상품이 없습니다.</td></tr>
+        <?php else: foreach ($rows as $i => $r): ?>
         <tr>
           <td class="cent text-muted"><?= count($rows) - $i ?></td>
-          <td><?= e($r['product']) ?></td>
-          <td class="cent"><?= e($r['category']) ?></td>
-          <td class="cent text-muted"><?= $r['auction_date'] ?? '' ?></td>
-          <td class="cent <?= $isNear ? 'text-danger' : ($isOver ? 'text-muted' : '') ?>">
-            <?= $r['deadline'] ?? '' ?>
-            <?php if ($isOver): ?><small> (초과)</small><?php elseif ($isNear): ?><small> (임박)</small><?php endif; ?>
+          <td class="cent text-muted"><?= e($r['shipment_date'] ?? '') ?></td>
+          <td class="cent"><?= e($r['category'] ?? '') ?></td>
+          <td><?= e($r['producer_name'] ?? '') ?></td>
+          <td><?= e($r['product_name']) ?></td>
+          <td class="text-muted" style="font-size:12.5px"><?= e($r['note'] ?? '') ?></td>
+          <td class="text-muted" style="font-size:12.5px"><?= e($r['management_info'] ?? '') ?></td>
+          <td class="cent">
+            <span class="badge <?= (int)$r['is_published'] ? 'badge-success' : 'badge-muted' ?>">
+              <?= (int)$r['is_published'] ? '게시' : '비공개' ?>
+            </span>
           </td>
-          <td class="cent"><?= $r['amount'] ? number_format($r['amount']) . '원' : '-' ?></td>
-          <td class="cent text-muted"><?= e($r['manager']) ?></td>
           <td class="cent">
             <div class="tbl-actions" style="justify-content:center">
               <a href="<?= BASE_PATH ?>/admin/unclaimed_form.php?edit=<?= $r['id'] ?>"

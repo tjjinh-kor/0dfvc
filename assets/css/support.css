@@ -288,53 +288,95 @@
 .inquiry-done h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; color: var(--clr-primary); }
 .inquiry-done p  { font-size: 14.5px; color: var(--clr-text-sub); line-height: 1.7; margin-bottom: 28px; }
 
-/* ── 미수령가능품 (unclaimed.php) ────────── */
+/* ── 미수령상품대공시 (unclaimed.php) ────── */
+.unclaimed-desc {
+  font-size: 15px;
+  color: var(--clr-text-sub);
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
 .tbl-unclaimed { width: 100%; border-collapse: collapse; }
 .tbl-unclaimed th {
   background: var(--clr-primary);
   color: #fff;
-  padding: 11px 12px;
-  font-size: 13px;
+  padding: 13px 14px;
+  font-size: 14px;
   font-weight: 600;
   border: 1px solid var(--clr-primary-dk);
   text-align: center;
   white-space: nowrap;
+  letter-spacing: .01em;
 }
 .tbl-unclaimed td {
   border: 1px solid var(--clr-border);
-  padding: 10px 12px;
-  font-size: 13.5px;
+  padding: 13px 14px;
+  font-size: 15px;
   vertical-align: middle;
   text-align: center;
+  line-height: 1.5;
 }
+.tbl-unclaimed td.cent { text-align: center; }
 .tbl-unclaimed td.left { text-align: left; }
-.tbl-unclaimed tbody tr:hover td { background: #f9fcf9; }
-.deadline-near { color: #e53935; font-weight: 700; }
+.tbl-unclaimed tbody tr:hover td { background: #f6faf6; }
+.tbl-unclaimed .no-data {
+  text-align: center;
+  color: var(--clr-text-sub);
+  padding: 36px 0;
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  .unclaimed-desc { font-size: 14px; }
+  .tbl-unclaimed th { font-size: 13px; padding: 10px 10px; }
+  .tbl-unclaimed td { font-size: 13.5px; padding: 11px 10px; }
+}
 
-/* ── 부적합산물 (unfit-produce.php) ─────── */
+/* ── 부적합농산물공시 (unfit-produce.php) ── */
+.unfit-desc {
+  font-size: 15px;
+  color: var(--clr-text-sub);
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
 .tbl-unfit { width: 100%; border-collapse: collapse; }
 .tbl-unfit th {
   background: var(--clr-primary);
   color: #fff;
-  padding: 11px 12px;
-  font-size: 13px;
+  padding: 13px 14px;
+  font-size: 14px;
   font-weight: 600;
   border: 1px solid var(--clr-primary-dk);
   text-align: center;
   white-space: nowrap;
+  letter-spacing: .01em;
 }
 .tbl-unfit td {
   border: 1px solid var(--clr-border);
-  padding: 10px 12px;
-  font-size: 13.5px;
+  padding: 13px 14px;
+  font-size: 15px;
   vertical-align: middle;
-  text-align: center;
+  text-align: left;
+  line-height: 1.5;
 }
-.tbl-unfit td.left { text-align: left; }
-.tbl-unfit tbody tr:hover td { background: #f9fcf9; }
-.result-fail    { color: #e53935; font-weight: 700; }
-.result-pass    { color: #2e7d32; font-weight: 700; }
-.result-caution { color: #e65100; font-weight: 700; }
+.tbl-unfit td.cent { text-align: center; }
+.tbl-unfit td.ban-period {
+  font-size: 13.5px;
+  color: #c62828;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tbl-unfit tbody tr:hover td { background: #fdf8f8; }
+.tbl-unfit .no-data {
+  text-align: center;
+  color: var(--clr-text-sub);
+  padding: 36px 0;
+  font-size: 15px;
+}
+@media (max-width: 640px) {
+  .unfit-desc { font-size: 14px; }
+  .tbl-unfit th { font-size: 13px; padding: 10px 10px; }
+  .tbl-unfit td { font-size: 13.5px; padding: 11px 10px; }
+  .tbl-unfit td.ban-period { font-size: 12.5px; }
+}
 
 /* ── 사이트맵 (sitemap.php) ──────────────── */
 .sitemap-grid {

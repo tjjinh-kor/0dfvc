@@ -13,30 +13,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $db = get_db();
         if ($action === 'save') {
-            $name    = trim($_POST['name']    ?? '');
-            $cat     = trim($_POST['category'] ?? '');
-            $origin  = trim($_POST['origin']  ?? '');
-            $reason  = trim($_POST['reason']  ?? '');
-            $result  = trim($_POST['result']  ?? '');
-            $pubDate = trim($_POST['pub_date'] ?? '');
+            $itemName          = trim($_POST['item_name']          ?? '');
+            $producerName      = trim($_POST['producer_name']      ?? '');
+            $originArea        = trim($_POST['origin_area']        ?? '');
+            $detectedComponent = trim($_POST['detected_component'] ?? '');
+            $banStartDate      = trim($_POST['ban_start_date']     ?? '');
+            $banEndDate        = trim($_POST['ban_end_date']       ?? '');
+            $managementInfo    = trim($_POST['management_info']    ?? '');
+            $note              = trim($_POST['note']               ?? '');
 
-            if ($name === '') { flash('error', '품목명을 입력해주세요.'); goto redirect; }
+            if ($itemName === '') { flash('error', '품목명을 입력해주세요.'); goto redirect; }
+            if ($banStartDate === '' || $banEndDate === '') {
+                flash('error', '반입금지 시작일과 종료일을 모두 입력해주세요.');
+                goto redirect;
+            }
+            if ($banStartDate > $banEndDate) {
+                flash('error', '반입금지 종료일이 시작일보다 빠릅니다.');
+                goto redirect;
+            }
 
             if ($id > 0) {
                 $db->prepare(
-                    'UPDATE unfit_produce SET name=?, category=?, origin=?, reason=?, result=?, pub_date=?
+                    'UPDATE unfit_product_notices
+                     SET item_name=?, producer_name=?, origin_area=?, detected_component=?,
+                         ban_start_date=?, ban_end_date=?, management_info=?, note=?, updated_at=NOW()
                      WHERE id=?'
-                )->execute([$name, $cat, $origin, $reason, $result, $pubDate ?: null, $id]);
+                )->execute([
+                    $itemName, $producerName, $originArea, $detectedComponent ?: null,
+                    $banStartDate, $banEndDate,
+                    $managementInfo ?: null, $note ?: null, $id
+                ]);
                 flash('success', '수정되었습니다.');
             } else {
                 $db->prepare(
-                    'INSERT INTO unfit_produce (name, category, origin, reason, result, pub_date)
-                     VALUES (?, ?, ?, ?, ?, ?)'
-                )->execute([$name, $cat, $origin, $reason, $result, $pubDate ?: null]);
+                    'INSERT INTO unfit_product_notices
+                     (item_name, producer_name, origin_area, detected_component,
+                      ban_start_date, ban_end_date, management_info, note)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+                )->execute([
+                    $itemName, $producerName, $originArea, $detectedComponent ?: null,
+                    $banStartDate, $banEndDate,
+                    $managementInfo ?: null, $note ?: null
+                ]);
                 flash('success', '등록되었습니다.');
             }
         } elseif ($action === 'delete' && $id > 0) {
-            $db->prepare('DELETE FROM unfit_produce WHERE id=?')->execute([$id]);
+            $db->prepare('DELETE FROM unfit_product_notices WHERE id=?')->execute([$id]);
             flash('success', '삭제되었습니다.');
         }
     } catch (Throwable $e) {
@@ -48,17 +70,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// ── GET ───────────────────────────────────────────────────
+// ── GET: 목록 + 수정 폼 데이터 ──────────────────────────────
 $editId  = (int)($_GET['edit'] ?? 0);
 $editRow = null;
 $rows    = [];
 
 try {
     $db   = get_db();
-    $rows = $db->query('SELECT * FROM unfit_produce ORDER BY id DESC')->fetchAll();
+    $rows = $db->query(
+        'SELECT * FROM unfit_product_notices ORDER BY ban_start_date DESC, id DESC'
+    )->fetchAll();
 
     if ($editId > 0) {
-        $s = $db->prepare('SELECT * FROM unfit_produce WHERE id = ?');
+        $s = $db->prepare('SELECT * FROM unfit_product_notices WHERE id = ?');
         $s->execute([$editId]);
         $editRow = $s->fetch() ?: null;
     }
@@ -66,7 +90,18 @@ try {
     flash('error', 'DB 오류: ' . $e->getMessage());
 }
 
-$f = $editRow ?: ['id'=>0,'name'=>'','category'=>'','origin'=>'','reason'=>'','result'=>'부적합','pub_date'=>''];
+$today = date('Y-m-d');
+$f = $editRow ?: [
+    'id'                 => 0,
+    'item_name'          => '',
+    'producer_name'      => '',
+    'origin_area'        => '',
+    'detected_component' => '',
+    'ban_start_date'     => '',
+    'ban_end_date'       => '',
+    'management_info'    => '',
+    'note'               => '',
+];
 
 require_once __DIR__ . '/admin_header.php';
 ?>
@@ -88,40 +123,49 @@ require_once __DIR__ . '/admin_header.php';
       <div class="form-grid">
         <div class="form-row">
           <label>품목명<span class="req">*</span></label>
-          <input type="text" name="name" value="<?= e($f['name']) ?>"
-                 placeholder="예: 딸기" maxlength="100" required>
+          <input type="text" name="item_name"
+                 value="<?= e($f['item_name'] ?? '') ?>" maxlength="100"
+                 placeholder="예: 딸기" required>
         </div>
         <div class="form-row">
-          <label>분류</label>
-          <select name="category">
-            <?php foreach (['','과일','채소','기타'] as $cat): ?>
-              <option value="<?= $cat ?>" <?= ($f['category'] ?? '') === $cat ? 'selected':'' ?>>
-                <?= $cat ?: '-- 선택 --' ?>
-              </option>
-            <?php endforeach; ?>
-          </select>
+          <label>생산자</label>
+          <input type="text" name="producer_name"
+                 value="<?= e($f['producer_name'] ?? '') ?>" maxlength="100"
+                 placeholder="생산자명">
         </div>
         <div class="form-row">
-          <label>생산지</label>
-          <input type="text" name="origin" value="<?= e($f['origin'] ?? '') ?>"
-                 placeholder="예: 충남 논산" maxlength="100">
+          <label>산지명</label>
+          <input type="text" name="origin_area"
+                 value="<?= e($f['origin_area'] ?? '') ?>" maxlength="100"
+                 placeholder="예: 충남 논산">
         </div>
         <div class="form-row">
-          <label>검사 결과</label>
-          <select name="result">
-            <?php foreach (['부적합','주의','적합'] as $r): ?>
-              <option value="<?= $r ?>" <?= ($f['result'] ?? '') === $r ? 'selected':'' ?>><?= $r ?></option>
-            <?php endforeach; ?>
-          </select>
+          <label>검출성분</label>
+          <input type="text" name="detected_component"
+                 value="<?= e($f['detected_component'] ?? '') ?>" maxlength="150"
+                 placeholder="예: 사이퍼메트린 0.12mg/kg">
+        </div>
+        <div class="form-row">
+          <label>반입금지 시작일<span class="req">*</span></label>
+          <input type="date" name="ban_start_date"
+                 value="<?= e($f['ban_start_date'] ?? '') ?>" required>
+        </div>
+        <div class="form-row">
+          <label>반입금지 종료일<span class="req">*</span></label>
+          <input type="date" name="ban_end_date"
+                 value="<?= e($f['ban_end_date'] ?? '') ?>" required>
         </div>
         <div class="form-row span2">
-          <label>부적합 사유</label>
-          <input type="text" name="reason" value="<?= e($f['reason'] ?? '') ?>"
-                 placeholder="예: 농약 잔류 (사이퍼메트린 기준 초과)" maxlength="500">
+          <label>영업관리정보 <span style="color:#888;font-weight:400;font-size:12px">(홈페이지 비공개)</span></label>
+          <input type="text" name="management_info"
+                 value="<?= e($f['management_info'] ?? '') ?>" maxlength="500"
+                 placeholder="내부 관리 메모">
         </div>
-        <div class="form-row">
-          <label>공시일자</label>
-          <input type="date" name="pub_date" value="<?= e($f['pub_date'] ?? '') ?>">
+        <div class="form-row span2">
+          <label>비고 <span style="color:#888;font-weight:400;font-size:12px">(홈페이지 비공개)</span></label>
+          <input type="text" name="note"
+                 value="<?= e($f['note'] ?? '') ?>" maxlength="500"
+                 placeholder="기타 참고사항">
         </div>
       </div>
 
@@ -146,36 +190,36 @@ require_once __DIR__ . '/admin_header.php';
       <thead>
         <tr>
           <th class="cent" style="width:50px">번호</th>
-          <th style="min-width:100px">품목명</th>
-          <th class="cent" style="width:70px">분류</th>
-          <th style="min-width:110px">생산지</th>
-          <th style="min-width:240px">부적합 사유</th>
-          <th class="cent" style="width:80px">결과</th>
-          <th class="cent" style="width:110px">공시일자</th>
+          <th style="min-width:90px">품목명</th>
+          <th style="width:90px">생산자</th>
+          <th style="width:100px">산지명</th>
+          <th style="min-width:160px">검출성분</th>
+          <th class="cent" style="width:110px">반입금지 시작</th>
+          <th class="cent" style="width:110px">반입금지 종료</th>
+          <th class="cent" style="width:70px">상태</th>
           <th class="cent" style="width:100px">관리</th>
         </tr>
       </thead>
       <tbody>
         <?php if (empty($rows)): ?>
-        <tr><td colspan="8" class="no-data">등록된 부적합농산물이 없습니다.</td></tr>
+        <tr><td colspan="9" class="no-data">등록된 부적합농산물이 없습니다.</td></tr>
         <?php else: foreach ($rows as $i => $r):
-          $resMap = ['부적합' => 'badge-danger', '주의' => 'badge-warning'];
-          $resCls = $resMap[$r['result'] ?? ''] ?? 'badge-success';
+          $isActive = !empty($r['ban_start_date']) && !empty($r['ban_end_date'])
+                      && $today >= $r['ban_start_date'] && $today <= $r['ban_end_date'];
         ?>
         <tr>
           <td class="cent text-muted"><?= count($rows) - $i ?></td>
-          <td><?= e($r['name']) ?></td>
+          <td><strong><?= e($r['item_name']) ?></strong></td>
+          <td class="text-muted"><?= e($r['producer_name'] ?? '') ?></td>
+          <td class="text-muted"><?= e($r['origin_area'] ?? '') ?></td>
+          <td style="font-size:13px"><?= e($r['detected_component'] ?? '') ?></td>
+          <td class="cent text-muted"><?= e($r['ban_start_date'] ?? '') ?></td>
+          <td class="cent text-muted"><?= e($r['ban_end_date'] ?? '') ?></td>
           <td class="cent">
-            <?php
-            $catCls2 = ['과일' => 'badge-primary', '채소' => 'badge-success'];
-            $catCls  = $catCls2[$r['category'] ?? ''] ?? 'badge-muted';
-            ?>
-            <span class="badge <?= $catCls ?>"><?= e($r['category']) ?></span>
+            <span class="badge <?= $isActive ? 'badge-danger' : 'badge-muted' ?>">
+              <?= $isActive ? '공시중' : '종료' ?>
+            </span>
           </td>
-          <td class="text-muted"><?= e($r['origin'] ?? '') ?></td>
-          <td style="font-size:13px"><?= e($r['reason'] ?? '') ?></td>
-          <td class="cent"><span class="badge <?= $resCls ?>"><?= e($r['result'] ?? '') ?></span></td>
-          <td class="cent text-muted"><?= $r['pub_date'] ?? '' ?></td>
           <td class="cent">
             <div class="tbl-actions" style="justify-content:center">
               <a href="<?= BASE_PATH ?>/admin/unfit_form.php?edit=<?= $r['id'] ?>"

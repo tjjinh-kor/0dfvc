@@ -21,6 +21,32 @@ $notices = [
     ['id' => 1, 'title' => '홈페이지 개편 및 서비스 오픈 안내',       'date' => '2026-04-15'],
 ];
 
+// 히어로 공지패널 5건 (API 우선 → 더미 폴백)
+// [API 연동 지점] /api/notice?per_page=5 반환: { data: [{id, title, is_pinned, created_at},...] }
+// 정렬 기준: is_pinned DESC, created_at DESC
+$heroNotices = [];
+$_apiHN = apiGet('/api/notice?per_page=5');
+if (!empty($_apiHN['data']) && is_array($_apiHN['data'])) {
+    foreach (array_slice($_apiHN['data'], 0, 5) as $_n) {
+        $heroNotices[] = [
+            'id'         => (int)($_n['id']         ?? 0),
+            'badge'      => !empty($_n['is_pinned']) ? '중요' : '공지',
+            'badge_class'=> !empty($_n['is_pinned']) ? 'badge-red' : 'badge-green',
+            'title'      => (string)($_n['title']    ?? ''),
+            'date'       => substr((string)($_n['created_at'] ?? ''), 0, 10),
+        ];
+    }
+}
+if (empty($heroNotices)) {
+    $heroNotices = [
+        ['id' => 5, 'badge' => '경매안내', 'badge_class' => 'badge-orange', 'title' => '2026년 하절기 경매시간 변경 안내',    'date' => '2026-05-28'],
+        ['id' => 4, 'badge' => '휴장안내', 'badge_class' => 'badge-red',    'title' => '7월 휴장일 안내 (7/6, 7/20)',         'date' => '2026-05-20'],
+        ['id' => 3, 'badge' => '시스템',   'badge_class' => 'badge-green',  'title' => '시스템 점검 안내 (6/28 02:00~05:00)', 'date' => '2026-05-12'],
+        ['id' => 2, 'badge' => '공지',     'badge_class' => 'badge-green',  'title' => '2026년 김장나눔 행사 참가자 모집',     'date' => '2026-04-30'],
+        ['id' => 1, 'badge' => '공지',     'badge_class' => 'badge-green',  'title' => '홈페이지 개편 및 서비스 오픈 안내',    'date' => '2026-04-15'],
+    ];
+}
+
 $isHome = true;
 require_once __DIR__ . '/common/header.php';
 ?>
@@ -30,31 +56,9 @@ require_once __DIR__ . '/common/header.php';
 <section class="home-hero" aria-label="메인 비주얼">
     <div class="hero-slider">
         <div class="hero-track" id="heroTrack">
-
-            <div class="hero-slide slide-01">
-                <div class="slide-content inner">
-                    <p class="slide-tag">대전 최대 농수산물 도매시장</p>
-                    <h2 class="slide-title">신선한 품질<br>공정한 거래</h2>
-                    <a href="<?= BASE_PATH ?>/company/greeting.php" class="slide-btn">회사소개 보기</a>
-                </div>
-            </div>
-
-            <div class="hero-slide slide-02">
-                <div class="slide-content inner">
-                    <p class="slide-tag">투명한 가격 결정 시스템</p>
-                    <h2 class="slide-title">실시간 경매현황<br>바로 확인하세요</h2>
-                    <a href="<?= BASE_PATH ?>/distribution/auction-live.php" class="slide-btn">경매 현황 보기</a>
-                </div>
-            </div>
-
-            <div class="hero-slide slide-03">
-                <div class="slide-content inner">
-                    <p class="slide-tag">나눔과 봉사의 정신</p>
-                    <h2 class="slide-title">지역사회와 함께<br>나누는 따뜻한 마음</h2>
-                    <a href="<?= BASE_PATH ?>/social/volunteer.php" class="slide-btn">사회공헌 활동 보기</a>
-                </div>
-            </div>
-
+            <div class="hero-slide slide-01"></div>
+            <div class="hero-slide slide-02"></div>
+            <div class="hero-slide slide-03"></div>
         </div>
 
         <button class="hero-arrow hero-prev" id="heroPrev" aria-label="이전 슬라이드">&#10094;</button>
@@ -64,6 +68,43 @@ require_once __DIR__ . '/common/header.php';
             <button class="dot active" data-index="0" aria-label="슬라이드 1"></button>
             <button class="dot"        data-index="1" aria-label="슬라이드 2"></button>
             <button class="dot"        data-index="2" aria-label="슬라이드 3"></button>
+        </div>
+    </div>
+
+    <!-- 히어로 오버레이: 좌측 문구 + 하단 공지 배너 -->
+    <div class="hero-overlay">
+        <div class="inner hero-overlay-inner">
+            <!-- 좌측 히어로 문구 -->
+            <div class="hero-left">
+                <p class="hero-sub">신선한 농산물이 모이는 곳,<br>공정한 경매가 시작되는 시장</p>
+                <h2 class="hero-main-title">대전청과</h2>
+                <p class="hero-desc">생산자와 소비자를 연결하는 유통의 중심,<br>대전청과가 함께합니다.</p>
+                <a href="<?= BASE_PATH ?>/company/greeting.php" class="hero-cta">회사소개 바로가기 →</a>
+            </div>
+        </div>
+
+        <!-- 하단 공지 배너 카드 -->
+        <div class="hero-notice-panel">
+            <div class="hnp-slides" id="hnpSlides">
+                <?php foreach ($heroNotices as $i => $n): ?>
+                <div class="hnp-slide<?= $i === 0 ? ' is-active' : '' ?>">
+                    <p class="hnp-card-title"><a href="<?= BASE_PATH ?>/support/notice-view.php?id=<?= (int)$n['id'] ?>"><?= htmlspecialchars($n['title']) ?></a></p>
+                    <div class="hnp-banner-meta">
+                        <span class="hnp-cat <?= htmlspecialchars($n['badge_class']) ?>"><?= htmlspecialchars($n['badge']) ?></span>
+                        <span class="hnp-sep" aria-hidden="true">·</span>
+                        <span class="hnp-date"><?= htmlspecialchars($n['date']) ?></span>
+                    </div>
+                    <a href="<?= BASE_PATH ?>/support/notice-view.php?id=<?= (int)$n['id'] ?>" class="hnp-readmore">자세히보기 ›</a>
+                </div>
+                <?php endforeach; ?>
+            </div>
+            <?php if (count($heroNotices) > 1): ?>
+            <div class="hnp-dots" id="hnpDots">
+                <?php foreach ($heroNotices as $i => $n): ?>
+                <button class="hnp-dot<?= $i === 0 ? ' is-active' : '' ?>" data-idx="<?= $i ?>" aria-label="공지 <?= $i + 1 ?>"></button>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
         </div>
     </div>
 </section>
@@ -291,6 +332,36 @@ require_once __DIR__ . '/common/header.php';
     });
 
     resetTimer();
+}());
+
+// 공지 슬라이더
+(function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.hnp-slide'));
+    var dots   = Array.prototype.slice.call(document.querySelectorAll('.hnp-dot'));
+    if (slides.length <= 1) return;
+    var cur = 0, timer;
+
+    function showSlide(idx) {
+        slides[cur].classList.remove('is-active');
+        if (dots[cur]) dots[cur].classList.remove('is-active');
+        cur = ((idx % slides.length) + slides.length) % slides.length;
+        slides[cur].classList.add('is-active');
+        if (dots[cur]) dots[cur].classList.add('is-active');
+    }
+
+    dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+            showSlide(parseInt(dot.dataset.idx, 10));
+            resetNoticeTimer();
+        });
+    });
+
+    function resetNoticeTimer() {
+        clearInterval(timer);
+        timer = setInterval(function () { showSlide(cur + 1); }, 4000);
+    }
+
+    resetNoticeTimer();
 }());
 </script>
 
