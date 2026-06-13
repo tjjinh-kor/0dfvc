@@ -571,7 +571,6 @@ body:not(.is-home) #main-content { margin-top: -118px; }
   background: #263238;
   color: #90a4ae;
   border-top: 3px solid var(--clr-primary);
-  scroll-snap-align: start;
 }
 
 .footer-inner { max-width: var(--inner-width); margin: 0 auto; padding: 0 20px; }

@@ -2,41 +2,101 @@
 require_once __DIR__ . '/common/functions.php';
 $menu = getCurrentMenu('', '');
 
-// 시세현황 더미 데이터 (추후 apiGet('/api/v1/distribution/price') 로 교체)
-$prices = [
-    ['name' => '사과(후지)', 'unit' => '10kg',  'price' => '28,000', 'change' => 'up'],
-    ['name' => '배(신고)',   'unit' => '15kg',  'price' => '42,000', 'change' => 'same'],
-    ['name' => '딸기',       'unit' => '2kg',   'price' => '18,500', 'change' => 'down'],
-    ['name' => '감자',       'unit' => '20kg',  'price' => '22,000', 'change' => 'up'],
-    ['name' => '양파',       'unit' => '20kg',  'price' => '15,000', 'change' => 'same'],
-    ['name' => '토마토',     'unit' => '10kg',  'price' => '25,000', 'change' => 'up'],
-];
+$_today     = date('Y-m-d');
+$_yesterday = date('Y-m-d', strtotime('-1 day'));
 
-// 공지사항 더미 데이터 (추후 apiGet('/api/v1/support/notice?limit=5') 로 교체)
-$notices = [
-    ['id' => 5, 'title' => '2026년 하절기 경매시간 변경 안내',       'date' => '2026-05-28'],
-    ['id' => 4, 'title' => '도매시장 이용자 대상 위생교육 실시 안내', 'date' => '2026-05-20'],
-    ['id' => 3, 'title' => '대전청과(주) 신규 중도매인 모집 공고',   'date' => '2026-05-12'],
-    ['id' => 2, 'title' => '2026년 김장나눔 행사 참가자 모집',        'date' => '2026-04-30'],
-    ['id' => 1, 'title' => '홈페이지 개편 및 서비스 오픈 안내',       'date' => '2026-04-15'],
-];
+/* ── 1. 시세현황: 오늘 + 전일 비교 ─────────────────────────────────
+ *  API: GET /api/prices?date=YYYY-MM-DD
+ *  전일 avg_price와 비교해 등락(up/down/same) 결정
+ */
+$_apiPrices = apiGet('/api/prices?date=' . $_today);
+$_apiPYday  = apiGet('/api/prices?date=' . $_yesterday);
 
-// 히어로 공지패널 5건 (API 우선 → 더미 폴백)
-// [API 연동 지점] /api/notice?per_page=5 반환: { data: [{id, title, is_pinned, created_at},...] }
-// 정렬 기준: is_pinned DESC, created_at DESC
+$_ydayMap = [];
+foreach ($_apiPYday['data'] ?? [] as $_r) {
+    $_k = ($_r['divi_name'] ?? '') . '|' . ($_r['sect_name'] ?? '') . '|' . (string)($_r['weight'] ?? '');
+    $_ydayMap[$_k] = (int)$_r['avg_price'];
+}
+
+$_rawPrices = $_apiPrices['data'] ?? [];
+
+/* 전체 품목 배열 (카드 품목 수 표시용, 원본 API 순서 유지) */
+$prices = [];
+foreach ($_rawPrices as $_r) {
+    $_k   = ($_r['divi_name'] ?? '') . '|' . ($_r['sect_name'] ?? '') . '|' . (string)($_r['weight'] ?? '');
+    $_now = (int)$_r['avg_price'];
+    $_prev= $_ydayMap[$_k] ?? null;
+    $_chg = ($_prev === null) ? 'same'
+          : ($_now > $_prev ? 'up' : ($_now < $_prev ? 'down' : 'same'));
+    $_wf  = (float)($_r['weight'] ?? 0);
+    $_unit= (floor($_wf) == $_wf ? (int)$_wf : $_wf) . 'kg';
+    $_nm  = trim($_r['divi_name'] ?? '');
+    if (!empty($_r['sect_name'])) $_nm .= '(' . trim($_r['sect_name']) . ')';
+    $prices[] = ['name' => $_nm, 'unit' => $_unit, 'price' => number_format($_now), 'change' => $_chg];
+}
+
+/* TOP5: avg_price 내림차순 정렬 */
+$_top5Raw = $_rawPrices;
+usort($_top5Raw, fn($a, $b) => (int)$b['avg_price'] - (int)$a['avg_price']);
+$top5Prices = [];
+foreach (array_slice($_top5Raw, 0, 5) as $_r) {
+    $_k   = ($_r['divi_name'] ?? '') . '|' . ($_r['sect_name'] ?? '') . '|' . (string)($_r['weight'] ?? '');
+    $_now = (int)$_r['avg_price'];
+    $_prev= $_ydayMap[$_k] ?? null;
+    $_chg = ($_prev === null) ? 'same'
+          : ($_now > $_prev ? 'up' : ($_now < $_prev ? 'down' : 'same'));
+    $_wf  = (float)($_r['weight'] ?? 0);
+    $_unit= (floor($_wf) == $_wf ? (int)$_wf : $_wf) . 'kg';
+    $_nm  = trim($_r['divi_name'] ?? '');
+    if (!empty($_r['sect_name'])) $_nm .= '(' . trim($_r['sect_name']) . ')';
+    $top5Prices[] = ['name' => $_nm, 'unit' => $_unit, 'price' => number_format($_now), 'change' => $_chg];
+}
+
+/* 시세 더미 폴백 (API 무응답 시) */
+if (empty($prices)) {
+    $prices = [
+        ['name' => '사과(후지)', 'unit' => '10kg', 'price' => '28,000', 'change' => 'up'],
+        ['name' => '배(신고)',   'unit' => '15kg', 'price' => '42,000', 'change' => 'same'],
+        ['name' => '딸기',       'unit' => '2kg',  'price' => '18,500', 'change' => 'down'],
+        ['name' => '감자',       'unit' => '20kg', 'price' => '22,000', 'change' => 'up'],
+        ['name' => '양파',       'unit' => '20kg', 'price' => '15,000', 'change' => 'same'],
+    ];
+    $top5Prices = $prices;
+}
+
+/* ── 2. 반입물량: 오늘 기준 집계 ────────────────────────────────────
+ *  API: GET /api/receipt?date=YYYY-MM-DD
+ *  connected=false 이면 카드에 "연동 예정" 표시
+ */
+$receiptMeta = ['connected' => false, 'count' => 0, 'total_qty' => 0];
+$_apiRcpt    = apiGet('/api/receipt?date=' . $_today);
+if (!empty($_apiRcpt['data']) && is_array($_apiRcpt['data'])) {
+    $receiptMeta['connected'] = true;
+    $receiptMeta['count']     = (int)($_apiRcpt['meta']['count'] ?? count($_apiRcpt['data']));
+    $receiptMeta['total_qty'] = (int)array_sum(array_column($_apiRcpt['data'], 'quantity'));
+}
+
+/* ── 3. 공지사항 + 히어로 공지패널 (동일 API 재사용) ────────────────
+ *  API: GET /api/notice?per_page=5
+ *  정렬: is_pinned DESC, created_at DESC
+ */
+$notices     = [];
 $heroNotices = [];
-$_apiHN = apiGet('/api/notice?per_page=5');
+$_apiHN      = apiGet('/api/notice?per_page=5');
 if (!empty($_apiHN['data']) && is_array($_apiHN['data'])) {
     foreach (array_slice($_apiHN['data'], 0, 5) as $_n) {
+        $_date = substr((string)($_n['created_at'] ?? ''), 0, 10);
+        $notices[]    = ['id' => (int)$_n['id'], 'title' => (string)$_n['title'], 'date' => $_date];
         $heroNotices[] = [
-            'id'         => (int)($_n['id']         ?? 0),
+            'id'         => (int)$_n['id'],
             'badge'      => !empty($_n['is_pinned']) ? '중요' : '공지',
             'badge_class'=> !empty($_n['is_pinned']) ? 'badge-red' : 'badge-green',
-            'title'      => (string)($_n['title']    ?? ''),
-            'date'       => substr((string)($_n['created_at'] ?? ''), 0, 10),
+            'title'      => (string)$_n['title'],
+            'date'       => $_date,
         ];
     }
 }
+/* 공지 더미 폴백 */
 if (empty($heroNotices)) {
     $heroNotices = [
         ['id' => 5, 'badge' => '경매안내', 'badge_class' => 'badge-orange', 'title' => '2026년 하절기 경매시간 변경 안내',    'date' => '2026-05-28'],
@@ -44,6 +104,15 @@ if (empty($heroNotices)) {
         ['id' => 3, 'badge' => '시스템',   'badge_class' => 'badge-green',  'title' => '시스템 점검 안내 (6/28 02:00~05:00)', 'date' => '2026-05-12'],
         ['id' => 2, 'badge' => '공지',     'badge_class' => 'badge-green',  'title' => '2026년 김장나눔 행사 참가자 모집',     'date' => '2026-04-30'],
         ['id' => 1, 'badge' => '공지',     'badge_class' => 'badge-green',  'title' => '홈페이지 개편 및 서비스 오픈 안내',    'date' => '2026-04-15'],
+    ];
+}
+if (empty($notices)) {
+    $notices = [
+        ['id' => 5, 'title' => '2026년 하절기 경매시간 변경 안내',       'date' => '2026-05-28'],
+        ['id' => 4, 'title' => '도매시장 이용자 대상 위생교육 실시 안내', 'date' => '2026-05-20'],
+        ['id' => 3, 'title' => '대전청과(주) 신규 중도매인 모집 공고',   'date' => '2026-05-12'],
+        ['id' => 2, 'title' => '2026년 김장나눔 행사 참가자 모집',        'date' => '2026-04-30'],
+        ['id' => 1, 'title' => '홈페이지 개편 및 서비스 오픈 안내',       'date' => '2026-04-15'],
     ];
 }
 
@@ -110,126 +179,196 @@ require_once __DIR__ . '/common/header.php';
 </section>
 
 <div class="home-middle">
-<!-- ===================== 2. 빠른링크 ===================== -->
-<section class="home-quick" aria-label="빠른링크">
-    <div class="inner">
-        <ul class="home-quick-list">
-            <li>
-                <a href="<?= BASE_PATH ?>/distribution/auction-live.php" class="quick-item">
-                    <span class="quick-item-icon" aria-hidden="true">
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="18" cy="18" r="6"    fill="white" opacity=".9"/>
-                            <circle cx="18" cy="18" r="11.5" stroke="white" stroke-width="1.5" opacity=".5"/>
-                            <circle cx="18" cy="18" r="16.5" stroke="white" stroke-width="1.5" opacity=".25"/>
-                        </svg>
-                    </span>
-                    <span class="quick-item-text">
-                        <strong>실시간경매현황</strong>
-                        <span>Live 경매 진행 상황 조회</span>
-                    </span>
-                    <span class="quick-item-arrow" aria-hidden="true">&#8250;</span>
-                </a>
-            </li>
-            <li>
-                <a href="<?= BASE_PATH ?>/distribution/e-invoice.php" class="quick-item">
-                    <span class="quick-item-icon" aria-hidden="true">
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="8" y="4" width="20" height="28" rx="2" stroke="white" stroke-width="1.5"/>
-                            <line x1="13" y1="13" x2="23" y2="13" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                            <line x1="13" y1="18" x2="23" y2="18" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                            <line x1="13" y1="23" x2="19" y2="23" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <span class="quick-item-text">
-                        <strong>전자송품장</strong>
-                        <span>온라인 출하 신청 및 조회</span>
-                    </span>
-                    <span class="quick-item-arrow" aria-hidden="true">&#8250;</span>
-                </a>
-            </li>
-            <li>
-                <a href="<?= BASE_PATH ?>/distribution/online-market.php" class="quick-item">
-                    <span class="quick-item-icon" aria-hidden="true">
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M4 8h28l-4 14H8L4 8z" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
-                            <circle cx="13" cy="29" r="2.5" stroke="white" stroke-width="1.5"/>
-                            <circle cx="23" cy="29" r="2.5" stroke="white" stroke-width="1.5"/>
-                            <path d="M2 5h3l2 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
-                    <span class="quick-item-text">
-                        <strong>온라인도매시장</strong>
-                        <span>비대면 농산물 도매 거래</span>
-                    </span>
-                    <span class="quick-item-arrow" aria-hidden="true">&#8250;</span>
-                </a>
-            </li>
-        </ul>
-    </div>
-</section>
+<!-- ===================== 2. 실시간 시장 정보 허브 ===================== -->
+<section class="hm-dashboard" aria-label="실시간 시장 정보">
+<div class="inner hm-inner">
 
-<!-- ===================== 3. 시세현황 + 공지사항 ===================== -->
-<section class="home-info">
-    <div class="inner home-info-grid">
+    <!-- 헤더 -->
+    <header class="hm-head">
+        <div class="hm-head-main">
+            <span class="hm-eyebrow">REAL-TIME MARKET HUB</span>
+            <h2 class="hm-title">실시간 시장 정보 허브</h2>
+            <p class="hm-subtitle">대전청과의 주요 시장 정보를 한눈에 확인하세요</p>
+        </div>
+        <div class="hm-head-aside">
+            <span class="hm-date-chip">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8"  y1="2" x2="8"  y2="6"/>
+                    <line x1="3"  y1="10" x2="21" y2="10"/>
+                </svg>
+                기준일 <strong><?= date('Y-m-d') ?></strong>
+            </span>
+        </div>
+    </header>
 
-        <!-- 시세현황 -->
-        <div class="home-block home-price-block">
-            <div class="home-block-head">
-                <h2>시세현황</h2>
-                <a href="<?= BASE_PATH ?>/distribution/price.php" class="home-more">더보기</a>
+    <!-- 카드 4개 -->
+    <div class="hm-cards">
+
+        <!-- 오늘 시세 -->
+        <a href="<?= BASE_PATH ?>/distribution/price.php" class="hm-card hm-card--primary">
+            <div class="hm-card-hd">
+                <div class="hm-card-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                        <polyline points="17 6 23 6 23 12"/>
+                    </svg>
+                </div>
+                <span class="hm-card-label">오늘 시세 품목</span>
             </div>
-            <p class="price-ref-date">기준일: <?= date('Y-m-d') ?></p>
-            <div class="price-table-wrap">
-                <table class="price-table">
-                    <thead>
-                        <tr>
-                            <th>품목</th>
-                            <th>규격</th>
-                            <th>시세(원)</th>
-                            <th>등락</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($prices as $p): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($p['name']) ?></td>
-                            <td><?= htmlspecialchars($p['unit']) ?></td>
-                            <td class="td-price"><?= htmlspecialchars($p['price']) ?></td>
-                            <td class="td-change">
-                                <?php if ($p['change'] === 'up'): ?>
-                                    <span class="chg-up">&#9650;</span>
-                                <?php elseif ($p['change'] === 'down'): ?>
-                                    <span class="chg-down">&#9660;</span>
-                                <?php else: ?>
-                                    <span class="chg-same">&#8212;</span>
-                                <?php endif; ?>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
+            <div class="hm-card-num">
+                <strong class="hm-card-val"><?= count($prices) ?></strong>
+                <span class="hm-card-unit">개 품목</span>
             </div>
+            <div class="hm-card-chg-row">
+                <?php if (!empty($prices)): $tp = $prices[0]; ?>
+                <span class="hm-tag hm-tag--<?= htmlspecialchars($tp['change']) ?>">
+                    <?= $tp['change'] === 'up' ? '▲ 상승' : ($tp['change'] === 'down' ? '▼ 하락' : '– 보합') ?>
+                </span>
+                <span class="hm-chg-label"><?= htmlspecialchars($tp['name']) ?> 기준</span>
+                <?php endif; ?>
+            </div>
+            <span class="hm-card-go">시세현황 →</span>
+        </a>
+
+        <!-- 반입물량 -->
+        <a href="<?= BASE_PATH ?>/distribution/volume.php" class="hm-card">
+            <div class="hm-card-hd">
+                <div class="hm-card-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="21 8 21 21 3 21 3 8"/>
+                        <rect x="1" y="3" width="22" height="5"/>
+                        <line x1="10" y1="12" x2="14" y2="12"/>
+                    </svg>
+                </div>
+                <span class="hm-card-label">반입물량</span>
+            </div>
+            <?php if ($receiptMeta['connected']): ?>
+            <div class="hm-card-num">
+                <strong class="hm-card-val"><?= number_format($receiptMeta['total_qty']) ?></strong>
+                <span class="hm-card-unit">박스</span>
+            </div>
+            <div class="hm-card-chg-row">
+                <span class="hm-tag hm-tag--neutral"><?= number_format($receiptMeta['count']) ?>건 반입</span>
+            </div>
+            <?php else: ?>
+            <div class="hm-card-num hm-card-num--muted">
+                <strong class="hm-card-val">–</strong>
+            </div>
+            <div class="hm-card-chg-row">
+                <span class="hm-tag hm-tag--neutral">연동 예정</span>
+            </div>
+            <?php endif; ?>
+            <span class="hm-card-go">반입물량 →</span>
+        </a>
+
+        <!-- 실시간 경매 -->
+        <a href="<?= BASE_PATH ?>/distribution/auction-live.php" class="hm-card">
+            <div class="hm-card-hd">
+                <div class="hm-card-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <span class="hm-card-label">실시간 경매</span>
+                <span class="hm-badge-live">LIVE</span>
+            </div>
+            <div class="hm-card-num hm-card-num--muted">
+                <strong class="hm-card-val">–</strong>
+            </div>
+            <div class="hm-card-chg-row">
+                <span class="hm-tag hm-tag--neutral">경매 진행 중</span>
+            </div>
+            <span class="hm-card-go">실시간 경매 →</span>
+        </a>
+
+        <!-- AI 품목동향 -->
+        <a href="<?= BASE_PATH ?>/distribution/price.php" class="hm-card">
+            <div class="hm-card-hd">
+                <div class="hm-card-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        <rect x="9" y="9" width="6" height="6"/>
+                        <line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/>
+                        <line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/>
+                        <line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/>
+                        <line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/>
+                    </svg>
+                </div>
+                <span class="hm-card-label">AI 품목동향</span>
+            </div>
+            <div class="hm-card-num hm-card-num--muted">
+                <strong class="hm-card-val">–</strong>
+            </div>
+            <div class="hm-card-chg-row">
+                <span class="hm-tag hm-tag--neutral">연결 예정</span>
+            </div>
+            <span class="hm-card-go">AI 분석 데이터 준비 중 →</span>
+        </a>
+
+    </div><!-- /.hm-cards -->
+
+    <!-- 2열 정보 패널 -->
+    <div class="hm-body">
+
+        <!-- 좌: 주요 품목 시세 TOP5 -->
+        <div class="hm-prices-col">
+            <div class="hm-col-hd">
+                <span class="hm-col-title">주요 품목 시세 <em>TOP 5</em></span>
+                <span class="hm-col-date">기준일 <?= date('Y-m-d') ?></span>
+                <a href="<?= BASE_PATH ?>/distribution/price.php" class="hm-col-more">전체보기 →</a>
+            </div>
+            <ul class="hm-top5">
+                <?php if (empty($top5Prices)): ?>
+                <li class="hm-top5-empty">
+                    <span>오늘의 시세 데이터가 없습니다</span>
+                    <small>기준일: <?= $_today ?></small>
+                </li>
+                <?php else: ?>
+                <?php foreach ($top5Prices as $i => $p): ?>
+                <li class="hm-top5-row">
+                    <span class="hm-t5-rank"><?= sprintf('%02d', $i + 1) ?></span>
+                    <div class="hm-t5-info">
+                        <strong class="hm-t5-name"><?= htmlspecialchars($p['name']) ?></strong>
+                        <span class="hm-t5-spec"><?= htmlspecialchars($p['unit']) ?></span>
+                    </div>
+                    <span class="hm-t5-price"><?= htmlspecialchars($p['price']) ?>원</span>
+                    <span class="hm-t5-chg hm-t5-chg--<?= htmlspecialchars($p['change']) ?>">
+                        <?= $p['change'] === 'up' ? '▲' : ($p['change'] === 'down' ? '▼' : '–') ?>
+                    </span>
+                </li>
+                <?php endforeach; ?>
+                <?php endif; ?>
+            </ul>
         </div>
 
-        <!-- 공지사항 -->
-        <div class="home-block home-notice-block">
-            <div class="home-block-head">
-                <h2>공지사항</h2>
-                <a href="<?= BASE_PATH ?>/support/notice.php" class="home-more">더보기</a>
+        <!-- 우: 공지사항 -->
+        <div class="hm-notices-col">
+            <div class="hm-col-hd">
+                <span class="hm-col-title">공지사항</span>
+                <a href="<?= BASE_PATH ?>/support/notice.php" class="hm-col-more">전체보기 →</a>
             </div>
-            <ul class="home-notice-list">
+            <ul class="hm-notice-slim">
                 <?php foreach ($notices as $n): ?>
+                <?php $_isNew = (!empty($n['date']) && strtotime($n['date']) >= strtotime('-14 days')); ?>
                 <li>
                     <a href="<?= BASE_PATH ?>/support/notice-view.php?id=<?= (int)$n['id'] ?>">
-                        <span class="notice-tit"><?= htmlspecialchars($n['title']) ?></span>
-                        <span class="notice-dt"><?= htmlspecialchars($n['date']) ?></span>
+                        <span class="hm-ns-left">
+                            <?php if ($_isNew): ?><span class="hm-notice-badge">NEW</span><?php endif; ?>
+                            <span class="hm-ns-title"><?= htmlspecialchars($n['title']) ?></span>
+                        </span>
+                        <span class="hm-ns-date"><?= htmlspecialchars($n['date']) ?></span>
                     </a>
                 </li>
                 <?php endforeach; ?>
             </ul>
         </div>
 
-    </div>
+    </div><!-- /.hm-body -->
+
+</div><!-- /.hm-inner -->
 </section>
 </div>
 
@@ -358,6 +497,34 @@ require_once __DIR__ . '/common/header.php';
 
     resetNoticeTimer();
 }());
+
+// 대시보드 탭 전환
+(function () {
+    var tabs     = Array.prototype.slice.call(document.querySelectorAll('.hm-tab-btn'));
+    var panels   = Array.prototype.slice.call(document.querySelectorAll('.hm-panel-body'));
+    var moreLink = document.getElementById('hm-panel-more-link');
+    if (!tabs.length) return;
+
+    tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var target = btn.getAttribute('data-panel');
+            var more   = btn.getAttribute('data-more');
+
+            tabs.forEach(function (b) {
+                b.classList.remove('is-active');
+                b.setAttribute('aria-selected', 'false');
+            });
+            panels.forEach(function (p) { p.classList.remove('is-active'); });
+
+            btn.classList.add('is-active');
+            btn.setAttribute('aria-selected', 'true');
+            var panel = document.getElementById(target);
+            if (panel) panel.classList.add('is-active');
+            if (moreLink && more) moreLink.href = more;
+        });
+    });
+}());
 </script>
 
+<script src="<?= BASE_PATH ?>/assets/js/snapscroll.js"></script>
 <?php require_once __DIR__ . '/common/footer.php'; ?>
