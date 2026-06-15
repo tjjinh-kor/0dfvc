@@ -141,6 +141,7 @@
       document.querySelector('.home-hero'),
       document.querySelector('.home-middle'),
       document.querySelector('.home-social'),
+      document.querySelector('.home-partners'),
       document.getElementById('site-footer'),
     ].filter(Boolean);
 

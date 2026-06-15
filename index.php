@@ -116,6 +116,56 @@ if (empty($notices)) {
     ];
 }
 
+/* ── 4. 사회공헌 메인 미리보기 ──────────────────────────────────────
+ *  API: GET /api/social-gallery?mode=main
+ *  volunteer · sharing 카테고리별 최신 1건 (id/title/event_date/caption/image_url)
+ *  지역사회후원(fruit-of-love)은 social_gallery 테이블 미연동 → 항상 기본값
+ */
+$_socialMain = apiGet('/api/social-gallery?mode=main');
+$_socialData = $_socialMain['data'] ?? [];
+
+/* 카테고리별 기본값 (API 미응답 또는 자료 없을 때 폴백) */
+$_sDef = [
+    'volunteer' => [
+        'link'    => BASE_PATH . '/social/volunteer.php',
+        'cat'     => '복지관후원',
+        'icon'    => 'green',
+        'title'   => '매월 신선한 농산물을 정기적으로 기부하여 이웃의 건강을 지원합니다.',
+        'caption' => '대전 유성구 노인복지관에 제철 농산물을 전달하여 지역 어르신들의 건강한 식생활을 돕고 있습니다.',
+    ],
+    'sharing' => [
+        'link'    => BASE_PATH . '/social/kimchi.php',
+        'cat'     => '나눔행사',
+        'icon'    => 'purple',
+        'title'   => '김장나눔, 재정안내 등 다양한 나눔 활동으로 따뜻한 사회를 만듭니다.',
+        'caption' => '지역 주민과 함께하는 나눔 행사를 통해 따뜻한 마음을 전하고 있습니다.',
+    ],
+    'fruit' => [
+        'link'    => BASE_PATH . '/social/fruit-of-love.php',
+        'cat'     => '지역사회후원',
+        'icon'    => 'orange',
+        'title'   => '사랑의열매, 대덕구청 등 지역사회 공헌 활동을 지속적으로 이어갑니다.',
+        'caption' => '지역의 복지 향상과 상생 발전을 위해 다양한 후원 활동을 진행하고 있습니다.',
+    ],
+];
+
+/* API 데이터와 기본값 병합 */
+$socialCards = [];
+foreach (['volunteer', 'sharing'] as $_cat) {
+    $_api = $_socialData[$_cat] ?? null;
+    $socialCards[$_cat] = [
+        'link'       => $_sDef[$_cat]['link'],
+        'cat'        => $_sDef[$_cat]['cat'],
+        'icon'       => $_sDef[$_cat]['icon'],
+        'title'      => (!empty($_api['title']))      ? $_api['title']      : $_sDef[$_cat]['title'],
+        'caption'    => (!empty($_api['caption']))    ? $_api['caption']    : $_sDef[$_cat]['caption'],
+        'event_date' => $_api['event_date'] ?? null,
+        'image_url'  => $_api['image_url']  ?? '',
+    ];
+}
+/* 지역사회후원 — social_gallery에 카테고리 없음, 항상 기본값 */
+$socialCards['fruit'] = array_merge($_sDef['fruit'], ['event_date' => null, 'image_url' => '']);
+
 $isHome = true;
 require_once __DIR__ . '/common/header.php';
 ?>
@@ -186,8 +236,8 @@ require_once __DIR__ . '/common/header.php';
     <!-- 헤더 -->
     <header class="hm-head">
         <div class="hm-head-main">
-            <span class="hm-eyebrow">REAL-TIME MARKET HUB</span>
-            <h2 class="hm-title">실시간 시장 정보 허브</h2>
+            <span class="hm-eyebrow">REAL-TIME MARKET</span>
+            <h2 class="hm-title">실시간 시장 정보</h2>
             <p class="hm-subtitle">대전청과의 주요 시장 정보를 한눈에 확인하세요</p>
         </div>
         <div class="hm-head-aside">
@@ -219,7 +269,7 @@ require_once __DIR__ . '/common/header.php';
             </div>
             <div class="hm-card-num">
                 <strong class="hm-card-val"><?= count($prices) ?></strong>
-                <span class="hm-card-unit">개 품목</span>
+                <span class="hm-card-unit">개 품종</span>
             </div>
             <div class="hm-card-chg-row">
                 <?php if (!empty($prices)): $tp = $prices[0]; ?>
@@ -374,28 +424,152 @@ require_once __DIR__ . '/common/header.php';
 
 <!-- ===================== 4. 사회공헌 활동 ===================== -->
 <section class="home-social">
-    <div class="inner">
+    <div class="inner hs-inner">
+
         <div class="home-social-head">
-            <h2>사회공헌 활동</h2>
-            <p>대전청과(주)는 지역사회와 함께 따뜻한 나눔을 실천합니다</p>
+            <div class="hs-head-main">
+                <span class="hs-eyebrow">SOCIAL CONTRIBUTION</span>
+                <h2>사회공헌 활동</h2>
+                <p>대전청과(주)는 지역사회와 함께 따뜻한 나눔을 실천합니다</p>
+            </div>
+            <a href="<?= BASE_PATH ?>/social/volunteer.php" class="hs-view-all">전체보기 →</a>
         </div>
-        <div class="social-grid">
-            <a href="<?= BASE_PATH ?>/social/volunteer.php" class="social-card sc-green">
-                <div class="sc-icon"><span>복</span></div>
-                <h3>복지관후원</h3>
-                <p>매월 신선한 농산물<br>정기 복지기관 나눔</p>
-            </a>
-            <a href="<?= BASE_PATH ?>/social/kimchi.php" class="social-card sc-purple">
-                <div class="sc-icon"><span>나</span></div>
-                <h3>나눔행사</h3>
-                <p>김장나눔·짜장면나눔<br>지역사회 따뜻한 정</p>
-            </a>
-            <a href="<?= BASE_PATH ?>/social/fruit-of-love.php" class="social-card sc-orange">
-                <div class="sc-icon"><span>지</span></div>
-                <h3>지역사회후원</h3>
-                <p>사랑의열매·대덕구청<br>지역사회 공헌 활동</p>
-            </a>
+
+        <div class="social-list">
+        <?php
+        $_slIcons = [
+            'green'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+            'purple' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+            'orange' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+        ];
+        foreach ($socialCards as $_cKey => $_card):
+            $_dateStr = $_card['event_date'] ? str_replace('-', '.', substr($_card['event_date'], 0, 10)) : '';
+        ?>
+        <a href="<?= htmlspecialchars($_card['link']) ?>" class="sl-row sl-cat-<?= htmlspecialchars($_card['icon']) ?>">
+
+            <!-- 좌: 썸네일 (없으면 기본 이미지, 로딩 실패 시도 기본 이미지로 대체) -->
+            <?php $_defaultImg = BASE_PATH . '/assets/images/social/community-default.jpg'; ?>
+            <div class="sl-thumb">
+                <img src="<?= !empty($_card['image_url']) ? htmlspecialchars($_card['image_url']) : $_defaultImg ?>"
+                     alt="<?= htmlspecialchars($_card['cat']) ?> 활동사진"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='<?= $_defaultImg ?>'">
+            </div>
+
+            <!-- 중: 아이콘 + 카테고리명 -->
+            <div class="sl-icon-col">
+                <div class="sl-icon-box ic-<?= htmlspecialchars($_card['icon']) ?>">
+                    <?= $_slIcons[$_card['icon']] ?>
+                </div>
+                <span class="sl-cat-label"><?= htmlspecialchars($_card['cat']) ?></span>
+            </div>
+
+            <!-- 우: 제목 / 설명 / 메타 / CTA -->
+            <div class="sl-body">
+                <h3 class="sl-title"><?= htmlspecialchars($_card['title']) ?></h3>
+                <?php if (!empty($_card['caption'])): ?>
+                <p class="sl-desc"><?= htmlspecialchars($_card['caption']) ?></p>
+                <?php endif; ?>
+                <?php if ($_dateStr): ?>
+                <div class="sl-meta">
+                    <span class="sl-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <?= htmlspecialchars($_dateStr) ?>
+                    </span>
+                </div>
+                <?php endif; ?>
+                <span class="sl-cta">자세히 보기 →</span>
+            </div>
+
+        </a>
+        <?php endforeach; ?>
         </div>
+
+    </div>
+</section>
+
+<!-- ===================== 5. 관련기관 및 협력사 ===================== -->
+<section class="home-partners">
+    <div class="inner hp-inner">
+
+        <div class="hp-head">
+            <div class="hp-head-left">
+                <span class="hp-accent-bar"></span>
+                <h2 class="hp-title">관련기관 및 협력사</h2>
+                <p class="hp-desc">대전청과는 다양한 관련기관 및 협력사와 함께 안정적인 농산물 유통 환경을 만들어가고 있습니다.</p>
+            </div>
+        </div>
+
+        <div class="hp-slider-wrap">
+            <button class="hp-arrow" id="hpPrev" aria-label="이전">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M13 4l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+
+            <div class="hp-viewport">
+                <div class="hp-track" id="hpTrack">
+
+                    <!-- 슬라이드 1 -->
+                    <div class="hp-slide">
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#1a5c2a,#2d8a42)"><span>aT</span></div>
+                            <p class="hp-logo-name">AT한국농수산물<br>유통공사</p>
+                        </div>
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#1565c0,#1976d2)"><span>대전</span></div>
+                            <p class="hp-logo-name">대전광역시</p>
+                        </div>
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#2e7d32,#43a047)"><span>대덕</span></div>
+                            <p class="hp-logo-name">대덕구청</p>
+                        </div>
+                    </div>
+
+                    <!-- 슬라이드 2 -->
+                    <div class="hp-slide">
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#0d47a1,#1565c0)"><span>오정</span></div>
+                            <p class="hp-logo-name">오정도매시장<br>관리사무소</p>
+                        </div>
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#33691e,#558b2f)"><span>農振</span></div>
+                            <p class="hp-logo-name">농촌진흥청</p>
+                        </div>
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#bf360c,#e64a19)"><span>봉사</span></div>
+                            <p class="hp-logo-name">(사)한국곰두리<br>봉사회</p>
+                        </div>
+                    </div>
+
+                    <!-- 슬라이드 3 -->
+                    <div class="hp-slide">
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#4a148c,#6a1b9a)"><span>복지</span></div>
+                            <p class="hp-logo-name">대덕구<br>노인종합복지관</p>
+                        </div>
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#1565c0,#1976d2)"><span>오정동</span></div>
+                            <p class="hp-logo-name">대덕구오정동<br>행정복지센터</p>
+                        </div>
+                        <div class="hp-logo-item">
+                            <div class="hp-logo-mark" style="background:linear-gradient(135deg,#b71c1c,#c62828)"><span>송헌</span></div>
+                            <p class="hp-logo-name">송헌복지회</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <button class="hp-arrow" id="hpNext" aria-label="다음">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+
+        <div class="hp-dots" id="hpDots">
+            <button class="hp-dot hp-dot--active" data-idx="0" aria-label="1번 슬라이드"></button>
+            <button class="hp-dot" data-idx="1" aria-label="2번 슬라이드"></button>
+            <button class="hp-dot" data-idx="2" aria-label="3번 슬라이드"></button>
+        </div>
+
     </div>
 </section>
 
@@ -496,6 +670,43 @@ require_once __DIR__ . '/common/header.php';
     }
 
     resetNoticeTimer();
+}());
+
+// 관련기관 협력사 슬라이더
+(function () {
+    var track   = document.getElementById('hpTrack');
+    var dots    = Array.prototype.slice.call(document.querySelectorAll('#hpDots .hp-dot'));
+    var prevBtn = document.getElementById('hpPrev');
+    var nextBtn = document.getElementById('hpNext');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    var total = 3;
+    var cur   = 0;
+    var timer;
+
+    function goTo(idx) {
+        cur = ((idx % total) + total) % total;
+        track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+        dots.forEach(function (d, i) {
+            d.classList.toggle('hp-dot--active', i === cur);
+        });
+    }
+
+    function startAuto() {
+        clearInterval(timer);
+        timer = setInterval(function () { goTo(cur + 1); }, 3500);
+    }
+
+    prevBtn.addEventListener('click', function () { goTo(cur - 1); startAuto(); });
+    nextBtn.addEventListener('click', function () { goTo(cur + 1); startAuto(); });
+    dots.forEach(function (d) {
+        d.addEventListener('click', function () {
+            goTo(parseInt(d.dataset.idx, 10));
+            startAuto();
+        });
+    });
+
+    startAuto();
 }());
 
 // 대시보드 탭 전환
